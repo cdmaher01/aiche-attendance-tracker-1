@@ -31,7 +31,15 @@ RSpec.describe "Core models" do
     expect(attendance).to be_persisted
   end
 
-  # T-database_setup-4: A duplicate check-in for the same member and event should be invalid with a member uniqueness error.
+  # T-database_setup-4: A check-in requires a timestamp.
+  it "requires a check-in timestamp" do
+    attendance = Attendance.new(event: event, member: member)
+
+    expect(attendance).not_to be_valid
+    expect(attendance.errors[:time_of_check_in]).to include("can't be blank")
+  end
+
+  # T-database_setup-5: A duplicate check-in for the same member and event should be invalid with a member uniqueness error.
   it "allows only one attendance per member and event" do
     Attendance.create!(event: event, member: member, time_of_check_in: Time.current)
     duplicate = Attendance.new(event: event, member: member, time_of_check_in: Time.current)
@@ -40,7 +48,7 @@ RSpec.describe "Core models" do
     expect(duplicate.errors[:member_id]).to include("has already been taken")
   end
 
-  # T-database_setup-5: An officer assignment should make the event reachable from the member and the member reachable from the event.
+  # T-database_setup-6: An officer assignment should make the event reachable from the member and the member reachable from the event.
   it "associates event officers with members and events" do
     EventOfficer.create!(event: event, member: member)
 
