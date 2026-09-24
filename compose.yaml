@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: aiche_502_development
+      POSTGRES_USER: aiche_dev
+      POSTGRES_PASSWORD: aiche_dev_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aiche_dev -d aiche_502_development"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    command: >
+      bash -c "bundle install && bundle exec rails db:prepare &&
+      bundle exec rails server -b 0.0.0.0"
+    environment:
+      DATABASE_HOST: db
+      DATABASE_USER: aiche_dev
+      DATABASE_PASSWORD: aiche_dev_password
+      RAILS_ENV: development
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/rails
+      - bundle_cache:/usr/local/bundle
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  bundle_cache:
+  postgres_data:

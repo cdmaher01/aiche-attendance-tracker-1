@@ -10,8 +10,47 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 0) do
+ActiveRecord::Schema[8.0].define(version: 2026_09_23_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
+  create_table "attendances", force: :cascade do |t|
+    t.bigint "event_id", null: false
+    t.bigint "member_id", null: false
+    t.datetime "time_of_check_in", null: false
+    t.string "role_at_time_of_check_in", limit: 50
+    t.index ["event_id"], name: "index_attendances_on_event_id"
+    t.index ["member_id", "event_id"], name: "index_attendances_on_member_id_and_event_id", unique: true
+    t.index ["member_id"], name: "index_attendances_on_member_id"
+  end
+
+  create_table "event_officers", primary_key: ["member_id", "event_id"], force: :cascade do |t|
+    t.bigint "member_id", null: false
+    t.bigint "event_id", null: false
+    t.index ["event_id"], name: "index_event_officers_on_event_id"
+    t.index ["member_id"], name: "index_event_officers_on_member_id"
+  end
+
+  create_table "events", force: :cascade do |t|
+    t.string "event_name", limit: 150, null: false
+    t.string "event_location", limit: 255
+    t.text "event_info"
+    t.datetime "event_time", null: false
+    t.string "event_type", limit: 50
+  end
+
+  create_table "members", force: :cascade do |t|
+    t.string "first_name", limit: 100, null: false
+    t.string "last_name", limit: 100, null: false
+    t.string "email", limit: 255, null: false
+    t.string "role", limit: 50
+    t.string "classification", limit: 50
+    t.string "major", limit: 100
+    t.index ["email"], name: "index_members_on_email", unique: true
+  end
+
+  add_foreign_key "attendances", "events", on_delete: :cascade
+  add_foreign_key "attendances", "members", on_delete: :cascade
+  add_foreign_key "event_officers", "events", on_delete: :cascade
+  add_foreign_key "event_officers", "members", on_delete: :cascade
 end
