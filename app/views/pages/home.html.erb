@@ -1,2 +1,10 @@
-<h1>AICHE-502</h1>
-<p>Placeholder home page. Replace this with real landing page.</p>
+<% content_for :title, "AIChE Attendance" %>
+
+<section class="card">
+  <h1>AIChE Attendance</h1>
+  <p>Check in to chapter events and track your attendance.</p>
+  <div class="actions">
+    <%= link_to "Member login", login_path, class: "button" %>
+    <%= link_to "Administrator login", admin_login_path, class: "button button--secondary" %>
+  </div>
+</section>
