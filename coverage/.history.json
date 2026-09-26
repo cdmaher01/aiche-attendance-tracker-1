@@ -76,6 +76,168 @@
             "line": 100.0
           }
         }
+      },
+      {
+        "created_at": "2026-09-26T20:32:24Z",
+        "branch": "A5N-2-A5N-3-events-table",
+        "commit": "762f01c719b224de4a3bb475d3b7f0677d0ee418",
+        "totals": {
+          "line": 100.0
+        },
+        "groups": {
+          "Controllers": {
+            "line": 100.0
+          },
+          "Helpers": {
+            "line": 100.0
+          },
+          "Jobs": {
+            "line": 100.0
+          },
+          "Mailers": {
+            "line": 100.0
+          },
+          "Models": {
+            "line": 100.0
+          }
+        },
+        "files": {
+          "app/controllers/admin/base_controller.rb": {
+            "line": 100.0
+          },
+          "app/controllers/admin/dashboards_controller.rb": {
+            "line": 100.0
+          },
+          "app/controllers/application_controller.rb": {
+            "line": 100.0
+          },
+          "app/controllers/concerns/authentication.rb": {
+            "line": 100.0
+          },
+          "app/controllers/dashboards_controller.rb": {
+            "line": 100.0
+          },
+          "app/controllers/events_controller.rb": {
+            "line": 100.0
+          },
+          "app/controllers/pages_controller.rb": {
+            "line": 100.0
+          },
+          "app/controllers/sessions_controller.rb": {
+            "line": 100.0
+          },
+          "app/helpers/application_helper.rb": {
+            "line": 100.0
+          },
+          "app/helpers/events_helper.rb": {
+            "line": 100.0
+          },
+          "app/helpers/pages_helper.rb": {
+            "line": 100.0
+          },
+          "app/jobs/application_job.rb": {
+            "line": 100.0
+          },
+          "app/mailers/application_mailer.rb": {
+            "line": 100.0
+          },
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/attendance.rb": {
+            "line": 100.0
+          },
+          "app/models/event.rb": {
+            "line": 100.0
+          },
+          "app/models/event_officer.rb": {
+            "line": 100.0
+          },
+          "app/models/member.rb": {
+            "line": 100.0
+          }
+        }
+      },
+      {
+        "created_at": "2026-09-26T20:34:43Z",
+        "branch": "A5N-2-A5N-3-events-table",
+        "commit": "762f01c719b224de4a3bb475d3b7f0677d0ee418",
+        "totals": {
+          "line": 100.0
+        },
+        "groups": {
+          "Controllers": {
+            "line": 100.0
+          },
+          "Helpers": {
+            "line": 100.0
+          },
+          "Jobs": {
+            "line": 100.0
+          },
+          "Mailers": {
+            "line": 100.0
+          },
+          "Models": {
+            "line": 100.0
+          }
+        },
+        "files": {
+          "app/controllers/admin/base_controller.rb": {
+            "line": 100.0
+          },
+          "app/controllers/admin/dashboards_controller.rb": {
+            "line": 100.0
+          },
+          "app/controllers/application_controller.rb": {
+            "line": 100.0
+          },
+          "app/controllers/concerns/authentication.rb": {
+            "line": 100.0
+          },
+          "app/controllers/dashboards_controller.rb": {
+            "line": 100.0
+          },
+          "app/controllers/events_controller.rb": {
+            "line": 100.0
+          },
+          "app/controllers/pages_controller.rb": {
+            "line": 100.0
+          },
+          "app/controllers/sessions_controller.rb": {
+            "line": 100.0
+          },
+          "app/helpers/application_helper.rb": {
+            "line": 100.0
+          },
+          "app/helpers/events_helper.rb": {
+            "line": 100.0
+          },
+          "app/helpers/pages_helper.rb": {
+            "line": 100.0
+          },
+          "app/jobs/application_job.rb": {
+            "line": 100.0
+          },
+          "app/mailers/application_mailer.rb": {
+            "line": 100.0
+          },
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/attendance.rb": {
+            "line": 100.0
+          },
+          "app/models/event.rb": {
+            "line": 100.0
+          },
+          "app/models/event_officer.rb": {
+            "line": 100.0
+          },
+          "app/models/member.rb": {
+            "line": 100.0
+          }
+        }
       }
     ]
   }

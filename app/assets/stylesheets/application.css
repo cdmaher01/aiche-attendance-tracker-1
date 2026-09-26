@@ -28,3 +28,24 @@ body { font-family: system-ui, sans-serif; margin: 0; color: #222; }
 .flash--alert { background: #fdecea; }
 .event-list { list-style: none; padding: 0; }
 .event-row { padding: .5rem 0; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: .4rem; }
+
+
+
+/* Events page (US-1, US-2) */
+.events-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.events-hero h1 { margin: 0; }
+.events-hero__logo { height: 64px; width: auto; }
+.events-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .75rem; margin-bottom: 1rem; }
+.events-filters label { display: flex; flex-direction: column; gap: .25rem; font-size: .875rem; }
+.events-filters select { font: inherit; padding: .3rem; }
+/* AC-2.1: the table scrolls inside a fixed-height box instead of stretching the page. */
+.table-scroll { max-height: 32rem; overflow: auto; border: 1px solid var(--border); border-radius: 8px; }
+.events-table { width: 100%; border-collapse: collapse; font-size: .925rem; }
+.events-table th, .events-table td { padding: .5rem .75rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.events-table thead th { position: sticky; top: 0; z-index: 1; background: #f4eeee; white-space: nowrap; }
+/* AC-1.2: date/time, location, and description are the first, highlighted columns. */
+.events-table thead th.events-table__key { background: var(--brand); color: #fff; }
+.events-table td.events-table__key { font-weight: 600; }
+.events-table__description { min-width: 16rem; white-space: pre-line; }
+.events-table__name { font-weight: 700; }
+.pagination { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 1rem; }

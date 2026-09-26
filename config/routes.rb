@@ -23,6 +23,9 @@ Rails.application.routes.draw do
   # --- Member area: always scoped to the signed-in member (no :id in URL) ---
   resource :dashboard, only: :show
 
+  # --- Events list: every signed-in member (US-1, US-2) ---
+  resources :events, only: :index
+
   # --- Admin area: every controller inherits Admin::BaseController ---
   namespace :admin do
     resource :dashboard, only: :show
