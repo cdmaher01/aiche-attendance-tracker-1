@@ -8,9 +8,9 @@
       "RSpec"
     ],
     "project_name": "Aiche-502",
-    "timestamp": "2026-09-26T20:34:43.869+00:00",
+    "timestamp": "2026-09-27T22:43:12.589+00:00",
     "root": "/csce431/AICHE-502",
-    "commit": "762f01c719b224de4a3bb475d3b7f0677d0ee418",
+    "commit": "ce73c24c7d83d6486ce8d93da8635c1f19887e75",
     "primary_coverage": "line",
     "line_coverage": true,
     "branch_coverage": false,
@@ -18,12 +18,12 @@
   },
   "total": {
     "lines": {
-      "covered": 149,
+      "covered": 160,
       "missed": 0,
-      "omitted": 126,
-      "total": 149,
+      "omitted": 128,
+      "total": 160,
       "percent": 100.0,
-      "strength": 17.053691275167786
+      "strength": 16.6625
     }
   },
   "coverage": {
@@ -72,6 +72,45 @@
       "missed_lines": 0,
       "omitted_lines": 3,
       "total_lines": 3
+    },
+    "app/controllers/admin/roster_controller.rb": {
+      "source": [
+        "class Admin::RosterController < ApplicationController",
+        "  SORTABLE_COLUMNS = %w[first_name last_name email role major classification].freeze",
+        "",
+        "  def index",
+        "    @members = Member.all",
+        "    @members = @members.where(\"first_name LIKE ? OR last_name LIKE ?\",",
+        "                              \"%#{params[:name]}%\", \"%#{params[:name]}%\") if params[:name].present?",
+        "    @members = @members.where(major: params[:major])                      if params[:major].present?",
+        "    @members = @members.where(classification: params[:classification])    if params[:classification].present?",
+        "    @members = @members.where(role: params[:role])                        if params[:role].present?",
+        "    sort_column = SORTABLE_COLUMNS.include?(params[:sort]) ? params[:sort] : \"last_name\"",
+        "    @members = @members.order(sort_column)",
+        "  end",
+        "end"
+      ],
+      "lines": [
+        1,
+        1,
+        null,
+        1,
+        6,
+        null,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        null,
+        null
+      ],
+      "lines_covered_percent": 100.0,
+      "covered_lines": 10,
+      "missed_lines": 0,
+      "omitted_lines": 4,
+      "total_lines": 10
     },
     "app/controllers/application_controller.rb": {
       "source": [
@@ -158,13 +197,13 @@
         1,
         null,
         1,
-        183,
+        191,
         null,
-        57,
+        65,
         null,
         null,
         1,
-        101,
+        109,
         null,
         null,
         1,
@@ -237,7 +276,7 @@
     "app/controllers/events_controller.rb": {
       "source": [
         "class EventsController < ApplicationController",
-        "  before_action :require_login",
+        "  before_action :require_login, only: :index",
         "",
         "  # Sort options for the Events page (US-1 AC-1.4). The first one is the default (US-2 AC-2.2).",
         "  SORT_OPTIONS = [ [ \"Newest added\", \"newest\" ], [ \"Event date\", \"date\" ], [ \"Event type\", \"type\" ] ].freeze",
@@ -281,6 +320,14 @@
         "    @sort_options = SORT_OPTIONS",
         "    @event_types = Event.where.not(event_type: [ nil, \"\" ]).distinct.order(:event_type).pluck(:event_type)",
         "    @officers = Member.joins(:event_officers).distinct.order(:first_name, :last_name)",
+        "  end",
+        "",
+        "  # GET /events/:id (US-20)",
+        "  def show",
+        "    @event = Event.includes(attendances: :member).find(params[:id])",
+        "    @attendances = @event.attendances.order(:time_of_check_in)",
+        "  rescue ActiveRecord::RecordNotFound",
+        "    head :not_found",
         "  end",
         "end"
       ],
@@ -331,13 +378,21 @@
         21,
         21,
         null,
+        null,
+        null,
+        1,
+        3,
+        2,
+        null,
+        1,
+        null,
         null
       ],
       "lines_covered_percent": 100.0,
-      "covered_lines": 28,
+      "covered_lines": 32,
       "missed_lines": 0,
-      "omitted_lines": 19,
-      "total_lines": 28
+      "omitted_lines": 23,
+      "total_lines": 32
     },
     "app/controllers/pages_controller.rb": {
       "source": [
@@ -481,6 +536,21 @@
       "omitted_lines": 29,
       "total_lines": 27
     },
+    "app/helpers/admin/roster_helper.rb": {
+      "source": [
+        "module Admin::RosterHelper",
+        "end"
+      ],
+      "lines": [
+        1,
+        null
+      ],
+      "lines_covered_percent": 100.0,
+      "covered_lines": 1,
+      "missed_lines": 0,
+      "omitted_lines": 1,
+      "total_lines": 1
+    },
     "app/helpers/application_helper.rb": {
       "source": [
         "module ApplicationHelper",
@@ -549,50 +619,6 @@
       "missed_lines": 0,
       "omitted_lines": 1,
       "total_lines": 1
-    },
-    "app/jobs/application_job.rb": {
-      "source": [
-        "class ApplicationJob < ActiveJob::Base",
-        "  # Automatically retry jobs that encountered a deadlock",
-        "  # retry_on ActiveRecord::Deadlocked",
-        "",
-        "  # Most jobs are safe to ignore if the underlying records are no longer available",
-        "  # discard_on ActiveJob::DeserializationError",
-        "end"
-      ],
-      "lines": [
-        1,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "lines_covered_percent": 100.0,
-      "covered_lines": 1,
-      "missed_lines": 0,
-      "omitted_lines": 6,
-      "total_lines": 1
-    },
-    "app/mailers/application_mailer.rb": {
-      "source": [
-        "class ApplicationMailer < ActionMailer::Base",
-        "  default from: \"from@example.com\"",
-        "  layout \"mailer\"",
-        "end"
-      ],
-      "lines": [
-        1,
-        1,
-        1,
-        null
-      ],
-      "lines_covered_percent": 100.0,
-      "covered_lines": 3,
-      "missed_lines": 0,
-      "omitted_lines": 1,
-      "total_lines": 3
     },
     "app/models/application_record.rb": {
       "source": [
@@ -749,7 +775,7 @@
         1,
         null,
         null,
-        240,
+        292,
         null,
         null,
         null,
@@ -779,16 +805,17 @@
   "groups": {
     "Controllers": {
       "lines": {
-        "covered": 98,
+        "covered": 112,
         "missed": 0,
-        "omitted": 85,
-        "total": 98,
+        "omitted": 93,
+        "total": 112,
         "percent": 100.0,
-        "strength": 13.489795918367347
+        "strength": 12.482142857142858
       },
       "files": [
         "app/controllers/admin/base_controller.rb",
         "app/controllers/admin/dashboards_controller.rb",
+        "app/controllers/admin/roster_controller.rb",
         "app/controllers/application_controller.rb",
         "app/controllers/concerns/authentication.rb",
         "app/controllers/dashboards_controller.rb",
@@ -799,43 +826,18 @@
     },
     "Helpers": {
       "lines": {
-        "covered": 9,
+        "covered": 10,
         "missed": 0,
-        "omitted": 9,
-        "total": 9,
+        "omitted": 10,
+        "total": 10,
         "percent": 100.0,
-        "strength": 75.0
+        "strength": 67.6
       },
       "files": [
+        "app/helpers/admin/roster_helper.rb",
         "app/helpers/application_helper.rb",
         "app/helpers/events_helper.rb",
         "app/helpers/pages_helper.rb"
-      ]
-    },
-    "Jobs": {
-      "lines": {
-        "covered": 1,
-        "missed": 0,
-        "omitted": 6,
-        "total": 1,
-        "percent": 100.0,
-        "strength": 1.0
-      },
-      "files": [
-        "app/jobs/application_job.rb"
-      ]
-    },
-    "Mailers": {
-      "lines": {
-        "covered": 3,
-        "missed": 0,
-        "omitted": 1,
-        "total": 3,
-        "percent": 100.0,
-        "strength": 1.0
-      },
-      "files": [
-        "app/mailers/application_mailer.rb"
       ]
     },
     "Models": {
@@ -845,7 +847,7 @@
         "omitted": 25,
         "total": 38,
         "percent": 100.0,
-        "strength": 14.210526315789474
+        "strength": 15.578947368421053
       },
       "files": [
         "app/models/application_record.rb",
@@ -1076,6 +1078,306 @@
           "line": 100.0
         },
         "app/mailers/application_mailer.rb": {
+          "line": 100.0
+        },
+        "app/models/application_record.rb": {
+          "line": 100.0
+        },
+        "app/models/attendance.rb": {
+          "line": 100.0
+        },
+        "app/models/event.rb": {
+          "line": 100.0
+        },
+        "app/models/event_officer.rb": {
+          "line": 100.0
+        },
+        "app/models/member.rb": {
+          "line": 100.0
+        }
+      }
+    },
+    {
+      "created_at": "2026-09-27T22:26:41Z",
+      "branch": "A5N-2-A5N-3-events-table",
+      "commit": "ce73c24c7d83d6486ce8d93da8635c1f19887e75",
+      "totals": {
+        "line": 100.0
+      },
+      "groups": {
+        "Controllers": {
+          "line": 100.0
+        },
+        "Helpers": {
+          "line": 100.0
+        },
+        "Models": {
+          "line": 100.0
+        }
+      },
+      "files": {
+        "app/controllers/admin/base_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/dashboards_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/roster_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/application_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/concerns/authentication.rb": {
+          "line": 100.0
+        },
+        "app/controllers/dashboards_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/events_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/pages_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/sessions_controller.rb": {
+          "line": 100.0
+        },
+        "app/helpers/admin/roster_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/application_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/events_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/pages_helper.rb": {
+          "line": 100.0
+        },
+        "app/models/application_record.rb": {
+          "line": 100.0
+        },
+        "app/models/attendance.rb": {
+          "line": 100.0
+        },
+        "app/models/event.rb": {
+          "line": 100.0
+        },
+        "app/models/event_officer.rb": {
+          "line": 100.0
+        },
+        "app/models/member.rb": {
+          "line": 100.0
+        }
+      }
+    },
+    {
+      "created_at": "2026-09-27T22:38:19Z",
+      "branch": "A5N-2-A5N-3-events-table",
+      "commit": "ce73c24c7d83d6486ce8d93da8635c1f19887e75",
+      "totals": {
+        "line": 100.0
+      },
+      "groups": {
+        "Controllers": {
+          "line": 100.0
+        },
+        "Helpers": {
+          "line": 100.0
+        },
+        "Models": {
+          "line": 100.0
+        }
+      },
+      "files": {
+        "app/controllers/admin/base_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/dashboards_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/roster_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/application_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/concerns/authentication.rb": {
+          "line": 100.0
+        },
+        "app/controllers/dashboards_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/events_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/pages_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/sessions_controller.rb": {
+          "line": 100.0
+        },
+        "app/helpers/admin/roster_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/application_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/events_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/pages_helper.rb": {
+          "line": 100.0
+        },
+        "app/models/application_record.rb": {
+          "line": 100.0
+        },
+        "app/models/attendance.rb": {
+          "line": 100.0
+        },
+        "app/models/event.rb": {
+          "line": 100.0
+        },
+        "app/models/event_officer.rb": {
+          "line": 100.0
+        },
+        "app/models/member.rb": {
+          "line": 100.0
+        }
+      }
+    },
+    {
+      "created_at": "2026-09-27T22:40:55Z",
+      "branch": "A5N-2-A5N-3-events-table",
+      "commit": "ce73c24c7d83d6486ce8d93da8635c1f19887e75",
+      "totals": {
+        "line": 83.12
+      },
+      "groups": {
+        "Controllers": {
+          "line": 75.89
+        },
+        "Helpers": {
+          "line": 100.0
+        },
+        "Models": {
+          "line": 100.0
+        }
+      },
+      "files": {
+        "app/controllers/admin/base_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/dashboards_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/roster_controller.rb": {
+          "line": 30.0
+        },
+        "app/controllers/application_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/concerns/authentication.rb": {
+          "line": 80.76
+        },
+        "app/controllers/dashboards_controller.rb": {
+          "line": 50.0
+        },
+        "app/controllers/events_controller.rb": {
+          "line": 90.62
+        },
+        "app/controllers/pages_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/sessions_controller.rb": {
+          "line": 66.66
+        },
+        "app/helpers/admin/roster_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/application_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/events_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/pages_helper.rb": {
+          "line": 100.0
+        },
+        "app/models/application_record.rb": {
+          "line": 100.0
+        },
+        "app/models/attendance.rb": {
+          "line": 100.0
+        },
+        "app/models/event.rb": {
+          "line": 100.0
+        },
+        "app/models/event_officer.rb": {
+          "line": 100.0
+        },
+        "app/models/member.rb": {
+          "line": 100.0
+        }
+      }
+    },
+    {
+      "created_at": "2026-09-27T22:43:12Z",
+      "branch": "A5N-2-A5N-3-events-table",
+      "commit": "ce73c24c7d83d6486ce8d93da8635c1f19887e75",
+      "totals": {
+        "line": 100.0
+      },
+      "groups": {
+        "Controllers": {
+          "line": 100.0
+        },
+        "Helpers": {
+          "line": 100.0
+        },
+        "Models": {
+          "line": 100.0
+        }
+      },
+      "files": {
+        "app/controllers/admin/base_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/dashboards_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/roster_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/application_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/concerns/authentication.rb": {
+          "line": 100.0
+        },
+        "app/controllers/dashboards_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/events_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/pages_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/sessions_controller.rb": {
+          "line": 100.0
+        },
+        "app/helpers/admin/roster_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/application_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/events_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/pages_helper.rb": {
           "line": 100.0
         },
         "app/models/application_record.rb": {
