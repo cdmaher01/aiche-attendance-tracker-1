@@ -27,5 +27,6 @@ Rails.application.routes.draw do
   # --- Admin area: every controller inherits Admin::BaseController ---
   namespace :admin do
     resource :dashboard, only: :show
+    resources :roster, only: [ :index ]
   end
 end

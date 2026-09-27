@@ -1,0 +1,34 @@
+<h1>Member Roster</h1>
+
+<%= form_with url: admin_roster_index_path, method: :get do |f| %>
+  <%= f.text_field :name,           placeholder: "Search by name",       value: params[:name] %>
+  <%= f.text_field :major,          placeholder: "Filter by major",       value: params[:major] %>
+  <%= f.text_field :classification, placeholder: "Filter by classification", value: params[:classification] %>
+  <%= f.text_field :role,           placeholder: "Filter by role",        value: params[:role] %>
+  <%= f.submit "Filter" %>
+<% end %>
+
+<table>
+  <thead>
+    <tr>
+      <th><%= link_to "Last Name", admin_roster_index_path(params.permit(:name, :major, :classification, :role).merge(sort: "last_name")) %></th>
+      <th><%= link_to "First Name", admin_roster_index_path(params.permit(:name, :major, :classification, :role).merge(sort: "first_name")) %></th>
+      <th>Email</th>
+      <th><%= link_to "Role", admin_roster_index_path(params.permit(:name, :major, :classification, :role).merge(sort: "role")) %></th>
+      <th><%= link_to "Major", admin_roster_index_path(params.permit(:name, :major, :classification, :role).merge(sort: "major")) %></th>
+      <th><%= link_to "Classification", admin_roster_index_path(params.permit(:name, :major, :classification, :role).merge(sort: "classification")) %></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @members.each do |member| %>
+      <tr>
+        <td><%= member.last_name %></td>
+        <td><%= member.first_name %></td>
+        <td><%= member.email %></td>
+        <td><%= member.role %></td>
+        <td><%= member.major %></td>
+        <td><%= member.classification %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
