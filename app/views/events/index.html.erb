@@ -1,0 +1,23 @@
+<h1>TEMP Events INDEX FOR TESTING, US-1 WILL MAKE THE ACTUAL THING</h1>
+<table>
+  <thead>
+    <tr>
+      <th>Event</th>
+      <th>Type</th>
+      <th>Date & Time</th>
+      <th>Location</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @events.each do |event| %>
+      <tr>
+        <td><%= link_to event.event_name, event_path(event) %></td>
+        <td><%= event.event_type%></td>
+        <td><%= event.event_time %></td>
+        <td><%= event.event_location %></td>
+        <td><%= event.event_info %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
