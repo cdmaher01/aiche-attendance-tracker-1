@@ -20,6 +20,8 @@ services:
     command: >
       bash -c "bundle install && bundle exec rails db:prepare &&
       bundle exec rails server -b 0.0.0.0"
+    env_file:
+      - path: .env
     environment:
       DATABASE_HOST: db
       DATABASE_USER: aiche_dev
