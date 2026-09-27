@@ -13,7 +13,7 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   root "pages#home"
 
-  
+
   # --- Authentication (Google OAuth via OmniAuth) ---
   get    "login",                       to: "sessions#new",       as: :login        # US-4
   get    "admin/login",                 to: "sessions#admin_new", as: :admin_login  # US-23

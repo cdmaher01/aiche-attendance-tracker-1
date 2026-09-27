@@ -78,4 +78,4 @@ gem "rspec-rails", "~> 8.0", groups: [ :development, :test ]
 
 gem "json", "< 3"
 
-gem 'ransack'
+gem "ransack"
