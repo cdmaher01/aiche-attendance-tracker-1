@@ -5,4 +5,33 @@
 <p><strong>Type:</strong> <%= @event.event_type %></p> <%# this will need to be updated once the db adds event type as a table %>
 <p><strong>Description:</strong> <%= @event.event_info %></p>
 
+<%# <% if current_user&.admin? %>
+  <h2>Attendance (<%= @attendances.count %>)</h2>
+
+  <% if @attendances.any? %>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role at Check-In</th>
+          <th>Check-In Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @attendances.each do |attendance| %>
+          <tr>
+            <td><%= "#{attendance.member.first_name} #{attendance.member.last_name}" %></td>
+            <td><%= attendance.member.email %></td>
+            <td><%= attendance.role_at_time_of_check_in %></td>
+            <td><%= attendance.time_of_check_in %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>No attendance recorded for this event.</p>
+  <% end %>
+<%# <% end %>
+
 <%# <%= link_to "Back to Events", events_path %>

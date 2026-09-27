@@ -9,7 +9,10 @@ RSpec.describe "events/show", type: :view do
     event_type: "Social"
   )}
 
-  before { assign(:event, event) }
+  before do
+  assign(:event, event)
+  assign(:attendances, [])  # add this
+  end
 
   it "displays the event name" do
     render
@@ -34,5 +37,43 @@ RSpec.describe "events/show", type: :view do
   it "displays the description" do
     render
     expect(rendered).to include("A test event")
+  end
+  
+  xcontext "when current_user is an admin" do
+    pending "needs to merge with OAuth"
+    let(:member) { Member.create!(first_name: "Jane", last_name: "Doe",
+                                  email: "jane@example.com") }
+    let(:attendance) { Attendance.create!(event: event, member: member,
+                                          time_of_check_in: Time.current,
+                                          role_at_time_of_check_in: "member") }
+
+    before do
+      assign(:event, event)
+      assign(:attendances, [attendance])
+      allow(view).to receive(:current_user).and_return(double(admin?: true))
+    end
+
+    it "displays the attendance table" do
+      pending "needs to merge with OAuth"
+      render
+      expect(rendered).to include("Attendance")
+      expect(rendered).to include("Jane")
+      expect(rendered).to include("Doe")
+    end
+  end
+
+  xcontext "when current_user is not an admin" do
+    pending "needs to merge with OAuth"
+    before do
+      assign(:event, event)
+      assign(:attendances, [])
+      allow(view).to receive(:current_user).and_return(nil)
+    end
+
+    it "does not display the attendance table" do
+      pending "needs to merge with OAuth"
+      render
+      expect(rendered).not_to include("Attendance")
+    end
   end
 end
