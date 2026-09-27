@@ -1,0 +1,21 @@
+<% content_for :title, "My Attendance" %>
+
+<h1>Welcome, <%= @member.first_name %></h1>
+
+<section class="card">
+  <h2>My attendance (<%= @attended_events.size %>)</h2>
+  <% if @attended_events.any? %>
+    <ul class="event-list"><%= render @attended_events %></ul>
+  <% else %>
+    <p class="muted">No attendance recorded yet. Check in at your next event!</p>
+  <% end %>
+</section>
+
+<section class="card">
+  <h2>Upcoming events</h2>
+  <% if @upcoming_events.any? %>
+    <ul class="event-list"><%= render @upcoming_events %></ul>
+  <% else %>
+    <p class="muted">No upcoming events have been posted.</p>
+  <% end %>
+</section>

@@ -17,6 +17,16 @@ abort("The Rails environment is running in production mode!") if Rails.env.produ
 require 'rspec/rails'
 # Add additional requires below this line. Rails is not loaded until this point!
 
+# --- AIChE: code coverage ---
+# During a coverage run (spec/coverage_helper.rb), load every app file so SimpleCov
+# reports on all of them, not just the ones a test happened to touch.
+# Normal test runs skip this and start faster.
+Rails.application.eager_load! if defined?(SimpleCov)
+
+# --- AIChE: Google OAuth ---
+# Never contact Google in tests; the OAuth callback returns OmniAuth.config.mock_auth instead.
+OmniAuth.config.test_mode = true
+
 # Requires supporting ruby files with custom matchers and macros, etc, in
 # spec/support/ and its subdirectories. Files matching `spec/**/*_spec.rb` are
 # run as spec files by default. This means that files in spec/support that end
@@ -31,6 +41,10 @@ require 'rspec/rails'
 # require only the support files necessary.
 #
 # Rails.root.glob('spec/support/**/*.rb').sort_by(&:to_s).each { |f| require f }
+
+# --- AIChE: shared spec helpers ---
+# Enabled so spec/support/auth_helpers.rb (create_member, sign_in_as, etc.) is loaded.
+Rails.root.glob('spec/support/**/*.rb').sort_by(&:to_s).each { |f| require f }
 
 # Ensures that the test database schema matches the current schema file.
 # If there are pending migrations it will invoke `db:test:prepare` to
@@ -76,4 +90,12 @@ RSpec.configure do |config|
   config.filter_rails_from_backtrace!
   # arbitrary gems may also be filtered via:
   # config.filter_gems_from_backtrace("gem name")
+
+  # --- AIChE: authentication test helpers (US-4, US-23) ---
+  # Makes create_member, mock_google_auth, sign_in_with_google and sign_in_as
+  # available in every spec (request specs use them to sign in; model specs use create_member).
+  config.include AuthHelpers
+
+  # Reset the fake Google account after each test so one test's sign-in can't leak into the next.
+  config.after { OmniAuth.config.mock_auth[:google_oauth2] = nil }
 end
