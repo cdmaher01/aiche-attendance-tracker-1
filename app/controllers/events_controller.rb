@@ -1,5 +1,5 @@
 class EventsController < ApplicationController
-  before_action :require_login
+  before_action :require_login, only: :index
 
   # Sort options for the Events page (US-1 AC-1.4). The first one is the default (US-2 AC-2.2).
   SORT_OPTIONS = [ [ "Newest added", "newest" ], [ "Event date", "date" ], [ "Event type", "type" ] ].freeze
@@ -43,5 +43,13 @@ class EventsController < ApplicationController
     @sort_options = SORT_OPTIONS
     @event_types = Event.where.not(event_type: [ nil, "" ]).distinct.order(:event_type).pluck(:event_type)
     @officers = Member.joins(:event_officers).distinct.order(:first_name, :last_name)
+  end
+
+  # GET /events/:id (US-20)
+  def show
+    @event = Event.includes(attendances: :member).find(params[:id])
+    @attendances = @event.attendances.order(:time_of_check_in)
+  rescue ActiveRecord::RecordNotFound
+    head :not_found
   end
 end

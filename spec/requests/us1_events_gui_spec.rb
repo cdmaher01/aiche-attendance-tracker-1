@@ -103,11 +103,11 @@ RSpec.describe "US-1 Events graphical interface", type: :request do
     it "filters by type and by officer in charge" do
       get events_path(type: "Networking")
       expect(response.body).to include("Networking Night")
-      expect(response.body).not_to include("<td class=\"events-table__name\">Resume Workshop</td>")
+      expect(response.body).not_to include(">Resume Workshop</a>")
 
       get events_path(officer_id: officer.id)
       expect(response.body).to include("Resume Workshop", "Maya Patel")
-      expect(response.body).not_to include("<td class=\"events-table__name\">Networking Night</td>")
+      expect(response.body).not_to include(">Networking Night</a>")
     end
 
     # T-US1-10 (rainy): Filters that match nothing show a helpful message.

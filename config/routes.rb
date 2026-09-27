@@ -13,6 +13,7 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   root "pages#home"
 
+  
   # --- Authentication (Google OAuth via OmniAuth) ---
   get    "login",                       to: "sessions#new",       as: :login        # US-4
   get    "admin/login",                 to: "sessions#admin_new", as: :admin_login  # US-23
@@ -23,11 +24,12 @@ Rails.application.routes.draw do
   # --- Member area: always scoped to the signed-in member (no :id in URL) ---
   resource :dashboard, only: :show
 
-  # --- Events list: every signed-in member (US-1, US-2) ---
-  resources :events, only: :index
+  # --- Events: list for signed-in members (US-1, US-2) and single-event page (US-20) ---
+  resources :events, only: [ :index, :show ]
 
   # --- Admin area: every controller inherits Admin::BaseController ---
   namespace :admin do
     resource :dashboard, only: :show
+    resources :roster, only: [ :index ]
   end
 end

@@ -74,4 +74,8 @@ gem "rubocop", "~> 1.91"
 
 gem "rspec-rails", "~> 8.0", groups: [ :development, :test ]
 
+
+
 gem "json", "< 3"
+
+gem 'ransack'
