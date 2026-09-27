@@ -60,6 +60,7 @@ group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   gem "selenium-webdriver"
+  gem "simplecov", require: false
 end
 
 gem "rexml", "~> 3.4"
@@ -67,5 +68,7 @@ gem "rexml", "~> 3.4"
 gem "rubocop", "~> 1.91"
 
 gem "rspec-rails", "~> 8.0", groups: [ :development, :test ]
+
+
 
 gem "json", "< 3"

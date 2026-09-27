@@ -38,7 +38,7 @@ RSpec.describe "events/show", type: :view do
     render
     expect(rendered).to include("A test event")
   end
-  
+
   xcontext "when current_user is an admin" do
     pending "needs to merge with OAuth"
     let(:member) { Member.create!(first_name: "Jane", last_name: "Doe",
@@ -49,7 +49,7 @@ RSpec.describe "events/show", type: :view do
 
     before do
       assign(:event, event)
-      assign(:attendances, [attendance])
+      assign(:attendances, [ attendance ])
       allow(view).to receive(:current_user).and_return(double(admin?: true))
     end
 

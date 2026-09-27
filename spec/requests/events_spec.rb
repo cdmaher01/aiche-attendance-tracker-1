@@ -24,7 +24,7 @@ RSpec.describe "Events", type: :request do
       get "/events/-1"
       expect(response).to have_http_status(:not_found)
     end
-    
+
     xcontext "when admin is logged in" do
       # add once OAuth branch is merged and admin login helper is available
       it "displays the attendance table" do
