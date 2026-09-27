@@ -1,0 +1,8 @@
+<% content_for :title, "Member Login" %>
+
+<section class="card">
+  <h1>Member Login</h1>
+  <p>Sign in with the Google account your AIChE officers have on file.</p>
+  <%= render "sessions/google_button" %>
+  <p class="muted">Officer or administrator? <%= link_to "Use the administrator login", admin_login_path %>.</p>
+</section>

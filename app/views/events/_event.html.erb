@@ -1,0 +1,7 @@
+<li class="event-row">
+  <strong><%= event.event_name %></strong>
+  <span class="muted"><%= event_time_label(event) %></span>
+  <% if event.event_location.present? %>
+    <span class="muted">· <%= event.event_location %></span>
+  <% end %>
+</li>
