@@ -8,7 +8,7 @@ RSpec.describe "US-2 Scrolling events table", type: :request do
   before { sign_in_as(member) }
 
   def create_event(name, **attributes)
-    Event.create!(event_name: name, event_time: 1.week.from_now, **attributes)
+    Event.create!(event_name: name, event_time: 1.week.from_now, event_type: "General Meeting", **attributes)
   end
 
   describe "AC-2.1: user can view all events without scrolling through an extremely long webpage" do

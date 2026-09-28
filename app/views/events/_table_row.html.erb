@@ -3,6 +3,6 @@
   <td class="events-table__key"><%= field_or_blank(event.event_location) %></td>
   <td class="events-table__key events-table__description"><%= field_or_blank(event.event_info) %></td>
   <td class="events-table__name"><%= link_to event.event_name, event_path(event) %></td>
-  <td><%= field_or_blank(event.event_type) %></td>
+  <td><%= field_or_blank(event.event_type.event_type) %></td>
   <td><%= officers_in_charge_label(event) %></td>
 </tr>

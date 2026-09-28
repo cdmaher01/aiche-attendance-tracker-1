@@ -12,11 +12,11 @@ class EventsController < ApplicationController
     @officer_id = params[:officer_id].presence
     @filters = { sort: @sort, type: @type, officer_id: @officer_id }.compact
 
-    events = Event.includes(:officers)
+    events = Event.includes(:officers, :event_type)
 
     # Filters (US-1 AC-1.4)
     if @type
-      events = events.where(event_type: @type)
+      events = events.joins(:event_type).where(event_types: { event_type: @type })
     end
     if @officer_id
       officer = Member.find_by(id: @officer_id)
@@ -26,7 +26,7 @@ class EventsController < ApplicationController
     # Sorting (US-1 AC-1.4, US-2 AC-2.2)
     events = case @sort
     when "date" then events.chronological
-    when "type" then events.order(:event_type, :event_time)
+    when "type" then events.joins(:event_type).order("event_types.event_type", :event_time)
     else events.newest_first
     end
 
@@ -41,7 +41,7 @@ class EventsController < ApplicationController
 
     # Choices for the sort and filter drop-downs
     @sort_options = SORT_OPTIONS
-    @event_types = Event.where.not(event_type: [ nil, "" ]).distinct.order(:event_type).pluck(:event_type)
+    @event_types = EventType.order(:event_type).pluck(:event_type)
     @officers = Member.joins(:event_officers).distinct.order(:first_name, :last_name)
   end
 

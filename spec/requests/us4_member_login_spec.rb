@@ -70,9 +70,10 @@ RSpec.describe "US-4 Member login", type: :request do
 
     # T-US4-7 (sunny): The dashboard lists events the member attended and upcoming events.
     it "lists my attended events and upcoming events" do
-      attended = Event.create!(event_name: "Resume Workshop", event_time: 3.days.ago, event_location: "ZACH 102")
-      Attendance.create!(member: member, event: attended, time_of_check_in: 3.days.ago)
-      Event.create!(event_name: "Networking Night", event_time: 1.week.from_now)
+      attended = Event.create!(event_name: "Resume Workshop", event_time: 3.days.ago,
+                               event_location: "ZACH 102", event_type: "Professional Development")
+      Attendance.create!(member: member, event: attended, role_at_check_in: member.role, time_of_check_in: 3.days.ago)
+      Event.create!(event_name: "Networking Night", event_time: 1.week.from_now, event_type: "Networking")
 
       sign_in_as(member)
       get dashboard_path
@@ -125,10 +126,10 @@ RSpec.describe "US-4 Member login", type: :request do
   describe "AC-4.3: my login has fewer privileges than an admin and cannot access other members' data" do
     # T-US4-13 (sunny): The dashboard shows only the signed-in member's attendance, never another member's.
     it "shows only my own attendance" do
-      mine   = Event.create!(event_name: "My Workshop",   event_time: 2.days.ago)
-      theirs = Event.create!(event_name: "Their Meeting", event_time: 3.days.ago)
-      Attendance.create!(member: member,       event: mine,   time_of_check_in: 2.days.ago)
-      Attendance.create!(member: other_member, event: theirs, time_of_check_in: 3.days.ago)
+      mine   = Event.create!(event_name: "My Workshop", event_time: 2.days.ago, event_type: "Workshop")
+      theirs = Event.create!(event_name: "Their Meeting", event_time: 3.days.ago, event_type: "Meeting")
+      Attendance.create!(member: member, event: mine, role_at_check_in: member.role, time_of_check_in: 2.days.ago)
+      Attendance.create!(member: other_member, event: theirs, role_at_check_in: other_member.role, time_of_check_in: 3.days.ago)
 
       sign_in_as(member)
       get dashboard_path
@@ -139,8 +140,9 @@ RSpec.describe "US-4 Member login", type: :request do
 
     # T-US4-14 (rainy): Adding another member's id to the URL does not reveal that member's data.
     it "ignores attempts to view another member's dashboard by id" do
-      theirs = Event.create!(event_name: "Their Meeting", event_time: 3.days.ago)
-      Attendance.create!(member: other_member, event: theirs, time_of_check_in: 3.days.ago)
+      theirs = Event.create!(event_name: "Their Meeting", event_time: 3.days.ago, event_type: "Meeting")
+      Attendance.create!(member: other_member, event: theirs,
+                         role_at_check_in: other_member.role, time_of_check_in: 3.days.ago)
 
       sign_in_as(member)
       get dashboard_path, params: { id: other_member.id, member_id: other_member.id }

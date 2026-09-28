@@ -3,7 +3,7 @@ require "rails_helper"
 # Unit tests for the Event "date added" ordering used by the Events page (US-2 AC-2.2).
 RSpec.describe Event, type: :model do
   def create_event(name, **attributes)
-    Event.create!(event_name: name, event_time: 1.week.from_now, **attributes)
+    Event.create!(event_name: name, event_time: 1.week.from_now, event_type: "General Meeting", **attributes)
   end
 
   # T-EVT-1 (sunny): newest_first lists the most recently added event first.
