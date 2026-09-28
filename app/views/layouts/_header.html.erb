@@ -10,8 +10,7 @@
       <% end %>
       <%= button_to "Sign out", logout_path, method: :delete, class: "button button--small" %>
     <% else %>
-      <%= link_to "Member login", login_path %>
-      <%= link_to "Admin login", admin_login_path %>
+        <%= link_to "Log in", login_path %>
     <% end %>
   </nav>
 </header>

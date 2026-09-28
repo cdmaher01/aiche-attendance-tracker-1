@@ -21,8 +21,8 @@ RSpec.describe "US-4 Member login", type: :request do
       get login_path
 
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include("Member Login", "Sign in with Google",
-                                       'action="/auth/google_oauth2"', 'method="post"', 'data-turbo="false"')
+      expect(response.body).to include("Log In", "Sign in with Google",
+                                       action="/auth/google_oauth2"', 'method="post"', 'data-turbo="false"')
     end
 
     # T-US4-3 (rainy): Starting Google sign-in with GET is refused (OmniAuth CSRF protection),
