@@ -6,7 +6,7 @@ RSpec.describe "US-1 Events graphical interface", type: :request do
   let!(:member) { create_member(email: "sofia@example.com", first_name: "Sofia") }
 
   def create_event(name, **attributes)
-    Event.create!(event_name: name, event_time: 1.week.from_now, **attributes)
+    Event.create!(event_name: name, event_time: 1.week.from_now, event_type: "General Meeting", **attributes)
   end
 
   describe "AC-1.1: application shows AIChE logo on Events page" do

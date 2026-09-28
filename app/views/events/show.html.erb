@@ -2,7 +2,7 @@
 
 <p><strong>Date & Time:</strong> <%= @event.event_time %></p>
 <p><strong>Location:</strong> <%= @event.event_location %></p>
-<p><strong>Type:</strong> <%= @event.event_type %></p> <%# this will need to be updated once the db adds event type as a table %>
+<p><strong>Type:</strong> <%= @event.event_type.event_type %></p>
 <p><strong>Description:</strong> <%= @event.event_info %></p>
 
 <%# <% if current_user&.admin? %>

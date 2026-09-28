@@ -1,13 +1,14 @@
 class Member < ApplicationRecord
+  belongs_to :role
   has_many :attendances
   has_many :attended_events, through: :attendances, source: :event
   has_many :event_officers
   has_many :officer_events, through: :event_officers, source: :event
 
-  validates :first_name, :last_name, :email, presence: true
+  validates :first_name, :last_name, :email, :role, presence: true
   validates :email, uniqueness: true
 
-  # Roles (members.role) that get the admin view. Change here only.
+  # Role names that get the admin view. Change here only.
   ADMIN_ROLES = %w[President Admin].freeze
 
   # Store and look up emails in one canonical form so Google's casing never matters.
@@ -23,7 +24,12 @@ class Member < ApplicationRecord
   end
 
   def admin?
-    ADMIN_ROLES.include?(role)
+    ADMIN_ROLES.include?(role&.role_name)
+  end
+
+  # Allows existing import and setup code to assign a role by its display name.
+  def role=(value)
+    super(value.is_a?(String) ? value.presence && Role.find_or_create_by!(role_name: value) : value)
   end
 
   def full_name

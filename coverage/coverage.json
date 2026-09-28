@@ -7,10 +7,10 @@
     "command_names": [
       "RSpec"
     ],
-    "project_name": "Aiche-502",
-    "timestamp": "2026-09-27T22:43:12.589+00:00",
-    "root": "/csce431/AICHE-502",
-    "commit": "ce73c24c7d83d6486ce8d93da8635c1f19887e75",
+    "project_name": "Rails",
+    "timestamp": "2026-09-28T01:27:27.342+00:00",
+    "root": "/rails",
+    "commit": "c246decbedf3c783462d418073427c909b9c316f",
     "primary_coverage": "line",
     "line_coverage": true,
     "branch_coverage": false,
@@ -18,12 +18,12 @@
   },
   "total": {
     "lines": {
-      "covered": 160,
-      "missed": 0,
-      "omitted": 128,
-      "total": 160,
-      "percent": 100.0,
-      "strength": 16.6625
+      "covered": 177,
+      "missed": 1,
+      "omitted": 143,
+      "total": 178,
+      "percent": 99.43820224719101,
+      "strength": 16.98876404494382
     }
   },
   "coverage": {
@@ -76,17 +76,17 @@
     "app/controllers/admin/roster_controller.rb": {
       "source": [
         "class Admin::RosterController < ApplicationController",
-        "  SORTABLE_COLUMNS = %w[first_name last_name email role major classification].freeze",
+        "  SORTABLE_COLUMNS = %w[first_name last_name email major classification].freeze",
         "",
         "  def index",
-        "    @members = Member.all",
+        "    @members = Member.includes(:role)",
         "    @members = @members.where(\"first_name LIKE ? OR last_name LIKE ?\",",
         "                              \"%#{params[:name]}%\", \"%#{params[:name]}%\") if params[:name].present?",
         "    @members = @members.where(major: params[:major])                      if params[:major].present?",
         "    @members = @members.where(classification: params[:classification])    if params[:classification].present?",
-        "    @members = @members.where(role: params[:role])                        if params[:role].present?",
+        "    @members = @members.joins(:role).where(roles: { role_name: params[:role] }) if params[:role].present?",
         "    sort_column = SORTABLE_COLUMNS.include?(params[:sort]) ? params[:sort] : \"last_name\"",
-        "    @members = @members.order(sort_column)",
+        "    @members = params[:sort] == \"role\" ? @members.joins(:role).order(\"roles.role_name\") : @members.order(sort_column)",
         "  end",
         "end"
       ],
@@ -289,11 +289,11 @@
         "    @officer_id = params[:officer_id].presence",
         "    @filters = { sort: @sort, type: @type, officer_id: @officer_id }.compact",
         "",
-        "    events = Event.includes(:officers)",
+        "    events = Event.includes(:officers, :event_type)",
         "",
         "    # Filters (US-1 AC-1.4)",
         "    if @type",
-        "      events = events.where(event_type: @type)",
+        "      events = events.joins(:event_type).where(event_types: { event_type: @type })",
         "    end",
         "    if @officer_id",
         "      officer = Member.find_by(id: @officer_id)",
@@ -303,7 +303,7 @@
         "    # Sorting (US-1 AC-1.4, US-2 AC-2.2)",
         "    events = case @sort",
         "    when \"date\" then events.chronological",
-        "    when \"type\" then events.order(:event_type, :event_time)",
+        "    when \"type\" then events.joins(:event_type).order(\"event_types.event_type\", :event_time)",
         "    else events.newest_first",
         "    end",
         "",
@@ -318,7 +318,7 @@
         "",
         "    # Choices for the sort and filter drop-downs",
         "    @sort_options = SORT_OPTIONS",
-        "    @event_types = Event.where.not(event_type: [ nil, \"\" ]).distinct.order(:event_type).pluck(:event_type)",
+        "    @event_types = EventType.order(:event_type).pluck(:event_type)",
         "    @officers = Member.joins(:event_officers).distinct.order(:first_name, :last_name)",
         "  end",
         "",
@@ -642,29 +642,50 @@
         "class Attendance < ApplicationRecord",
         "  belongs_to :event",
         "  belongs_to :member",
+        "  belongs_to :role_at_check_in, class_name: \"Role\"",
         "",
-        "  validates :time_of_check_in, presence: true",
+        "  validates :time_of_check_in, :role_at_check_in, presence: true",
         "  validates :member_id, uniqueness: { scope: :event_id }",
+        "",
+        "  # Keeps existing attendance import data compatible with the normalized role.",
+        "  def role_at_time_of_check_in",
+        "    role_at_check_in&.role_name",
+        "  end",
+        "",
+        "  def role_at_time_of_check_in=(value)",
+        "    self.role_at_check_in = value.is_a?(String) ? Role.find_or_create_by!(role_name: value) : value",
+        "  end",
         "end"
       ],
       "lines": [
         1,
         1,
         1,
+        1,
         null,
         1,
         1,
+        null,
+        null,
+        1,
+        0,
+        null,
+        null,
+        1,
+        7,
+        null,
         null
       ],
-      "lines_covered_percent": 100.0,
-      "covered_lines": 5,
-      "missed_lines": 0,
-      "omitted_lines": 2,
-      "total_lines": 5
+      "lines_covered_percent": 90.0,
+      "covered_lines": 9,
+      "missed_lines": 1,
+      "omitted_lines": 7,
+      "total_lines": 10
     },
     "app/models/event.rb": {
       "source": [
         "class Event < ApplicationRecord",
+        "  belongs_to :event_type",
         "  has_many :attendances",
         "  has_many :attendees, through: :attendances, source: :member",
         "  has_many :event_officers",
@@ -673,14 +694,20 @@
         "  # US-1 AC-1.3: how many events the Events page shows at a time.",
         "  PER_PAGE = 20",
         "",
-        "  validates :event_name, :event_time, presence: true",
+        "  validates :event_name, :event_time, :event_type, presence: true",
         "",
         "  scope :chronological, -> { order(:event_time) }",
         "  scope :upcoming,      -> { where(event_time: Time.current..) }",
         "  scope :newest_first,  -> { order(created_at: :desc, id: :desc) }",
+        "",
+        "  # Allows existing import and setup code to assign an event type by its display name.",
+        "  def event_type=(value)",
+        "    super(value.is_a?(String) ? EventType.find_or_create_by!(event_type: value) : value)",
+        "  end",
         "end"
       ],
       "lines": [
+        1,
         1,
         1,
         1,
@@ -695,13 +722,18 @@
         14,
         7,
         22,
+        null,
+        null,
+        1,
+        162,
+        null,
         null
       ],
       "lines_covered_percent": 100.0,
-      "covered_lines": 10,
+      "covered_lines": 13,
       "missed_lines": 0,
-      "omitted_lines": 5,
-      "total_lines": 10
+      "omitted_lines": 8,
+      "total_lines": 13
     },
     "app/models/event_officer.rb": {
       "source": [
@@ -726,18 +758,40 @@
       "omitted_lines": 2,
       "total_lines": 4
     },
+    "app/models/event_type.rb": {
+      "source": [
+        "class EventType < ApplicationRecord",
+        "  has_many :events",
+        "",
+        "  validates :event_type, presence: true, uniqueness: true",
+        "end"
+      ],
+      "lines": [
+        1,
+        1,
+        null,
+        1,
+        null
+      ],
+      "lines_covered_percent": 100.0,
+      "covered_lines": 3,
+      "missed_lines": 0,
+      "omitted_lines": 2,
+      "total_lines": 3
+    },
     "app/models/member.rb": {
       "source": [
         "class Member < ApplicationRecord",
+        "  belongs_to :role",
         "  has_many :attendances",
         "  has_many :attended_events, through: :attendances, source: :event",
         "  has_many :event_officers",
         "  has_many :officer_events, through: :event_officers, source: :event",
         "",
-        "  validates :first_name, :last_name, :email, presence: true",
+        "  validates :first_name, :last_name, :email, :role, presence: true",
         "  validates :email, uniqueness: true",
         "",
-        "  # Roles (members.role) that get the admin view. Change here only.",
+        "  # Role names that get the admin view. Change here only.",
         "  ADMIN_ROLES = %w[President Admin].freeze",
         "",
         "  # Store and look up emails in one canonical form so Google's casing never matters.",
@@ -753,7 +807,12 @@
         "  end",
         "",
         "  def admin?",
-        "    ADMIN_ROLES.include?(role)",
+        "    ADMIN_ROLES.include?(role&.role_name)",
+        "  end",
+        "",
+        "  # Allows existing import and setup code to assign a role by its display name.",
+        "  def role=(value)",
+        "    super(value.is_a?(String) ? value.presence && Role.find_or_create_by!(role_name: value) : value)",
         "  end",
         "",
         "  def full_name",
@@ -767,6 +826,7 @@
         1,
         1,
         1,
+        1,
         null,
         1,
         1,
@@ -775,7 +835,7 @@
         1,
         null,
         null,
-        292,
+        333,
         null,
         null,
         null,
@@ -790,16 +850,44 @@
         86,
         null,
         null,
+        null,
+        1,
+        134,
+        null,
+        null,
         1,
         9,
         null,
         null
       ],
       "lines_covered_percent": 100.0,
-      "covered_lines": 17,
+      "covered_lines": 20,
       "missed_lines": 0,
-      "omitted_lines": 15,
-      "total_lines": 17
+      "omitted_lines": 18,
+      "total_lines": 20
+    },
+    "app/models/role.rb": {
+      "source": [
+        "class Role < ApplicationRecord",
+        "  has_many :members",
+        "  has_many :attendances, foreign_key: :role_at_check_in_id, inverse_of: :role_at_check_in",
+        "",
+        "  validates :role_name, presence: true, uniqueness: true",
+        "end"
+      ],
+      "lines": [
+        1,
+        1,
+        1,
+        null,
+        1,
+        null
+      ],
+      "lines_covered_percent": 100.0,
+      "covered_lines": 4,
+      "missed_lines": 0,
+      "omitted_lines": 2,
+      "total_lines": 4
     }
   },
   "groups": {
@@ -842,19 +930,21 @@
     },
     "Models": {
       "lines": {
-        "covered": 38,
-        "missed": 0,
-        "omitted": 25,
-        "total": 38,
-        "percent": 100.0,
-        "strength": 15.578947368421053
+        "covered": 55,
+        "missed": 1,
+        "omitted": 40,
+        "total": 56,
+        "percent": 98.21428571428571,
+        "strength": 16.964285714285715
       },
       "files": [
         "app/models/application_record.rb",
         "app/models/attendance.rb",
         "app/models/event.rb",
         "app/models/event_officer.rb",
-        "app/models/member.rb"
+        "app/models/event_type.rb",
+        "app/models/member.rb",
+        "app/models/role.rb"
       ]
     }
   },
@@ -1393,6 +1483,168 @@
           "line": 100.0
         },
         "app/models/member.rb": {
+          "line": 100.0
+        }
+      }
+    },
+    {
+      "created_at": "2026-09-28T00:21:29Z",
+      "branch": "update_db",
+      "commit": "c246decbedf3c783462d418073427c909b9c316f",
+      "totals": {
+        "line": 56.74
+      },
+      "groups": {
+        "Controllers": {
+          "line": 40.17
+        },
+        "Helpers": {
+          "line": 70.0
+        },
+        "Models": {
+          "line": 87.5
+        }
+      },
+      "files": {
+        "app/controllers/admin/base_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/dashboards_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/roster_controller.rb": {
+          "line": 30.0
+        },
+        "app/controllers/application_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/concerns/authentication.rb": {
+          "line": 46.15
+        },
+        "app/controllers/dashboards_controller.rb": {
+          "line": 50.0
+        },
+        "app/controllers/events_controller.rb": {
+          "line": 15.62
+        },
+        "app/controllers/pages_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/sessions_controller.rb": {
+          "line": 40.74
+        },
+        "app/helpers/admin/roster_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/application_helper.rb": {
+          "line": 66.66
+        },
+        "app/helpers/events_helper.rb": {
+          "line": 60.0
+        },
+        "app/helpers/pages_helper.rb": {
+          "line": 100.0
+        },
+        "app/models/application_record.rb": {
+          "line": 100.0
+        },
+        "app/models/attendance.rb": {
+          "line": 80.0
+        },
+        "app/models/event.rb": {
+          "line": 100.0
+        },
+        "app/models/event_officer.rb": {
+          "line": 100.0
+        },
+        "app/models/event_type.rb": {
+          "line": 100.0
+        },
+        "app/models/member.rb": {
+          "line": 75.0
+        },
+        "app/models/role.rb": {
+          "line": 100.0
+        }
+      }
+    },
+    {
+      "created_at": "2026-09-28T01:27:27Z",
+      "branch": "update_db",
+      "commit": "c246decbedf3c783462d418073427c909b9c316f",
+      "totals": {
+        "line": 99.43
+      },
+      "groups": {
+        "Controllers": {
+          "line": 100.0
+        },
+        "Helpers": {
+          "line": 100.0
+        },
+        "Models": {
+          "line": 98.21
+        }
+      },
+      "files": {
+        "app/controllers/admin/base_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/dashboards_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/roster_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/application_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/concerns/authentication.rb": {
+          "line": 100.0
+        },
+        "app/controllers/dashboards_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/events_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/pages_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/sessions_controller.rb": {
+          "line": 100.0
+        },
+        "app/helpers/admin/roster_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/application_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/events_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/pages_helper.rb": {
+          "line": 100.0
+        },
+        "app/models/application_record.rb": {
+          "line": 100.0
+        },
+        "app/models/attendance.rb": {
+          "line": 90.0
+        },
+        "app/models/event.rb": {
+          "line": 100.0
+        },
+        "app/models/event_officer.rb": {
+          "line": 100.0
+        },
+        "app/models/event_type.rb": {
+          "line": 100.0
+        },
+        "app/models/member.rb": {
+          "line": 100.0
+        },
+        "app/models/role.rb": {
           "line": 100.0
         }
       }
