@@ -1,0 +1,37 @@
+<%= form_with model: [ :admin, event ], class: "event-form" do |form| %>
+  <% if event.errors.any? %>
+    <section class="flash flash--alert" aria-labelledby="form-errors">
+      <h2 id="form-errors"><%= pluralize(event.errors.count, "error") %> prevented this event from being saved</h2>
+      <ul>
+        <% event.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+
+  <div class="event-form__fields">
+    <%= form.label :event_name, "Event name" %>
+    <%= form.text_field :event_name, required: true %>
+
+    <%= form.label :event_time, "Date and time" %>
+    <%= form.datetime_local_field :event_time, required: true %>
+
+    <%= form.label :event_location, "Location" %>
+    <%= form.text_field :event_location %>
+
+    <%= form.label :event_info, "Description" %>
+    <%= form.text_area :event_info, rows: 5 %>
+
+    <%= form.label :event_type_id, "Event type" %>
+    <%= form.collection_select :event_type_id, @event_types, :id, :event_type, { include_blank: "Select a type" }, required: true %>
+
+    <%= form.label :officer_ids, "Officer leads" %>
+    <%= form.collection_select :officer_ids, @officers, :id, :full_name, {}, multiple: true %>
+  </div>
+
+  <div class="actions">
+    <%= form.submit class: "button" %>
+    <%= link_to "Cancel", admin_events_path %>
+  </div>
+<% end %>

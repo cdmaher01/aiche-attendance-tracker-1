@@ -94,24 +94,23 @@ RSpec.describe "US-23 Administrator login", type: :request do
     end
   end
 
-  describe "AC-23.3: from the admin page I can add events and add members/officers (buttons only for now)" do
+  describe "AC-23.3: from the admin page I can manage events and add members/officers" do
     before { sign_in_as(admin) }
 
-    # T-US23-10 (sunny): The admin dashboard shows the "Add event" and "Add member / officer" buttons.
-    it "shows the Add event and Add member / officer buttons" do
+    # T-US23-10 (sunny): The admin dashboard links to event management and shows the future member control.
+    it "shows the Manage events link and Add member / officer button" do
       get admin_dashboard_path
 
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include("Add event", "Add member / officer")
+      expect(response.body).to include("Manage events", "Add member / officer", %(href="#{admin_events_path}"))
     end
 
-    # T-US23-11 (rainy): The buttons are disabled until their features are built, so clicking them can't fail silently.
-    it "disables the buttons until their features exist" do
+    # T-US23-11 (rainy): Only the unimplemented member/officer control remains disabled.
+    it "keeps the unavailable member/officer control disabled" do
       get admin_dashboard_path
 
-      expect(response.body).to match(%r{<button[^>]*disabled[^>]*>Add event</button>})
       expect(response.body).to match(%r{<button[^>]*disabled[^>]*>Add member / officer</button>})
-      expect(response.body).to include("These actions are coming in a future sprint.")
+      expect(response.body).to include("Member and officer management is coming in a future sprint.")
     end
 
     # T-US23-12 (sunny): The admin's navigation links to both the admin dashboard and their own attendance page.
