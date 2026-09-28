@@ -49,3 +49,9 @@ body { font-family: system-ui, sans-serif; margin: 0; color: #222; }
 .events-table__description { min-width: 16rem; white-space: pre-line; }
 .events-table__name { font-weight: 700; }
 .pagination { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 1rem; }
+
+/* Admin event form */
+.event-form { max-width: 42rem; }
+.event-form__fields { display: grid; gap: .4rem; margin-bottom: 1rem; }
+.event-form__fields input, .event-form__fields textarea, .event-form__fields select { font: inherit; padding: .4rem; }
+.event-form__fields select[multiple] { min-height: 6rem; }
