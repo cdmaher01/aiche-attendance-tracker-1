@@ -1,23 +1,65 @@
-<h1>TEMP Events INDEX FOR TESTING, US-1 WILL MAKE THE ACTUAL THING</h1>
-<table>
-  <thead>
-    <tr>
-      <th>Event</th>
-      <th>Type</th>
-      <th>Date & Time</th>
-      <th>Location</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <% @events.each do |event| %>
-      <tr>
-        <td><%= link_to event.event_name, event_path(event) %></td>
-        <td><%= event.event_type%></td>
-        <td><%= event.event_time %></td>
-        <td><%= event.event_location %></td>
-        <td><%= event.event_info %></td>
-      </tr>
-    <% end %>
-  </tbody>
-</table>
+<% content_for :title, "Events" %>
+
+<section class="events-hero">
+  <%= image_tag "aiche_logo.svg", alt: "AIChE logo", class: "events-hero__logo" %>
+  <div>
+    <h1>Chapter events</h1>
+    <p class="muted">Every event posted by AIChE officers. Newest events are listed first.</p>
+  </div>
+</section>
+
+<%= form_with url: events_path, method: :get, class: "events-filters" do %>
+  <label>
+    Sort by
+    <%= select_tag :sort, options_for_select(@sort_options, @sort) %>
+  </label>
+  <label>
+    Type
+    <%= select_tag :type, options_for_select(@event_types, @type), include_blank: "All types" %>
+  </label>
+  <label>
+    Officer in charge
+    <%= select_tag :officer_id, options_from_collection_for_select(@officers, :id, :full_name, @officer_id),
+                   include_blank: "All officers" %>
+  </label>
+  <%= submit_tag "Apply", name: nil, class: "button button--small" %>
+  <%= link_to "Clear", events_path %>
+<% end %>
+
+<% if @events.any? %>
+  <p class="muted">Showing <%= @events.size %> of <%= pluralize(@total_count, "event") %></p>
+
+  <div class="table-scroll" role="region" aria-label="Events table" tabindex="0">
+    <table class="events-table">
+      <thead>
+        <tr>
+          <th scope="col" class="events-table__key">Date &amp; Time</th>
+          <th scope="col" class="events-table__key">Location</th>
+          <th scope="col" class="events-table__key">Description</th>
+          <th scope="col">Event</th>
+          <th scope="col">Type</th>
+          <th scope="col">Officer in charge</th>
+        </tr>
+      </thead>
+      <tbody>
+        <%= render partial: "events/table_row", collection: @events, as: :event %>
+      </tbody>
+    </table>
+  </div>
+
+  <% if @total_pages > 1 %>
+    <nav class="pagination" aria-label="Event pages">
+      <% if @page > 1 %>
+        <%= link_to "← Previous", events_path(@filters.merge(page: @page - 1)) %>
+      <% end %>
+      <span>Page <%= @page %> of <%= @total_pages %></span>
+      <% if @page < @total_pages %>
+        <%= link_to "Next →", events_path(@filters.merge(page: @page + 1)) %>
+      <% end %>
+    </nav>
+  <% end %>
+<% elsif @type || @officer_id %>
+  <p class="muted">No events match these filters. <%= link_to "Show all events", events_path %>.</p>
+<% else %>
+  <p class="muted">No events have been posted yet. Check back soon!</p>
+<% end %>
