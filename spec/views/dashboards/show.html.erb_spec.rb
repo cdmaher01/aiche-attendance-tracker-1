@@ -34,7 +34,7 @@ RSpec.describe "dashboards/show", type: :view do
   it "displays attendance count and event details in the specified columns" do
     render
 
-    expect(rendered).to include("My attendance (2)")
+    expect(rendered).to include("My Attendance", "Showing 2 attendance records")
     expect(rendered).to include("Event", "Date &amp; Time", "Location", "Check in Time")
     expect(rendered).to include("Newer Event", "Room 202", "Older Event", "Room 101")
     expect(rendered).to include(newer_event.event_time.strftime("%a, %b %-d, %Y · %-I:%M %p"))
@@ -60,6 +60,8 @@ RSpec.describe "dashboards/show", type: :view do
 
     expect(rendered).to have_field("start_at", type: "datetime-local")
     expect(rendered).to have_field("end_at", type: "datetime-local")
+    expect(rendered).to have_button("Apply", class: "button button--small")
+    expect(rendered).to have_link("Clear", href: dashboard_path)
   end
 
   context "when the member has no attendance" do
@@ -68,8 +70,17 @@ RSpec.describe "dashboards/show", type: :view do
     it "shows an empty attendance message and a zero count" do
       render
 
-      expect(rendered).to include("My attendance (0)")
+      expect(rendered).to include("My Attendance", "Showing 0 attendance records")
       expect(rendered).to include("No attendance recorded yet. Check in at your next event!")
+    end
+
+    it "shows a filter-specific message when a time range is active" do
+      assign(:start_at, "2025-05-01T00:00")
+
+      render
+
+      expect(rendered).to include("No attendance records within this time frame.")
+      expect(rendered).not_to include("No attendance recorded yet. Check in at your next event!")
     end
   end
 end

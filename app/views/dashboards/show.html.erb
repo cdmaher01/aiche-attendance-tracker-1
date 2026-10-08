@@ -3,7 +3,7 @@
 <h1>Welcome, <%= @member.first_name %></h1>
 
 <section class="card">
-  <h2>My attendance (<%= @attended_events.size %>)</h2>
+  <h2>My Attendance</h2>
   <%= form_with url: dashboard_path, method: :get do %>
     <div class="filter-fields">
       <div>
@@ -14,9 +14,12 @@
         <%= label_tag :end_at, "End date & time" %>
         <%= datetime_local_field_tag :end_at, @end_at, id: "end_at" %>
       </div>
-      <%= submit_tag "Filter" %>
+      <%= submit_tag "Apply", name: nil, class: "button button--small" %>
+      <%= link_to "Clear", dashboard_path %>
     </div>
   <% end %>
+
+  <p class="muted">Showing <%= pluralize(@attended_events.size, "attendance record") %></p>
 
   <% if @attended_events.any? %>
     <div class="table-scroll" role="region" aria-label="My attendance table" tabindex="0">
@@ -43,7 +46,11 @@
       </table>
     </div>
   <% else %>
-    <p class="muted">No attendance recorded yet. Check in at your next event!</p>
+    <% if @start_at.present? || @end_at.present? %>
+      <p class="muted">No attendance records within this time frame.</p>
+    <% else %>
+      <p class="muted">No attendance recorded yet. Check in at your next event!</p>
+    <% end %>
   <% end %>
 </section>
 
