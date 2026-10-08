@@ -7,6 +7,7 @@ class Admin::MembersController < Admin::BaseController
 
   def create
     @member = Member.new(member_params)
+    @member.role = "Member"
     if @member.save
       redirect_to admin_roster_index_path, notice: "Member created successfully."
     else
@@ -41,7 +42,6 @@ class Admin::MembersController < Admin::BaseController
       :first_name,
       :last_name,
       :email,
-      :role,
       :classification,
       :major
     )

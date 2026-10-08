@@ -1,2 +1,3 @@
-<h1>Admin::Members#new</h1>
-<p>Find me in app/views/admin/members/new.html.erb</p>
+<h1>New Member</h1>
+<%= render 'form', member: @member %>
+<%= link_to "Back to Roster", admin_roster_index_path %>
