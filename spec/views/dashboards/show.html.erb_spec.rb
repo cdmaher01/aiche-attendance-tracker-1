@@ -1,0 +1,75 @@
+require "rails_helper"
+
+RSpec.describe "dashboards/show", type: :view do
+  let(:member) { Member.create!(first_name: "Ada", last_name: "Lovelace",
+                                email: "ada@example.com", role: "Member") }
+  let(:event_type) { EventType.create!(event_type: "General Meeting") }
+  let(:older_event) do
+    Event.create!(event_name: "Older Event",
+                  event_time: Time.zone.parse("2025-03-10 18:00"),
+                  event_location: "Room 101",
+                  event_info: "An older event",
+                  event_type:)
+  end
+  let(:newer_event) do
+    Event.create!(event_name: "Newer Event",
+                  event_time: Time.zone.parse("2025-04-10 18:00"),
+                  event_location: "Room 202",
+                  event_info: "A newer event",
+                  event_type:)
+  end
+  let(:check_in_time) { Time.zone.parse("2025-04-10 17:45") }
+
+  before do
+    Attendance.create!(event: older_event, member:, time_of_check_in: check_in_time - 1.month,
+                       role_at_time_of_check_in: "Member")
+    Attendance.create!(event: newer_event, member:, time_of_check_in: check_in_time,
+                       role_at_time_of_check_in: "Member")
+    assign(:member, member)
+    assign(:attended_events, [ newer_event, older_event ])
+    assign(:attendances_by_event_id, member.attendances.index_by(&:event_id))
+    assign(:upcoming_events, [])
+  end
+
+  it "displays attendance count and event details in the specified columns" do
+    render
+
+    expect(rendered).to include("My attendance (2)")
+    expect(rendered).to include("Event", "Date &amp; Time", "Location", "Check in Time")
+    expect(rendered).to include("Newer Event", "Room 202", "Older Event", "Room 101")
+    expect(rendered).to include(newer_event.event_time.strftime("%a, %b %-d, %Y · %-I:%M %p"))
+    expect(rendered).to include(older_event.event_time.strftime("%a, %b %-d, %Y · %-I:%M %p"))
+    expect(rendered).to include(check_in_time.strftime("%a, %b %-d, %Y · %-I:%M %p"))
+  end
+
+  it "shows the newest attended event before older events" do
+    render
+
+    expect(rendered.index("Newer Event")).to be < rendered.index("Older Event")
+  end
+
+  it "links each attended event to its event details page" do
+    render
+
+    expect(rendered).to have_link("Newer Event", href: event_path(newer_event))
+    expect(rendered).to have_link("Older Event", href: event_path(older_event))
+  end
+
+  it "provides date and time range filters" do
+    render
+
+    expect(rendered).to have_field("start_at", type: "datetime-local")
+    expect(rendered).to have_field("end_at", type: "datetime-local")
+  end
+
+  context "when the member has no attendance" do
+    before { assign(:attended_events, Event.none) }
+
+    it "shows an empty attendance message and a zero count" do
+      render
+
+      expect(rendered).to include("My attendance (0)")
+      expect(rendered).to include("No attendance recorded yet. Check in at your next event!")
+    end
+  end
+end

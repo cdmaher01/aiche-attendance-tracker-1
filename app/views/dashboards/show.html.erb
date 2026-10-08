@@ -4,8 +4,42 @@
 
 <section class="card">
   <h2>My attendance (<%= @attended_events.size %>)</h2>
+  <%= form_with url: dashboard_path, method: :get do %>
+    <div class="filter-fields">
+      <div>
+        <%= label_tag :start_at, "Start date & time" %>
+        <%= datetime_local_field_tag :start_at, @start_at, id: "start_at" %>
+      </div>
+      <div>
+        <%= label_tag :end_at, "End date & time" %>
+        <%= datetime_local_field_tag :end_at, @end_at, id: "end_at" %>
+      </div>
+      <%= submit_tag "Filter" %>
+    </div>
+  <% end %>
+
   <% if @attended_events.any? %>
-    <ul class="event-list"><%= render @attended_events %></ul>
+    <table>
+      <thead>
+        <tr>
+          <th>Event</th>
+          <th>Date &amp; Time</th>
+          <th>Location</th>
+          <th>Check in Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @attended_events.each do |event| %>
+          <% attendance = @attendances_by_event_id.fetch(event.id) %>
+          <tr>
+            <td><%= link_to event.event_name, event_path(event) %></td>
+            <td><%= event_time_label(event) %></td>
+            <td><%= field_or_blank(event.event_location) %></td>
+            <td><%= attendance.time_of_check_in.strftime("%a, %b %-d, %Y · %-I:%M %p") %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
   <% else %>
     <p class="muted">No attendance recorded yet. Check in at your next event!</p>
   <% end %>
