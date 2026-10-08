@@ -17,6 +17,7 @@
       <th><%= link_to "Role", admin_roster_index_path(params.permit(:name, :major, :classification, :role).merge(sort: "role")) %></th>
       <th><%= link_to "Major", admin_roster_index_path(params.permit(:name, :major, :classification, :role).merge(sort: "major")) %></th>
       <th><%= link_to "Classification", admin_roster_index_path(params.permit(:name, :major, :classification, :role).merge(sort: "classification")) %></th>
+      <th></th>
     </tr>
   </thead>
   <tbody>
@@ -28,6 +29,7 @@
         <td><%= member.role.role_name %></td>
         <td><%= member.major %></td>
         <td><%= member.classification %></td>
+        <td><%= link_to "Manage", %>
       </tr>
     <% end %>
   </tbody>

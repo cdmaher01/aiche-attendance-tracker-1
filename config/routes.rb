@@ -32,6 +32,7 @@ Rails.application.routes.draw do
     resource :dashboard, only: :show
     resources :roster, only: [ :index ]
     resources :events, except: :show
+    resources :members, only: [ :new, :create, :edit, :update, :destroy ]
   end
 
   namespace :api do
