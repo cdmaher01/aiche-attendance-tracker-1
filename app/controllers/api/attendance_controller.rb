@@ -3,7 +3,7 @@ class Api::AttendanceController < ApplicationController
   before_action :verify_api_key
 
   def create
-    event = Event.find(params[:event_id])
+    event = Event.find(params[:id])
 
     member = Member.find_or_initialize_by(email: params[:email])
     member.assign_attributes(
@@ -12,13 +12,17 @@ class Api::AttendanceController < ApplicationController
       classification: params[:classification],
       major:          params[:major]
     )
+
+    # role= setter handles string → Role lookup automatically
+    # only set role if member is new — don't overwrite existing role
+    member.role = "Member" if member.new_record?
     member.save!
 
     Attendance.create!(
       event:                    event,
       member:                   member,
       time_of_check_in:         params[:timestamp],
-      role_at_time_of_check_in: member.role
+      role_at_time_of_check_in: member.role&.role_name
     )
 
     head :ok
