@@ -19,27 +19,29 @@
   <% end %>
 
   <% if @attended_events.any? %>
-    <table>
-      <thead>
-        <tr>
-          <th>Event</th>
-          <th>Date &amp; Time</th>
-          <th>Location</th>
-          <th>Check in Time</th>
-        </tr>
-      </thead>
-      <tbody>
-        <% @attended_events.each do |event| %>
-          <% attendance = @attendances_by_event_id.fetch(event.id) %>
+    <div class="table-scroll" role="region" aria-label="My attendance table" tabindex="0">
+      <table class="events-table">
+        <thead>
           <tr>
-            <td><%= link_to event.event_name, event_path(event) %></td>
-            <td><%= event_time_label(event) %></td>
-            <td><%= field_or_blank(event.event_location) %></td>
-            <td><%= attendance.time_of_check_in.strftime("%a, %b %-d, %Y · %-I:%M %p") %></td>
+            <th scope="col" class="events-table__key">Event</th>
+            <th scope="col" class="events-table__key">Date &amp; Time</th>
+            <th scope="col" class="events-table__key">Location</th>
+            <th scope="col" class="events-table__key">Check in Time</th>
           </tr>
-        <% end %>
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          <% @attended_events.each do |event| %>
+            <% attendance = @attendances_by_event_id.fetch(event.id) %>
+            <tr>
+              <td class="events-table__name"><%= link_to event.event_name, event_path(event) %></td>
+              <td><%= event_time_label(event) %></td>
+              <td><%= field_or_blank(event.event_location) %></td>
+              <td><%= attendance.time_of_check_in.strftime("%a, %b %-d, %Y · %-I:%M %p") %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
   <% else %>
     <p class="muted">No attendance recorded yet. Check in at your next event!</p>
   <% end %>
