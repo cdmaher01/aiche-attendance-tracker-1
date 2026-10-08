@@ -33,4 +33,8 @@ Rails.application.routes.draw do
     resources :roster, only: [ :index ]
     resources :events, except: :show
   end
+
+  namespace :api do
+    post 'attendance', to: 'attendance#create'
+  end
 end
