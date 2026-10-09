@@ -15,31 +15,31 @@ RSpec.describe "events/show", type: :view do
   end
 
   # AC-20.1
-  it "AC-20.1: displays the event name" do
+  it "T-20.1: displays the event name" do
     render
     expect(rendered).to include("Test Event")
   end
 
   # AC-20.1
-  it "AC-20.1: displays the date and time label" do
+  it "T-20.1: displays the date and time label" do
     render
     expect(rendered).to include("Date &amp; Time")
   end
 
   # AC-20.1
-  it "AC-20.1: displays the location" do
+  it "T-20.1: displays the location" do
     render
     expect(rendered).to include("TEST ROOM")
   end
 
   # AC-20.1
-  it "AC-20.1: displays the event type" do
+  it "T-20.1: displays the event type" do
     render
     expect(rendered).to include("Social")
   end
 
   # AC-20.1
-  it "AC-20.1: displays the description" do
+  it "T-20.1: displays the description" do
     render
     expect(rendered).to include("A test event")
   end
@@ -59,7 +59,7 @@ RSpec.describe "events/show", type: :view do
     end
 
     # AC-20.1
-    it "AC-20.1: displays the attendance table" do
+    it "T-20.1: displays the attendance table" do
       render
       expect(rendered).to include("Attendance")
       expect(rendered).to include("Jane")
@@ -67,7 +67,7 @@ RSpec.describe "events/show", type: :view do
     end
 
     # AC-20.1
-    it "AC-20.1: displays attendance count" do
+    it "T-20.1: displays attendance count" do
       render
       expect(rendered).to include("Attendance (1)")
     end
@@ -81,7 +81,7 @@ RSpec.describe "events/show", type: :view do
     end
 
     # AC-20.1
-    it "AC-20.1: does not display the attendance table" do
+    it "T-20.1: does not display the attendance table" do
       render
       expect(rendered).not_to include("Attendance")
     end

@@ -11,37 +11,37 @@ RSpec.describe "Events", type: :request do
     )}
 
     # AC-20.1
-    it "AC-20.1: returns http success for a valid event" do
+    it "T-20.1: returns http success for a valid event" do
       get "/events/#{event.id}"
       expect(response).to have_http_status(:success)
     end
 
     # AC-20.1
-    it "AC-20.1: displays the event name" do
+    it "T-20.1: displays the event name" do
       get "/events/#{event.id}"
       expect(response.body).to include("Test Event")
     end
 
     # AC-20.1
-    it "AC-20.1: displays the event time" do
+    it "T-20.1: displays the event time" do
       get "/events/#{event.id}"
       expect(response.body).to include("Date &amp; Time")
     end
 
     # AC-20.1
-    it "AC-20.1: displays the event location" do
+    it "T-20.1: displays the event location" do
       get "/events/#{event.id}"
       expect(response.body).to include("TEST ROOM")
     end
 
     # AC-20.1
-    it "AC-20.1: displays the event type" do
+    it "T-20.1: displays the event type" do
       get "/events/#{event.id}"
       expect(response.body).to include("Social")
     end
 
     # AC-20.1
-    it "AC-20.1: displays the event description" do
+    it "T-20.1: displays the event description" do
       get "/events/#{event.id}"
       expect(response.body).to include("A test event")
     end
@@ -54,14 +54,14 @@ RSpec.describe "Events", type: :request do
     context "when admin is logged in" do
       before { sign_in_as(admin) }
 
-      it "AC-20.1: displays attendance table when admin is logged in" do
+      it "T-20.1: displays attendance table when admin is logged in" do
         get "/events/#{event.id}"
         expect(response.body).to include("Attendance")
       end
     end
 
     context "when not logged in" do
-      it "AC-20.1: hides attendance table when not logged in" do
+      it "T-20.1: hides attendance table when not logged in" do
         get "/events/#{event.id}"
         expect(response.body).not_to include("Attendance")
       end
