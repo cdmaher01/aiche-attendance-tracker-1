@@ -16,6 +16,7 @@ class Api::AttendanceController < ApplicationController
     # role= setter handles string → Role lookup automatically
     # only set role if member is new — don't overwrite existing role
     member.role = "Member" if member.new_record?
+    member.auto_created = true if member.new_record?
     member.save!
 
     Attendance.create!(

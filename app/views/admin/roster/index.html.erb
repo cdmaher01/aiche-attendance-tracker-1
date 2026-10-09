@@ -19,6 +19,7 @@
       <th><%= link_to "Role", admin_roster_index_path(params.permit(:name, :major, :classification, :role).merge(sort: "role")) %></th>
       <th><%= link_to "Major", admin_roster_index_path(params.permit(:name, :major, :classification, :role).merge(sort: "major")) %></th>
       <th><%= link_to "Classification", admin_roster_index_path(params.permit(:name, :major, :classification, :role).merge(sort: "classification")) %></th>
+      <th>Auto-Created?</th>
       <th></th>
       <th></th>
     </tr>
@@ -32,6 +33,7 @@
         <td><%= member.role.role_name %></td>
         <td><%= member.major %></td>
         <td><%= member.classification %></td>
+        <td><%= member.auto_created %></td>
         <td class="actions">
               <%= link_to "Edit", edit_admin_member_path(member), class: "button button--small button--secondary" %>
               <%= button_to "Delete", admin_member_path(member), method: :delete, class: "button button--small",
