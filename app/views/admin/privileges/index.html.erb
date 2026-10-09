@@ -20,8 +20,12 @@
           <td><%= member.email %></td>
           <td><%= member.role.role_name %></td>
           <td class="actions">
-            <% if member.admin? %>
-              <span class="muted">Admin</span>
+            <% if member == current_member %>
+              <span class="muted">You</span>
+            <% elsif member.admin? %>
+              <%= button_to "Revoke admin", revoke_admin_privilege_path(member), method: :patch,
+                            class: "button button--small button--secondary",
+                            data: { turbo_confirm: "Revoke admin status from #{member.full_name}?" } %>
             <% else %>
               <%= button_to "Grant admin", grant_admin_privilege_path(member), method: :patch,
                             class: "button button--small",

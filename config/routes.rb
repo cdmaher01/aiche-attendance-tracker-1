@@ -35,6 +35,7 @@ Rails.application.routes.draw do
     resources :privileges, only: :index do
       member do
         patch :grant
+        patch :revoke
       end
     end
   end

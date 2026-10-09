@@ -3,8 +3,9 @@ module Admin
   # Admin::BaseController already blocks anyone who isn't an admin (AC-12.4).
   class PrivilegesController < BaseController
     GRANTED_ROLE = "Admin".freeze
+    REVOKED_ROLE = "Member".freeze
 
-    before_action :set_member, only: [ :grant ]
+    before_action :set_member, only: [ :grant, :revoke ]
 
     # GET /admin/privileges
     def index
@@ -18,6 +19,19 @@ module Admin
       else
         @member.update!(role: GRANTED_ROLE)
         redirect_to admin_privileges_path, notice: "#{@member.full_name} is now an admin."
+      end
+    end
+
+    # PATCH /admin/privileges/:id/revoke
+    # Admins can't revoke themselves, so the chapter always keeps at least one admin.
+    def revoke
+      if @member == current_member
+        redirect_to admin_privileges_path, alert: "You can't revoke your own admin status."
+      elsif !@member.admin?
+        redirect_to admin_privileges_path, alert: "#{@member.full_name} is not an admin."
+      else
+        @member.update!(role: REVOKED_ROLE)
+        redirect_to admin_privileges_path, notice: "#{@member.full_name} is no longer an admin."
       end
     end
 
