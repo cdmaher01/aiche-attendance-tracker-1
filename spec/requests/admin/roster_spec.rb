@@ -8,11 +8,14 @@ classification: "Junior", major: "CHEN") }
     Member.create!(first_name: "John", last_name: "Smith", email: "john@example.com", role: "officer",
 classification: "Senior", major: "MEEN") }
 
-     describe "GET /admin/roster" do
-          it "returns http success" do
-               get admin_roster_index_path
-               expect(response).to have_http_status(:success)
-          end
+  # US-13: the roster is admin-only, so sign in as an admin first.
+  before { sign_in_as(create_member(email: "admin@example.com", role: "President", first_name: "Avery", last_name: "Admin")) }
+
+  describe "GET /admin/roster" do
+    it "returns http success" do
+      get admin_roster_index_path
+      expect(response).to have_http_status(:success)
+    end
 
           it "displays all members" do
                get admin_roster_index_path

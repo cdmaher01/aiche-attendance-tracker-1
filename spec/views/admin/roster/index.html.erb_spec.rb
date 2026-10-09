@@ -1,14 +1,22 @@
 require 'rails_helper'
 
 RSpec.describe "admin/roster/index", type: :view do
-     let!(:member1) {
- Member.create!(first_name: "Jane", last_name: "Doe",   email: "jane@example.com", role: "member",
-classification: "Junior", major: "CHEN") }
-     let!(:member2) {
-    Member.create!(first_name: "John", last_name: "Smith", email: "john@example.com", role: "officer",
-classification: "Senior", major: "MEEN") }
+     let!(:member1) do
+          Member.create!(first_name: "Jane", last_name: "Doe", email: "jane@example.com",
+                         role: "member", classification: "Junior", major: "CHEN")
+     end
+     let!(:member2) do
+          Member.create!(first_name: "John", last_name: "Smith", email: "john@example.com",
+                         role: "officer", classification: "Senior", major: "MEEN")
+     end
 
-     before { assign(:members, Member.all) }
+     # US-13: the view also needs the current filters and the role/major dropdown options.
+     before do
+          assign(:members, Member.includes(:role).all)
+          assign(:filters, {}.with_indifferent_access)
+          assign(:roles, Role.in_roster_order.pluck(:role_name))
+          assign(:majors, Member.where.not(major: nil).distinct.order(:major).pluck(:major))
+     end
 
      it "displays the roster heading" do
           render
