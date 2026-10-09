@@ -55,6 +55,7 @@ RSpec.describe "events/show", type: :view do
     before do
       assign(:event, event)
       assign(:attendances, [ attendance ])
+      assign(:show_attendance, false)
       without_partial_double_verification do
         allow(view).to receive(:current_member)
           .and_return(double("Member", admin?: true))
