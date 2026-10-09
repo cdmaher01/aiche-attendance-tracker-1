@@ -1,0 +1,39 @@
+<% content_for :title, "Admin Privileges" %>
+
+<h1>Admin privileges</h1>
+<p class="muted">Grant admin status to newly elected officers, or revoke it from outgoing ones. Admins can see every member's attendance.</p>
+
+<div class="table-scroll" role="region" aria-label="Admin privileges table" tabindex="0">
+  <table class="events-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @members.each do |member| %>
+        <tr id="member_<%= member.id %>">
+          <td><%= member.full_name %></td>
+          <td><%= member.email %></td>
+          <td><%= member.role.role_name %></td>
+          <td class="actions">
+            <% if member == current_member %>
+              <span class="muted">You</span>
+            <% elsif member.admin? %>
+              <%= button_to "Revoke admin", revoke_admin_privilege_path(member), method: :patch,
+                            class: "button button--small button--secondary",
+                            data: { turbo_confirm: "Revoke admin status from #{member.full_name}?" } %>
+            <% else %>
+              <%= button_to "Grant admin", grant_admin_privilege_path(member), method: :patch,
+                            class: "button button--small",
+                            data: { turbo_confirm: "Give #{member.full_name} admin status?" } %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

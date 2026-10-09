@@ -32,5 +32,11 @@ Rails.application.routes.draw do
     resource :dashboard, only: :show
     resources :roster, only: [ :index ]
     resources :events, except: :show
+    resources :privileges, only: :index do
+      member do
+        patch :grant
+        patch :revoke
+      end
+    end
   end
 end
