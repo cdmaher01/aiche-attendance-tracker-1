@@ -10,7 +10,7 @@
     "project_name": "Rails",
     "timestamp": "2026-10-09T06:44:24.370+00:00",
     "root": "/rails",
-    "commit": "c5f91eeedf37f6705a7e6e40a6f25630a45aa1b2",
+    "commit": "195cac5d59c07b905ea0d39371df53b2dab5bfc0",
     "primary_coverage": "line",
     "line_coverage": true,
     "branch_coverage": false,
@@ -1655,18 +1655,18 @@
       }
     },
     {
-      "created_at": "2026-10-09T05:29:05Z",
-      "branch": "US-15-total-event-summary",
-      "commit": "c5f91eeedf37f6705a7e6e40a6f25630a45aa1b2",
+      "created_at": "2026-10-09T08:20:33Z",
+      "branch": "US-26-OAuth-implementation",
+      "commit": "195cac5d59c07b905ea0d39371df53b2dab5bfc0",
       "totals": {
-        "line": 72.92
+        "line": 75.48
       },
       "groups": {
         "Controllers": {
-          "line": 57.06
+          "line": 66.19
         },
         "Helpers": {
-          "line": 48.14
+          "line": 80.0
         },
         "Models": {
           "line": 94.93
@@ -1724,6 +1724,24 @@
         "app/helpers/events_helper.rb": {
           "line": 60.0
         },
+        "app/controllers/events_controller.rb": {
+          "line": 25.0
+        },
+        "app/controllers/pages_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/sessions_controller.rb": {
+          "line": 74.07
+        },
+        "app/helpers/admin/roster_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/application_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/events_helper.rb": {
+          "line": 60.0
+        },
         "app/helpers/pages_helper.rb": {
           "line": 100.0
         },
@@ -1747,6 +1765,45 @@
         },
         "app/models/member.rb": {
           "line": 87.03
+        },
+        "app/controllers/events_controller.rb": {
+          "line": 25.0
+        },
+        "app/controllers/pages_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/sessions_controller.rb": {
+          "line": 74.07
+        },
+        "app/helpers/admin/roster_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/application_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/events_helper.rb": {
+          "line": 60.0
+        },
+        "app/helpers/pages_helper.rb": {
+          "line": 100.0
+        },
+        "app/models/application_record.rb": {
+          "line": 100.0
+        },
+        "app/models/attendance.rb": {
+          "line": 100.0
+        },
+        "app/models/event.rb": {
+          "line": 100.0
+        },
+        "app/models/event_officer.rb": {
+          "line": 100.0
+        },
+        "app/models/event_type.rb": {
+          "line": 100.0
+        },
+        "app/models/member.rb": {
+          "line": 95.0
         },
         "app/models/role.rb": {
           "line": 100.0

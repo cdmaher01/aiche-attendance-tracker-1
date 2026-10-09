@@ -1,79 +1,93 @@
 require 'rails_helper'
 
 RSpec.describe "events/show", type: :view do
-     let(:event) { Event.create!(
-       event_name: "Test Event",
-       event_time: DateTime.now + 1.day,
-       event_location: "TEST ROOM",
-       event_info: "A test event",
-       event_type: "Social"
-     )}
+  # before { host! "localhost" }
+  let(:event) { Event.create!(
+    event_name:     "Test Event",
+    event_time:     DateTime.now + 1.day,
+    event_location: "TEST ROOM",
+    event_info:     "A test event",
+    event_type:     "Social"
+  )}
 
-     before do
-          assign(:event, event)
-          assign(:attendances, [])  # add this
-     end
+  before do
+    assign(:event, event)
+    assign(:attendances, [])
+    without_partial_double_verification do
+      allow(view).to receive(:current_member).and_return(nil)
+    end
+  end
 
-     it "displays the event name" do
-          render
-          expect(rendered).to include("Test Event")
-     end
+  # AC-20.1
+  it "T-20.1: displays the event name" do
+    render
+    expect(rendered).to include("Test Event")
+  end
 
-     it "displays the date and time" do
-          render
-          expect(rendered).to include("Date & Time")
-     end
+  # AC-20.1 — view specs render raw ERB, so & is not HTML-encoded
+  it "T-20.1: displays the date and time label" do
+    render
+    expect(rendered).to include("Date & Time")
+  end
 
-     it "displays the location" do
-          render
-          expect(rendered).to include("TEST ROOM")
-     end
+  it "T-20.1: displays the location" do
+    render
+    expect(rendered).to include("TEST ROOM")
+  end
 
-     it "displays the event type" do
-          render
-          expect(rendered).to include("Social")
-     end
+  it "T-20.1: displays the event type" do
+    render
+    expect(rendered).to include("Social")
+  end
 
-     it "displays the description" do
-          render
-          expect(rendered).to include("A test event")
-     end
+  it "T-20.1: displays the description" do
+    render
+    expect(rendered).to include("A test event")
+  end
 
-     xcontext "when current_user is an admin" do
-          pending "needs to merge with OAuth"
-          let(:member) { Member.create!(first_name: "Jane", last_name: "Doe",
-                                        email: "jane@example.com") }
-          let(:attendance) { Attendance.create!(event: event, member: member,
-                                                time_of_check_in: Time.current,
-                                                role_at_time_of_check_in: "member") }
+  context "when current_member is an admin" do
+    let(:member) { Member.create!(first_name: "Jane", last_name: "Doe",
+                                  email: "jane@tamu.edu", role: "Member") }
+    let(:attendance) { Attendance.create!(event: event, member: member,
+                                          time_of_check_in: Time.current,
+                                          role_at_time_of_check_in: "Member") }
 
-          before do
-               assign(:event, event)
-               assign(:attendances, [ attendance ])
-               allow(view).to receive(:current_user).and_return(double(admin?: true))
-          end
+    before do
+      assign(:event, event)
+      assign(:attendances, [ attendance ])
+      assign(:show_attendance, true)
+      without_partial_double_verification do
+        allow(view).to receive(:current_member)
+          .and_return(double("Member", admin?: true))
+      end
+    end
 
-          it "displays the attendance table" do
-               pending "needs to merge with OAuth"
-               render
-               expect(rendered).to include("Attendance")
-               expect(rendered).to include("Jane")
-               expect(rendered).to include("Doe")
-          end
-     end
+    it "T-20.1: displays the attendance table" do
+      render
+      expect(rendered).to include("Attendance")
+      expect(rendered).to include("Jane")
+      expect(rendered).to include("Doe")
+    end
 
-     xcontext "when current_user is not an admin" do
-          pending "needs to merge with OAuth"
-          before do
-               assign(:event, event)
-               assign(:attendances, [])
-               allow(view).to receive(:current_user).and_return(nil)
-          end
+    it "T-20.1: displays attendance count" do
+      render
+      expect(rendered).to include("Attendance (1)")
+    end
+  end
 
-          it "does not display the attendance table" do
-               pending "needs to merge with OAuth"
-               render
-               expect(rendered).not_to include("Attendance")
-          end
-     end
+  context "when current_member is not an admin" do
+    before do
+      assign(:event, event)
+      assign(:attendances, [])
+      assign(:show_attendance, false)
+      without_partial_double_verification do
+        allow(view).to receive(:current_member).and_return(nil)
+      end
+    end
+
+    it "T-20.1: does not display the attendance table" do
+      render
+      expect(rendered).not_to include("Attendance")
+    end
+  end
 end
