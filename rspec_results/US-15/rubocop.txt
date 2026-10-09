@@ -1,0 +1,310 @@
+Inspecting 6 files
+CCCCCC
+
+Offenses:
+
+app/models/event_summary.rb:68:101: C: Layout/LineLength: Line is too long. [102/100]
+     # Bar length in the attendance chart: the event's total as a share of the busiest event (0 to 1).
+                                                                                                    ^^
+app/controllers/admin/event_summaries_controller.rb:12:101: C: Layout/LineLength: Line is too long. [107/100]
+            # Only years offered in the dropdown are accepted; anything else shows the current school year.
+                                                                                                    ^^^^^^^
+app/models/member.rb:32:101: C: Layout/LineLength: Line is too long. [106/100]
+          super(value.is_a?(String) ? value.presence && Role.find_or_create_by!(role_name: value) : value)
+                                                                                                    ^^^^^^
+app/models/member.rb:46:56: C: Naming/BlockParameterName: Block parameter must be at least 2 characters long.
+          CLASSIFICATIONS.each_with_index.map { |name, i|
+                                                       ^
+app/models/member.rb:61:101: C: Layout/LineLength: Line is too long. [103/100]
+                                             message: "must be one of: #{CLASSIFICATIONS.join(', ')}" }
+                                                                                                    ^^^
+app/models/member.rb:63:101: C: Layout/LineLength: Line is too long. [102/100]
+                       format: { with: MAJOR_FORMAT, message: "must be exactly 4 letters, like CHEN" }
+                                                                                                    ^^
+app/models/member.rb:107:101: C: Layout/LineLength: Line is too long. [103/100]
+            when "role"           then joins(:role).order(Role.arel_table[:role_name].public_send(dir))
+                                                                                                    ^^^
+spec/requests/us15_event_summary_spec.rb:8:101: C: Layout/LineLength: Line is too long. [105/100]
+# - "Events held so far" are events whose start time has already passed; upcoming events are not counted.
+                                                                                                    ^^^^^
+spec/requests/us15_event_summary_spec.rb:9:101: C: Layout/LineLength: Line is too long. [102/100]
+# - A check-in counts as officer attendance when the role at check-in was anything other than "Member"
+                                                                                                    ^^
+spec/requests/us15_event_summary_spec.rb:34:101: C: Layout/LineLength: Line is too long. [105/100]
+          Member.create!(first_name: first, last_name: last, email: "#{first}.#{last}@tamu.edu".downcase,
+                                                                                                    ^^^^^
+spec/requests/us15_event_summary_spec.rb:47:101: C: Layout/LineLength: Line is too long. [112/100]
+     # 2026–27 so far: 4 events held, 6 member + 5 officer check-ins = 11. One upcoming event, one from 2025–26.
+                                                                                                    ^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:49:101: C: Layout/LineLength: Line is too long. [105/100]
+          fall_gm = add_event("Fall General Meeting", Time.zone.local(2026, 9, 3, 18), "General Meeting",
+                                                                                                    ^^^^^
+spec/requests/us15_event_summary_spec.rb:66:101: C: Layout/LineLength: Line is too long. [105/100]
+          add_event("Study Night", Time.zone.local(2026, 10, 5, 19), "Social") # no officer, no check-ins
+                                                                                                    ^^^^^
+spec/requests/us15_event_summary_spec.rb:67:101: C: Layout/LineLength: Line is too long. [133/100]
+          add_event("Industry Networking Night", Time.zone.local(2026, 10, 20, 18, 30), "Networking", officers: [ ethan ]) # upcoming
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:69:101: C: Layout/LineLength: Line is too long. [122/100]
+          banquet = add_event("Spring Banquet", Time.zone.local(2026, 4, 10, 18), "Social", officers: [ admin ]) # 2025–26
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:94:64: C: Naming/BlockParameterName: Block parameter must be at least 2 characters long.
+          group_node(section, name).css("[data-stat]").to_h { |s| [ s["data-stat"], s.text.strip ] }
+                                                               ^
+spec/requests/us15_event_summary_spec.rb:114:101: C: Layout/LineLength: Line is too long. [104/100]
+          Member.new(first_name: "Test", last_name: "Case", email: "test.case@tamu.edu", role: "Member",
+                                                                                                    ^^^^
+spec/requests/us15_event_summary_spec.rb:128:101: C: Layout/LineLength: Line is too long. [116/100]
+                    expect(html.at_css("a[href='#{admin_event_summary_path}']")&.text&.strip).to eq("Event summary")
+                                                                                                    ^^^^^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:131:101: C: Layout/LineLength: Line is too long. [135/100]
+               it "T-US15-2 (sunny): The summary shows the current school year's events held, member, officer, and total attendance" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:139:101: C: Layout/LineLength: Line is too long. [116/100]
+               it "T-US15-3 (sunny): The running summary lists each held event in date order with running totals" do
+                                                                                                    ^^^^^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:143:101: C: Layout/LineLength: Line is too long. [109/100]
+                      [ "Sep 3, 2026",  "Fall General Meeting",    "General Meeting",          "2", "2", "4",
+                                                                                                    ^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:145:101: C: Layout/LineLength: Line is too long. [109/100]
+                      [ "Sep 17, 2026", "Resume Workshop",         "Professional Development", "1", "1", "2",
+                                                                                                    ^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:147:101: C: Layout/LineLength: Line is too long. [109/100]
+                      [ "Oct 1, 2026",  "October General Meeting", "General Meeting",          "3", "2", "5",
+                                                                                                    ^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:149:101: C: Layout/LineLength: Line is too long. [109/100]
+                      [ "Oct 5, 2026",  "Study Night",             "Social",                   "0", "0", "0",
+                                                                                                    ^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:154:101: C: Layout/LineLength: Line is too long. [116/100]
+               it "T-US15-4 (sunny): Officer titles like Treasurer or Vice President count as officer attendance" do
+                                                                                                    ^^^^^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:165:101: C: Layout/LineLength: Line is too long. [124/100]
+                    expect(html.at_css("#running-summary a[href='#{event_path(workshop)}']")&.text).to eq("Resume Workshop")
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:168:101: C: Layout/LineLength: Line is too long. [108/100]
+               it "T-US15-6 (sunny): Choosing an earlier school year shows that year's events and totals" do
+                                                                                                    ^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:177:101: C: Layout/LineLength: Line is too long. [140/100]
+               it "T-US15-7 (sunny): The year dropdown lists every school year with events, newest first, with the current year selected" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:201:101: C: Layout/LineLength: Line is too long. [132/100]
+               it "T-US15-10 (rainy): An event on July 31 belongs to the previous school year and one on August 1 to the new one" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:216:101: C: Layout/LineLength: Line is too long. [111/100]
+                    expect(running_rows.last.take(6)).to eq([ "Oct 5, 2026", "Study Night", "Social", "0", "0",
+                                                                                                    ^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:220:101: C: Layout/LineLength: Line is too long. [118/100]
+               it "T-US15-12 (rainy): A role at check-in of lowercase \"member\" still counts as member attendance" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:230:101: C: Layout/LineLength: Line is too long. [121/100]
+               it "T-US15-13 (rainy): With no events held this year, totals are 0 and an empty-state message is shown" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:241:101: C: Layout/LineLength: Line is too long. [111/100]
+               it "T-US15-14 (rainy): A school year with only upcoming events shows the empty-state message" do
+                                                                                                    ^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:251:101: C: Layout/LineLength: Line is too long. [117/100]
+               it "T-US15-15 (rainy): An unknown, future, or malformed year falls back to the current school year" do
+                                                                                                    ^^^^^^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:274:101: C: Layout/LineLength: Line is too long. [138/100]
+               it "T-US15-45 (sunny): An attendance bar chart shows a Members/Officers legend and one bar per held event in date order" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:283:101: C: Layout/LineLength: Line is too long. [121/100]
+               it "T-US15-46 (sunny): Bars are scaled to the busiest event and split into member and officer segments" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:290:101: C: Layout/LineLength: Line is too long. [110/100]
+                    expect(october.at_css(".bar-chart__segment--members")["style"]).to include("flex-grow: 3")
+                                                                                                    ^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:291:101: C: Layout/LineLength: Line is too long. [111/100]
+                    expect(october.at_css(".bar-chart__segment--officers")["style"]).to include("flex-grow: 2")
+                                                                                                    ^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:295:101: C: Layout/LineLength: Line is too long. [112/100]
+               it "T-US15-47 (sunny): Hovering a bar segment names the event and its member or officer count" do
+                                                                                                    ^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:298:101: C: Layout/LineLength: Line is too long. [109/100]
+                    titles = chart_item("October General Meeting").css(".bar-chart__segment").map { |segment|
+                                                                                                    ^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:304:101: C: Layout/LineLength: Line is too long. [142/100]
+               it "T-US15-48 (sunny): Clicking an event shows attendance by name, with members and officers listed separately by last name" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:317:101: C: Layout/LineLength: Line is too long. [135/100]
+               it "T-US15-49 (rainy): An event with no check-ins shows an empty bar and a \"No one checked in\" message when opened" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:323:101: C: Layout/LineLength: Line is too long. [116/100]
+                    expect(study_night.at_css(".attendee-list").text).to include("No one checked in to this event.")
+                                                                                                    ^^^^^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:326:101: C: Layout/LineLength: Line is too long. [119/100]
+               it "T-US15-50 (rainy): An event with only members or only officers shows \"None\" for the empty list" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:335:101: C: Layout/LineLength: Line is too long. [112/100]
+                    expect(chart_item("Lab Tour").at_css("[data-attendees='officers']").text).to include("None")
+                                                                                                    ^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:336:101: C: Layout/LineLength: Line is too long. [119/100]
+                    expect(chart_item("Officer Planning").at_css("[data-attendees='members']").text).to include("None")
+                                                                                                    ^^^^^^^^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:341:101: C: Layout/LineLength: Line is too long. [118/100]
+               it "T-US15-51 (rainy): When no held event has any check-ins, every bar is empty instead of erroring" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:356:101: C: Layout/LineLength: Line is too long. [102/100]
+               it "T-US15-53 (rainy): HTML in an attendee's name is escaped in the attendance list" do
+                                                                                                    ^^
+spec/requests/us15_event_summary_spec.rb:367:101: C: Layout/LineLength: Line is too long. [133/100]
+               it "T-US15-17 (sunny): Events are grouped by the officer leading them, sorted by name, with unassigned events last" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:370:101: C: Layout/LineLength: Line is too long. [106/100]
+                    expect(group_names("by-officer")).to eq([ "Avery Adams", "Ethan Nguyen", "Maya Patel",
+                                                                                                    ^^^^^^
+spec/requests/us15_event_summary_spec.rb:374:101: C: Layout/LineLength: Line is too long. [109/100]
+               it "T-US15-18 (sunny): Each officer's group lists that officer's held events in date order" do
+                                                                                                    ^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:383:101: C: Layout/LineLength: Line is too long. [132/100]
+               it "T-US15-19 (sunny): Each officer's group shows its event count, member, officer, total, and average attendance" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:394:101: C: Layout/LineLength: Line is too long. [136/100]
+               it "T-US15-20 (sunny): An event led by two officers is listed under both, so group totals can exceed the yearly total" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:407:101: C: Layout/LineLength: Line is too long. [115/100]
+               it "T-US15-21 (rainy): Events with no officer assigned are grouped under \"No officer assigned\"" do
+                                                                                                    ^^^^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:422:101: C: Layout/LineLength: Line is too long. [119/100]
+               it "T-US15-23 (rainy): The \"No officer assigned\" group is left out when every event has an officer" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:432:101: C: Layout/LineLength: Line is too long. [109/100]
+               it "T-US15-24 (sunny): Events are grouped by repeating series (event type), sorted by name" do
+                                                                                                    ^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:435:101: C: Layout/LineLength: Line is too long. [107/100]
+                    expect(group_names("by-series")).to eq([ "General Meeting", "Professional Development",
+                                                                                                    ^^^^^^^
+spec/requests/us15_event_summary_spec.rb:446:101: C: Layout/LineLength: Line is too long. [123/100]
+               it "T-US15-26 (sunny): Each series shows its event count, member, officer, total, and average attendance" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:478:101: C: Layout/LineLength: Line is too long. [103/100]
+          it "T-US15-30 (sunny): Classification is saved in standard form, ignoring case and spaces" do
+                                                                                                    ^^^
+spec/requests/us15_event_summary_spec.rb:488:101: C: Layout/LineLength: Line is too long. [128/100]
+               expect(member.errors[:classification]).to eq([ "must be one of: Freshman, Sophomore, Junior, Senior, Graduate" ])
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:497:101: C: Layout/LineLength: Line is too long. [122/100]
+          it "T-US15-33 (rainy): Changing a member to an invalid classification is refused and the saved value is kept" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:519:101: C: Layout/LineLength: Line is too long. [108/100]
+          it "T-US15-37 (rainy): A major shorter or longer than 4 letters is rejected with a clear error" do
+                                                                                                    ^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:534:101: C: Layout/LineLength: Line is too long. [113/100]
+          it "T-US15-39 (rainy): Changing a member to an invalid major is refused and the saved value is kept" do
+                                                                                                    ^^^^^^^^^^^^^
+spec/requests/us15_event_summary_spec.rb:561:101: C: Layout/LineLength: Line is too long. [110/100]
+          it "T-US15-43 (rainy): An officer without admin status is redirected away from the event summary" do
+                                                                                                    ^^^^^^^^^^
+spec/requests/us13_member_table_spec.rb:31:101: C: Layout/LineLength: Line is too long. [105/100]
+          Member.create!(first_name: first, last_name: last, email: "#{first}.#{last}@tamu.edu".downcase,
+                                                                                                    ^^^^^
+spec/requests/us13_member_table_spec.rb:42:80: C: Naming/BlockParameterName: Block parameter must be at least 2 characters long.
+     def option_texts(name) = html.css("select[name='#{name}'] option").map { |o| o.text.strip }
+                                                                               ^
+spec/requests/us13_member_table_spec.rb:50:36: C: Naming/BlockParameterName: Block parameter must be at least 2 characters long.
+          row = table_rows.find { |r| r.at_css("td").text.strip == last_name }
+                                   ^
+spec/requests/us13_member_table_spec.rb:58:101: C: Layout/LineLength: Line is too long. [141/100]
+               it "T-US13-1 (sunny): After signing in, the admin lands on /admin/dashboard, which shows the member table and a search bar" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us13_member_table_spec.rb:66:101: C: Layout/LineLength: Line is too long. [124/100]
+               it "T-US13-2 (sunny): The table has Last name, First name, Email, Role, Classification, and Major columns" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us13_member_table_spec.rb:71:101: C: Layout/LineLength: Line is too long. [105/100]
+                    expect(headers).to eq([ "Last name", "First name", "Email", "Role", "Classification",
+                                                                                                    ^^^^^
+spec/requests/us13_member_table_spec.rb:75:101: C: Layout/LineLength: Line is too long. [109/100]
+               it "T-US13-3 (sunny): All members and officers are displayed, and the member count matches" do
+                                                                                                    ^^^^^^^^^
+spec/requests/us13_member_table_spec.rb:82:101: C: Layout/LineLength: Line is too long. [114/100]
+               it "T-US13-4 (sunny): Member name, email, role, classification, and major are shown in each row" do
+                                                                                                    ^^^^^^^^^^^^^^
+spec/requests/us13_member_table_spec.rb:85:101: C: Layout/LineLength: Line is too long. [105/100]
+                    expect(row_cells("Patel")).to eq([ "Patel", "Maya", "maya.patel@tamu.edu", "Officer",
+                                                                                                    ^^^^^
+spec/requests/us13_member_table_spec.rb:89:101: C: Layout/LineLength: Line is too long. [116/100]
+               it "T-US13-5 (rainy): A missing classification or major is shown as \"—\" instead of a blank cell" do
+                                                                                                    ^^^^^^^^^^^^^^^^
+spec/requests/us13_member_table_spec.rb:92:101: C: Layout/LineLength: Line is too long. [110/100]
+                    expect(row_cells("Brooks")).to eq([ "Brooks", "Zoe", "zoe.brooks@tamu.edu", "Member", "—",
+                                                                                                    ^^^^^^^^^^
+spec/requests/us13_member_table_spec.rb:96:101: C: Layout/LineLength: Line is too long. [112/100]
+               it "T-US13-6 (rainy): With only the admin in the system, the table still renders with one row" do
+                                                                                                    ^^^^^^^^^^^^
+spec/requests/us13_member_table_spec.rb:105:101: C: Layout/LineLength: Line is too long. [109/100]
+                    Member.create!(first_name: "<b>Bold</b>", last_name: "Html", email: "bold.html@tamu.edu",
+                                                                                                    ^^^^^^^^^
+spec/requests/us13_member_table_spec.rb:150:101: C: Layout/LineLength: Line is too long. [112/100]
+               it "T-US13-15 (rainy): A search with no matches shows an empty-state message and a count of 0" do
+                                                                                                    ^^^^^^^^^^^^
+spec/requests/us13_member_table_spec.rb:172:101: C: Layout/LineLength: Line is too long. [119/100]
+               it "T-US13-18 (rainy): A SQL-injection search returns no rows and leaves the members table unchanged" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^
+spec/requests/us13_member_table_spec.rb:180:101: C: Layout/LineLength: Line is too long. [112/100]
+               it "T-US13-19 (rainy): A 1,000-character search returns HTTP 200 with the empty-state message" do
+                                                                                                    ^^^^^^^^^^^^
+spec/requests/us13_member_table_spec.rb:187:101: C: Layout/LineLength: Line is too long. [115/100]
+               it "T-US13-20 (rainy): A malformed (array) search parameter is ignored and all members are shown" do
+                                                                                                    ^^^^^^^^^^^^^^^
+spec/requests/us13_member_table_spec.rb:196:101: C: Layout/LineLength: Line is too long. [130/100]
+               it "T-US13-21 (sunny): The classification dropdown lists \"All classifications\" plus Freshman through Graduate" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us13_member_table_spec.rb:203:101: C: Layout/LineLength: Line is too long. [103/100]
+               it "T-US13-22 (sunny): Filtering by one classification returns only matching members" do
+                                                                                                    ^^^
+spec/requests/us13_member_table_spec.rb:208:101: C: Layout/LineLength: Line is too long. [101/100]
+               it "T-US13-23 (sunny): Filtering by Senior returns every senior, officers included" do
+                                                                                                    ^
+spec/requests/us13_member_table_spec.rb:223:101: C: Layout/LineLength: Line is too long. [111/100]
+               it "T-US13-26 (rainy): A blank classification shows all members, including unclassified ones" do
+                                                                                                    ^^^^^^^^^^^
+spec/requests/us13_member_table_spec.rb:235:101: C: Layout/LineLength: Line is too long. [124/100]
+               it "T-US13-28 (rainy): An unknown classification in the URL returns HTTP 200 with the empty-state message" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us13_member_table_spec.rb:249:101: C: Layout/LineLength: Line is too long. [111/100]
+               it "T-US13-30 (sunny): The role and major dropdowns list the values that exist in the system" do
+                                                                                                    ^^^^^^^^^^^
+spec/requests/us13_member_table_spec.rb:283:101: C: Layout/LineLength: Line is too long. [116/100]
+               it "T-US13-36 (sunny): The member count updates with the filter, and \"Clear\" resets all filters" do
+                                                                                                    ^^^^^^^^^^^^^^^^
+spec/requests/us13_member_table_spec.rb:291:101: C: Layout/LineLength: Line is too long. [103/100]
+               it "T-US13-37 (rainy): An unknown role returns HTTP 200 with the empty-state message" do
+                                                                                                    ^^^
+spec/requests/us13_member_table_spec.rb:298:101: C: Layout/LineLength: Line is too long. [104/100]
+               it "T-US13-38 (rainy): An unknown major returns HTTP 200 with the empty-state message" do
+                                                                                                    ^^^^
+spec/requests/us13_member_table_spec.rb:305:101: C: Layout/LineLength: Line is too long. [105/100]
+               it "T-US13-39 (rainy): Filters that match no one together show the empty-state message" do
+                                                                                                    ^^^^^
+spec/requests/us13_member_table_spec.rb:334:101: C: Layout/LineLength: Line is too long. [103/100]
+               it "T-US13-44 (sunny): Sorting by role groups Members, then Officers, then President" do
+                                                                                                    ^^^
+spec/requests/us13_member_table_spec.rb:344:101: C: Layout/LineLength: Line is too long. [125/100]
+               it "T-US13-46 (sunny): Sorting by classification follows school-year order, with unclassified members last" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us13_member_table_spec.rb:349:101: C: Layout/LineLength: Line is too long. [110/100]
+               it "T-US13-47 (sunny): Sorting by classification descending puts unclassified members first" do
+                                                                                                    ^^^^^^^^^^
+spec/requests/us13_member_table_spec.rb:354:101: C: Layout/LineLength: Line is too long. [114/100]
+               it "T-US13-48 (sunny): Sorting by major reorders the table, with members who have no major last" do
+                                                                                                    ^^^^^^^^^^^^^^
+spec/requests/us13_member_table_spec.rb:359:101: C: Layout/LineLength: Line is too long. [127/100]
+               it "T-US13-49 (sunny): Header links flip the sort direction, keep active filters, and mark the sorted column" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us13_member_table_spec.rb:381:101: C: Layout/LineLength: Line is too long. [108/100]
+               it "T-US13-51 (rainy): An invalid sort column falls back to the default sort by last name" do
+                                                                                                    ^^^^^^^^
+spec/requests/us13_member_table_spec.rb:388:101: C: Layout/LineLength: Line is too long. [116/100]
+               it "T-US13-52 (rainy): SQL injected into the sort parameter is ignored and the table is unchanged" do
+                                                                                                    ^^^^^^^^^^^^^^^^
+spec/rails_helper.rb:9:101: C: Layout/LineLength: Line is too long. [101/100]
+     # comma-separated patterns, so a single story's spec can show its own coverage. Example (US-15):
+                                                                                                    ^
+spec/rails_helper.rb:10:101: C: Layout/LineLength: Line is too long. [111/100]
+     #   COVERAGE_ONLY=event_summary,event_summaries bundle exec rspec spec/requests/us15_event_summary_spec.rb
+                                                                                                    ^^^^^^^^^^^
+spec/rails_helper.rb:55:65: C: Naming/BlockParameterName: Block parameter must be at least 2 characters long.
+Rails.root.glob('spec/support/**/*.rb').sort_by(&:to_s).each { |f| require f }
+                                                                ^
+
+6 files inspected, 101 offenses detected

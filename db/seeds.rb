@@ -9,7 +9,7 @@ members = [
     email: "jordan.kim@example.com",
     role: "President",
     classification: "Senior",
-    major: "Chemical Engineering"
+    major: "CHEN"
   },
   {
     first_name: "Maya",
@@ -17,7 +17,7 @@ members = [
     email: "maya.patel@example.com",
     role: "Officer",
     classification: "Junior",
-    major: "Chemical Engineering"
+    major: "CHEN"
   },
   {
     first_name: "Ethan",
@@ -25,7 +25,7 @@ members = [
     email: "ethan.nguyen@example.com",
     role: "Officer",
     classification: "Sophomore",
-    major: "Chemical Engineering"
+    major: "CHEN"
   },
   {
     first_name: "Sofia",
@@ -33,7 +33,7 @@ members = [
     email: "sofia.martinez@example.com",
     role: "Member",
     classification: "Freshman",
-    major: "Chemical Engineering"
+    major: "CHEN"
   }
 ].index_by { |attributes| attributes[:email] }
 
