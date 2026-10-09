@@ -37,6 +37,10 @@ class Api::AttendanceController < ApplicationController
   private
 
   def verify_api_key
-    head :unauthorized unless request.headers["X-Api-Key"] == ENV["ATTENDANCE_API_KEY"]
+    api_key = ENV["ATTENDANCE_API_KEY"]
+    provided_key = request.headers["X-Api-Key"]
+
+    head :unauthorized unless api_key.present? && provided_key.present? &&
+      ActiveSupport::SecurityUtils.secure_compare(provided_key, api_key)
   end
 end

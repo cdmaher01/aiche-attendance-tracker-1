@@ -1,5 +1,5 @@
 class Admin::MembersController < Admin::BaseController
-  before_action :set_member, only: [:edit, :update, :destroy]
+  before_action :set_member, only: [ :edit, :update, :destroy ]
 
   def new
     @member = Member.new

@@ -38,6 +38,6 @@ Rails.application.routes.draw do
   end
 
   namespace :api do
-    post 'attendance', to: 'attendance#create'
+    post "attendance", to: "attendance#create"
   end
 end

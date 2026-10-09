@@ -8,9 +8,9 @@
       "RSpec"
     ],
     "project_name": "Rails",
-    "timestamp": "2026-09-28T23:01:39.382+00:00",
+    "timestamp": "2026-10-09T10:16:09.512+00:00",
     "root": "/rails",
-    "commit": "f524cf064ddfec48c533343ba30102748c86d9b0",
+    "commit": "69165f7d04b8bdb8ab918375e85a42438aff0918",
     "primary_coverage": "line",
     "line_coverage": true,
     "branch_coverage": false,
@@ -18,12 +18,12 @@
   },
   "total": {
     "lines": {
-      "covered": 202,
-      "missed": 5,
-      "omitted": 171,
-      "total": 207,
-      "percent": 97.58454106280193,
-      "strength": 17.14009661835749
+      "covered": 204,
+      "missed": 69,
+      "omitted": 248,
+      "total": 273,
+      "percent": 74.72527472527473,
+      "strength": 3.6776556776556775
     }
   },
   "coverage": {
@@ -140,7 +140,7 @@
         1,
         null,
         1,
-        2,
+        0,
         null,
         null,
         1,
@@ -148,55 +148,164 @@
         null,
         null,
         1,
-        5,
+        0,
         null,
-        5,
-        3,
+        0,
+        0,
         null,
-        2,
+        0,
         null,
-        null,
-        null,
-        1,
-        null,
-        1,
-        5,
-        3,
-        null,
-        2,
-        null,
-        null,
-        null,
-        1,
-        2,
-        2,
         null,
         null,
         1,
         null,
         1,
-        8,
+        0,
+        0,
         null,
-        null,
-        1,
-        10,
-        10,
-        null,
+        0,
         null,
         null,
         null,
         1,
-        10,
+        0,
+        0,
+        null,
+        null,
+        1,
+        null,
+        1,
+        0,
+        null,
+        null,
+        1,
+        0,
+        0,
+        null,
+        null,
+        null,
+        null,
+        1,
+        0,
         null,
         null,
         null,
         null
       ],
-      "lines_covered_percent": 96.55172413793103,
-      "covered_lines": 28,
-      "missed_lines": 1,
+      "lines_covered_percent": 48.275862068965516,
+      "covered_lines": 14,
+      "missed_lines": 15,
       "omitted_lines": 28,
       "total_lines": 29
+    },
+    "app/controllers/admin/members_controller.rb": {
+      "source": [
+        "class Admin::MembersController < Admin::BaseController",
+        "  before_action :set_member, only: [ :edit, :update, :destroy ]",
+        "",
+        "  def new",
+        "    @member = Member.new",
+        "  end",
+        "",
+        "  def create",
+        "    @member = Member.new(member_params)",
+        "    @member.role = \"Member\"",
+        "    if @member.save",
+        "      redirect_to admin_roster_index_path, notice: \"Member created successfully.\"",
+        "    else",
+        "      render :new, status: :unprocessable_entity",
+        "    end",
+        "  end",
+        "",
+        "  def edit",
+        "  end",
+        "",
+        "  def update",
+        "    if @member.update(member_params)",
+        "      redirect_to admin_roster_index_path, notice: \"Member updated successfully.\"",
+        "    else",
+        "      render :edit, status: :unprocessable_entity",
+        "    end",
+        "  end",
+        "",
+        "  def destroy",
+        "    @member.destroy",
+        "    redirect_to admin_roster_index_path, notice: \"Member deleted successfully.\"",
+        "  end",
+        "",
+        "  private",
+        "",
+        "  def set_member",
+        "    @member = Member.find(params[:id])",
+        "  end",
+        "",
+        "  def member_params",
+        "    params.require(:member).permit(",
+        "      :first_name,",
+        "      :last_name,",
+        "      :email,",
+        "      :classification,",
+        "      :major",
+        "    )",
+        "  end",
+        "end"
+      ],
+      "lines": [
+        1,
+        1,
+        null,
+        1,
+        1,
+        null,
+        null,
+        1,
+        2,
+        2,
+        2,
+        1,
+        null,
+        1,
+        null,
+        null,
+        null,
+        1,
+        null,
+        null,
+        1,
+        2,
+        1,
+        null,
+        1,
+        null,
+        null,
+        null,
+        1,
+        1,
+        1,
+        null,
+        null,
+        1,
+        null,
+        1,
+        4,
+        null,
+        null,
+        1,
+        4,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "lines_covered_percent": 100.0,
+      "covered_lines": 23,
+      "missed_lines": 0,
+      "omitted_lines": 26,
+      "total_lines": 23
     },
     "app/controllers/admin/roster_controller.rb": {
       "source": [
@@ -220,22 +329,125 @@
         1,
         null,
         1,
+        0,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null
+      ],
+      "lines_covered_percent": 30.0,
+      "covered_lines": 3,
+      "missed_lines": 7,
+      "omitted_lines": 4,
+      "total_lines": 10
+    },
+    "app/controllers/api/attendance_controller.rb": {
+      "source": [
+        "class Api::AttendanceController < ApplicationController",
+        "  skip_before_action :verify_authenticity_token",
+        "  before_action :verify_api_key",
+        "",
+        "  def create",
+        "    event = Event.find(params[:id])",
+        "",
+        "    member = Member.find_or_initialize_by(email: params[:email])",
+        "    member.assign_attributes(",
+        "      first_name:     params[:first_name],",
+        "      last_name:      params[:last_name],",
+        "      classification: params[:classification],",
+        "      major:          params[:major]",
+        "    )",
+        "",
+        "    # role= setter handles string → Role lookup automatically",
+        "    # only set role if member is new — don't overwrite existing role",
+        "    member.role = \"Member\" if member.new_record?",
+        "    member.auto_created = true if member.new_record?",
+        "    member.save!",
+        "",
+        "    Attendance.create!(",
+        "      event:                    event,",
+        "      member:                   member,",
+        "      time_of_check_in:         params[:timestamp],",
+        "      role_at_time_of_check_in: member.role&.role_name",
+        "    )",
+        "",
+        "    head :ok",
+        "",
+        "  rescue ActiveRecord::RecordNotFound",
+        "    head :not_found",
+        "  rescue ActiveRecord::RecordInvalid => e",
+        "    render json: { error: e.message }, status: :unprocessable_entity",
+        "  end",
+        "",
+        "  private",
+        "",
+        "  def verify_api_key",
+        "    api_key = ENV[\"ATTENDANCE_API_KEY\"]",
+        "    provided_key = request.headers[\"X-Api-Key\"]",
+        "",
+        "    head :unauthorized unless api_key.present? && provided_key.present? &&",
+        "      ActiveSupport::SecurityUtils.secure_compare(provided_key, api_key)",
+        "  end",
+        "end"
+      ],
+      "lines": [
+        1,
+        1,
+        1,
+        null,
+        1,
+        7,
+        null,
         6,
+        6,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
         null,
         6,
         6,
         6,
-        6,
-        6,
-        6,
+        null,
+        5,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        5,
+        null,
+        null,
+        1,
+        null,
+        1,
+        null,
+        null,
+        1,
+        null,
+        1,
+        9,
+        9,
+        null,
+        9,
+        null,
         null,
         null
       ],
       "lines_covered_percent": 100.0,
-      "covered_lines": 10,
+      "covered_lines": 19,
       "missed_lines": 0,
-      "omitted_lines": 4,
-      "total_lines": 10
+      "omitted_lines": 27,
+      "total_lines": 19
     },
     "app/controllers/application_controller.rb": {
       "source": [
@@ -257,6 +469,101 @@
       "missed_lines": 0,
       "omitted_lines": 2,
       "total_lines": 3
+    },
+    "app/controllers/attendances_controller.rb": {
+      "source": [
+        "class AttendancesController < ApplicationController",
+        "  before_action :require_admin",
+        "",
+        "  def create",
+        "    @event = Event.find(params[:event_id])",
+        "",
+        "    member = Member.find_or_initialize_by(email: params[:email].strip.downcase)",
+        "",
+        "    if member.new_record?",
+        "      member.assign_attributes(",
+        "        first_name:     params[:first_name],",
+        "        last_name:      params[:last_name],",
+        "        classification: params[:classification],",
+        "        major:          params[:major],",
+        "        role:           \"Member\",",
+        "        auto_created:   true",
+        "      )",
+        "      member.save!",
+        "    end",
+        "",
+        "    attendance = Attendance.find_or_initialize_by(event: @event, member: member)",
+        "",
+        "    if attendance.new_record?",
+        "      attendance.time_of_check_in         = Time.current",
+        "      attendance.role_at_time_of_check_in = member.role&.role_name",
+        "      attendance.save!",
+        "      redirect_to event_path(@event), notice: \"#{member.full_name} added to attendance.\"",
+        "    else",
+        "      redirect_to event_path(@event), alert: \"#{member.full_name} is already recorded for this event.\"",
+        "    end",
+        "",
+        "  rescue ActiveRecord::RecordInvalid => e",
+        "    redirect_to event_path(Event.find(params[:event_id])), alert: \"Error: #{e.message}\"",
+        "  end",
+        "",
+        "  def destroy",
+        "    @attendance = Attendance.find(params[:id])",
+        "    @event = @attendance.event",
+        "    @attendance.destroy",
+        "    redirect_to event_path(@event), notice: \"Attendee removed successfully.\"",
+        "  end",
+        "end"
+      ],
+      "lines": [
+        1,
+        1,
+        null,
+        1,
+        4,
+        null,
+        4,
+        null,
+        4,
+        1,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        1,
+        null,
+        null,
+        4,
+        null,
+        4,
+        3,
+        3,
+        3,
+        3,
+        null,
+        1,
+        null,
+        null,
+        null,
+        0,
+        null,
+        null,
+        1,
+        1,
+        1,
+        1,
+        1,
+        null,
+        null
+      ],
+      "lines_covered_percent": 95.23809523809524,
+      "covered_lines": 20,
+      "missed_lines": 1,
+      "omitted_lines": 21,
+      "total_lines": 21
     },
     "app/controllers/concerns/authentication.rb": {
       "source": [
@@ -322,48 +629,48 @@
         1,
         null,
         1,
-        217,
+        48,
         null,
-        75,
-        null,
-        null,
-        1,
-        120,
+        18,
         null,
         null,
         1,
-        47,
-        47,
-        47,
+        22,
         null,
         null,
         1,
-        2,
-        2,
+        19,
+        19,
+        19,
         null,
         null,
         1,
-        50,
+        0,
+        0,
+        null,
+        null,
+        1,
+        19,
         null,
         null,
         null,
         1,
-        29,
+        0,
         null,
-        4,
+        0,
         null,
         null,
         1,
-        25,
-        24,
+        18,
+        18,
         null,
-        5,
+        6,
         null,
         null
       ],
-      "lines_covered_percent": 100.0,
-      "covered_lines": 26,
-      "missed_lines": 0,
+      "lines_covered_percent": 84.61538461538461,
+      "covered_lines": 22,
+      "missed_lines": 4,
       "omitted_lines": 23,
       "total_lines": 26
     },
@@ -466,56 +773,56 @@
         null,
         null,
         1,
-        25,
-        25,
-        25,
-        25,
+        0,
+        0,
+        0,
+        0,
         null,
-        25,
-        null,
-        null,
-        25,
-        2,
-        null,
-        25,
-        1,
-        1,
+        0,
         null,
         null,
+        0,
+        0,
         null,
-        25,
-        1,
-        1,
-        23,
+        0,
+        0,
+        0,
         null,
         null,
         null,
-        25,
-        25,
-        25,
-        25,
-        25,
-        25,
-        25,
-        null,
-        null,
-        25,
-        25,
-        25,
+        0,
+        0,
+        0,
+        0,
         null,
         null,
         null,
-        1,
-        3,
-        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        0,
+        null,
+        null,
         null,
         1,
+        0,
+        0,
+        null,
+        0,
         null,
         null
       ],
-      "lines_covered_percent": 100.0,
-      "covered_lines": 32,
-      "missed_lines": 0,
+      "lines_covered_percent": 15.625,
+      "covered_lines": 5,
+      "missed_lines": 27,
       "omitted_lines": 23,
       "total_lines": 32
     },
@@ -605,65 +912,95 @@
         null,
         null,
         1,
-        6,
+        0,
         null,
         null,
         null,
         null,
         1,
-        3,
+        0,
         null,
         null,
         null,
         1,
-        49,
-        49,
+        19,
+        19,
         null,
-        49,
-        1,
+        19,
+        0,
         null,
-        48,
-        1,
-        null,
-        null,
-        47,
-        47,
+        19,
+        0,
         null,
         null,
+        19,
+        19,
         null,
-        null,
-        1,
-        1,
-        1,
         null,
         null,
         null,
         1,
-        2,
-        2,
+        0,
+        0,
+        null,
+        null,
+        null,
+        1,
+        0,
+        0,
         null,
         null,
         1,
         null,
         1,
-        12,
+        0,
         null,
         null,
         null,
         1,
-        56,
+        19,
         null,
         null
       ],
-      "lines_covered_percent": 100.0,
-      "covered_lines": 27,
-      "missed_lines": 0,
+      "lines_covered_percent": 66.66666666666667,
+      "covered_lines": 18,
+      "missed_lines": 9,
       "omitted_lines": 29,
       "total_lines": 27
+    },
+    "app/helpers/admin/members_helper.rb": {
+      "source": [
+        "module Admin::MembersHelper",
+        "end"
+      ],
+      "lines": [
+        1,
+        null
+      ],
+      "lines_covered_percent": 100.0,
+      "covered_lines": 1,
+      "missed_lines": 0,
+      "omitted_lines": 1,
+      "total_lines": 1
     },
     "app/helpers/admin/roster_helper.rb": {
       "source": [
         "module Admin::RosterHelper",
+        "end"
+      ],
+      "lines": [
+        1,
+        null
+      ],
+      "lines_covered_percent": 100.0,
+      "covered_lines": 1,
+      "missed_lines": 0,
+      "omitted_lines": 1,
+      "total_lines": 1
+    },
+    "app/helpers/api/attendance_helper.rb": {
+      "source": [
+        "module Api::AttendanceHelper",
         "end"
       ],
       "lines": [
@@ -689,15 +1026,30 @@
         1,
         null,
         1,
-        118,
+        0,
         null,
         null
       ],
-      "lines_covered_percent": 100.0,
-      "covered_lines": 3,
-      "missed_lines": 0,
+      "lines_covered_percent": 66.66666666666667,
+      "covered_lines": 2,
+      "missed_lines": 1,
       "omitted_lines": 3,
       "total_lines": 3
+    },
+    "app/helpers/attendances_helper.rb": {
+      "source": [
+        "module AttendancesHelper",
+        "end"
+      ],
+      "lines": [
+        1,
+        null
+      ],
+      "lines_covered_percent": 100.0,
+      "covered_lines": 1,
+      "missed_lines": 0,
+      "omitted_lines": 1,
+      "total_lines": 1
     },
     "app/helpers/events_helper.rb": {
       "source": [
@@ -716,17 +1068,17 @@
         1,
         null,
         1,
-        466,
+        0,
         null,
         null,
         1,
-        118,
+        0,
         null,
         null
       ],
-      "lines_covered_percent": 100.0,
-      "covered_lines": 5,
-      "missed_lines": 0,
+      "lines_covered_percent": 60.0,
+      "covered_lines": 3,
+      "missed_lines": 2,
       "omitted_lines": 5,
       "total_lines": 5
     },
@@ -793,17 +1145,17 @@
         null,
         null,
         1,
-        0,
+        4,
         null,
         null,
         1,
-        7,
+        16,
         null,
         null
       ],
-      "lines_covered_percent": 90.0,
-      "covered_lines": 9,
-      "missed_lines": 1,
+      "lines_covered_percent": 100.0,
+      "covered_lines": 10,
+      "missed_lines": 0,
       "omitted_lines": 7,
       "total_lines": 10
     },
@@ -844,13 +1196,13 @@
         null,
         1,
         null,
-        2,
         1,
-        28,
+        1,
+        1,
         null,
         null,
         1,
-        175,
+        25,
         null,
         null
       ],
@@ -960,28 +1312,28 @@
         1,
         null,
         null,
-        394,
+        173,
         null,
         null,
         null,
         1,
-        54,
-        54,
+        19,
+        19,
         null,
-        52,
-        null,
-        null,
-        1,
-        118,
-        null,
+        19,
         null,
         null,
         1,
-        160,
+        41,
+        null,
         null,
         null,
         1,
-        28,
+        68,
+        null,
+        null,
+        1,
+        8,
         null,
         null
       ],
@@ -1018,19 +1370,22 @@
   "groups": {
     "Controllers": {
       "lines": {
-        "covered": 137,
-        "missed": 4,
-        "omitted": 121,
-        "total": 141,
-        "percent": 97.16312056737588,
-        "strength": 12.21985815602837
+        "covered": 138,
+        "missed": 66,
+        "omitted": 195,
+        "total": 204,
+        "percent": 67.6470588235294,
+        "strength": 2.7254901960784315
       },
       "files": [
         "app/controllers/admin/base_controller.rb",
         "app/controllers/admin/dashboards_controller.rb",
         "app/controllers/admin/events_controller.rb",
+        "app/controllers/admin/members_controller.rb",
         "app/controllers/admin/roster_controller.rb",
+        "app/controllers/api/attendance_controller.rb",
         "app/controllers/application_controller.rb",
+        "app/controllers/attendances_controller.rb",
         "app/controllers/concerns/authentication.rb",
         "app/controllers/dashboards_controller.rb",
         "app/controllers/events_controller.rb",
@@ -1041,27 +1396,30 @@
     "Helpers": {
       "lines": {
         "covered": 10,
-        "missed": 0,
-        "omitted": 10,
-        "total": 10,
-        "percent": 100.0,
-        "strength": 70.9
+        "missed": 3,
+        "omitted": 13,
+        "total": 13,
+        "percent": 76.92307692307692,
+        "strength": 0.7692307692307693
       },
       "files": [
+        "app/helpers/admin/members_helper.rb",
         "app/helpers/admin/roster_helper.rb",
+        "app/helpers/api/attendance_helper.rb",
         "app/helpers/application_helper.rb",
+        "app/helpers/attendances_helper.rb",
         "app/helpers/events_helper.rb",
         "app/helpers/pages_helper.rb"
       ]
     },
     "Models": {
       "lines": {
-        "covered": 55,
-        "missed": 1,
+        "covered": 56,
+        "missed": 0,
         "omitted": 40,
         "total": 56,
-        "percent": 98.21428571428571,
-        "strength": 19.928571428571427
+        "percent": 100.0,
+        "strength": 7.821428571428571
       },
       "files": [
         "app/models/application_record.rb",
@@ -1776,21 +2134,21 @@
       }
     },
     {
-      "created_at": "2026-09-28T23:01:39Z",
-      "branch": "dev",
-      "commit": "f524cf064ddfec48c533343ba30102748c86d9b0",
+      "created_at": "2026-10-09T09:41:02Z",
+      "branch": "US-11-US-16-Attendace-and-new-members",
+      "commit": "69165f7d04b8bdb8ab918375e85a42438aff0918",
       "totals": {
-        "line": 97.58
+        "line": 59.04
       },
       "groups": {
         "Controllers": {
-          "line": 97.16
+          "line": 48.51
         },
         "Helpers": {
-          "line": 100.0
+          "line": 76.92
         },
         "Models": {
-          "line": 98.21
+          "line": 92.85
         }
       },
       "files": {
@@ -1801,37 +2159,157 @@
           "line": 100.0
         },
         "app/controllers/admin/events_controller.rb": {
-          "line": 96.55
+          "line": 48.27
+        },
+        "app/controllers/admin/members_controller.rb": {
+          "line": 52.17
         },
         "app/controllers/admin/roster_controller.rb": {
-          "line": 100.0
+          "line": 30.0
+        },
+        "app/controllers/api/attendance_controller.rb": {
+          "line": 35.29
         },
         "app/controllers/application_controller.rb": {
           "line": 100.0
         },
+        "app/controllers/attendances_controller.rb": {
+          "line": 19.04
+        },
         "app/controllers/concerns/authentication.rb": {
-          "line": 100.0
+          "line": 84.61
         },
         "app/controllers/dashboards_controller.rb": {
           "line": 50.0
         },
         "app/controllers/events_controller.rb": {
-          "line": 100.0
+          "line": 15.62
         },
         "app/controllers/pages_controller.rb": {
           "line": 100.0
         },
         "app/controllers/sessions_controller.rb": {
+          "line": 66.66
+        },
+        "app/helpers/admin/members_helper.rb": {
           "line": 100.0
         },
         "app/helpers/admin/roster_helper.rb": {
           "line": 100.0
         },
+        "app/helpers/api/attendance_helper.rb": {
+          "line": 100.0
+        },
         "app/helpers/application_helper.rb": {
+          "line": 66.66
+        },
+        "app/helpers/attendances_helper.rb": {
           "line": 100.0
         },
         "app/helpers/events_helper.rb": {
+          "line": 60.0
+        },
+        "app/helpers/pages_helper.rb": {
           "line": 100.0
+        },
+        "app/models/application_record.rb": {
+          "line": 100.0
+        },
+        "app/models/attendance.rb": {
+          "line": 80.0
+        },
+        "app/models/event.rb": {
+          "line": 92.3
+        },
+        "app/models/event_officer.rb": {
+          "line": 100.0
+        },
+        "app/models/event_type.rb": {
+          "line": 100.0
+        },
+        "app/models/member.rb": {
+          "line": 95.0
+        },
+        "app/models/role.rb": {
+          "line": 100.0
+        }
+      }
+    },
+    {
+      "created_at": "2026-10-09T09:52:49Z",
+      "branch": "US-11-US-16-Attendace-and-new-members",
+      "commit": "69165f7d04b8bdb8ab918375e85a42438aff0918",
+      "totals": {
+        "line": 54.61
+      },
+      "groups": {
+        "Controllers": {
+          "line": 43.56
+        },
+        "Helpers": {
+          "line": 76.92
+        },
+        "Models": {
+          "line": 89.28
+        }
+      },
+      "files": {
+        "app/controllers/admin/base_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/dashboards_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/events_controller.rb": {
+          "line": 48.27
+        },
+        "app/controllers/admin/members_controller.rb": {
+          "line": 43.47
+        },
+        "app/controllers/admin/roster_controller.rb": {
+          "line": 30.0
+        },
+        "app/controllers/api/attendance_controller.rb": {
+          "line": 88.23
+        },
+        "app/controllers/application_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/attendances_controller.rb": {
+          "line": 19.04
+        },
+        "app/controllers/concerns/authentication.rb": {
+          "line": 46.15
+        },
+        "app/controllers/dashboards_controller.rb": {
+          "line": 50.0
+        },
+        "app/controllers/events_controller.rb": {
+          "line": 15.62
+        },
+        "app/controllers/pages_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/sessions_controller.rb": {
+          "line": 40.74
+        },
+        "app/helpers/admin/members_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/admin/roster_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/api/attendance_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/application_helper.rb": {
+          "line": 66.66
+        },
+        "app/helpers/attendances_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/events_helper.rb": {
+          "line": 60.0
         },
         "app/helpers/pages_helper.rb": {
           "line": 100.0
@@ -1841,6 +2319,516 @@
         },
         "app/models/attendance.rb": {
           "line": 90.0
+        },
+        "app/models/event.rb": {
+          "line": 100.0
+        },
+        "app/models/event_officer.rb": {
+          "line": 100.0
+        },
+        "app/models/event_type.rb": {
+          "line": 100.0
+        },
+        "app/models/member.rb": {
+          "line": 75.0
+        },
+        "app/models/role.rb": {
+          "line": 100.0
+        }
+      }
+    },
+    {
+      "created_at": "2026-10-09T09:57:39Z",
+      "branch": "US-11-US-16-Attendace-and-new-members",
+      "commit": "69165f7d04b8bdb8ab918375e85a42438aff0918",
+      "totals": {
+        "line": 69.96
+      },
+      "groups": {
+        "Controllers": {
+          "line": 61.27
+        },
+        "Helpers": {
+          "line": 76.92
+        },
+        "Models": {
+          "line": 100.0
+        }
+      },
+      "files": {
+        "app/controllers/admin/base_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/dashboards_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/events_controller.rb": {
+          "line": 48.27
+        },
+        "app/controllers/admin/members_controller.rb": {
+          "line": 43.47
+        },
+        "app/controllers/admin/roster_controller.rb": {
+          "line": 30.0
+        },
+        "app/controllers/api/attendance_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/application_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/attendances_controller.rb": {
+          "line": 95.23
+        },
+        "app/controllers/concerns/authentication.rb": {
+          "line": 84.61
+        },
+        "app/controllers/dashboards_controller.rb": {
+          "line": 50.0
+        },
+        "app/controllers/events_controller.rb": {
+          "line": 15.62
+        },
+        "app/controllers/pages_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/sessions_controller.rb": {
+          "line": 66.66
+        },
+        "app/helpers/admin/members_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/admin/roster_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/api/attendance_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/application_helper.rb": {
+          "line": 66.66
+        },
+        "app/helpers/attendances_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/events_helper.rb": {
+          "line": 60.0
+        },
+        "app/helpers/pages_helper.rb": {
+          "line": 100.0
+        },
+        "app/models/application_record.rb": {
+          "line": 100.0
+        },
+        "app/models/attendance.rb": {
+          "line": 100.0
+        },
+        "app/models/event.rb": {
+          "line": 100.0
+        },
+        "app/models/event_officer.rb": {
+          "line": 100.0
+        },
+        "app/models/event_type.rb": {
+          "line": 100.0
+        },
+        "app/models/member.rb": {
+          "line": 100.0
+        },
+        "app/models/role.rb": {
+          "line": 100.0
+        }
+      }
+    },
+    {
+      "created_at": "2026-10-09T10:03:07Z",
+      "branch": "US-11-US-16-Attendace-and-new-members",
+      "commit": "69165f7d04b8bdb8ab918375e85a42438aff0918",
+      "totals": {
+        "line": 70.69
+      },
+      "groups": {
+        "Controllers": {
+          "line": 62.25
+        },
+        "Helpers": {
+          "line": 76.92
+        },
+        "Models": {
+          "line": 100.0
+        }
+      },
+      "files": {
+        "app/controllers/admin/base_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/dashboards_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/events_controller.rb": {
+          "line": 48.27
+        },
+        "app/controllers/admin/members_controller.rb": {
+          "line": 52.17
+        },
+        "app/controllers/admin/roster_controller.rb": {
+          "line": 30.0
+        },
+        "app/controllers/api/attendance_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/application_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/attendances_controller.rb": {
+          "line": 95.23
+        },
+        "app/controllers/concerns/authentication.rb": {
+          "line": 84.61
+        },
+        "app/controllers/dashboards_controller.rb": {
+          "line": 50.0
+        },
+        "app/controllers/events_controller.rb": {
+          "line": 15.62
+        },
+        "app/controllers/pages_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/sessions_controller.rb": {
+          "line": 66.66
+        },
+        "app/helpers/admin/members_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/admin/roster_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/api/attendance_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/application_helper.rb": {
+          "line": 66.66
+        },
+        "app/helpers/attendances_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/events_helper.rb": {
+          "line": 60.0
+        },
+        "app/helpers/pages_helper.rb": {
+          "line": 100.0
+        },
+        "app/models/application_record.rb": {
+          "line": 100.0
+        },
+        "app/models/attendance.rb": {
+          "line": 100.0
+        },
+        "app/models/event.rb": {
+          "line": 100.0
+        },
+        "app/models/event_officer.rb": {
+          "line": 100.0
+        },
+        "app/models/event_type.rb": {
+          "line": 100.0
+        },
+        "app/models/member.rb": {
+          "line": 100.0
+        },
+        "app/models/role.rb": {
+          "line": 100.0
+        }
+      }
+    },
+    {
+      "created_at": "2026-10-09T10:09:14Z",
+      "branch": "US-11-US-16-Attendace-and-new-members",
+      "commit": "69165f7d04b8bdb8ab918375e85a42438aff0918",
+      "totals": {
+        "line": 70.69
+      },
+      "groups": {
+        "Controllers": {
+          "line": 62.25
+        },
+        "Helpers": {
+          "line": 76.92
+        },
+        "Models": {
+          "line": 100.0
+        }
+      },
+      "files": {
+        "app/controllers/admin/base_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/dashboards_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/events_controller.rb": {
+          "line": 48.27
+        },
+        "app/controllers/admin/members_controller.rb": {
+          "line": 52.17
+        },
+        "app/controllers/admin/roster_controller.rb": {
+          "line": 30.0
+        },
+        "app/controllers/api/attendance_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/application_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/attendances_controller.rb": {
+          "line": 95.23
+        },
+        "app/controllers/concerns/authentication.rb": {
+          "line": 84.61
+        },
+        "app/controllers/dashboards_controller.rb": {
+          "line": 50.0
+        },
+        "app/controllers/events_controller.rb": {
+          "line": 15.62
+        },
+        "app/controllers/pages_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/sessions_controller.rb": {
+          "line": 66.66
+        },
+        "app/helpers/admin/members_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/admin/roster_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/api/attendance_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/application_helper.rb": {
+          "line": 66.66
+        },
+        "app/helpers/attendances_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/events_helper.rb": {
+          "line": 60.0
+        },
+        "app/helpers/pages_helper.rb": {
+          "line": 100.0
+        },
+        "app/models/application_record.rb": {
+          "line": 100.0
+        },
+        "app/models/attendance.rb": {
+          "line": 100.0
+        },
+        "app/models/event.rb": {
+          "line": 100.0
+        },
+        "app/models/event_officer.rb": {
+          "line": 100.0
+        },
+        "app/models/event_type.rb": {
+          "line": 100.0
+        },
+        "app/models/member.rb": {
+          "line": 100.0
+        },
+        "app/models/role.rb": {
+          "line": 100.0
+        }
+      }
+    },
+    {
+      "created_at": "2026-10-09T10:15:14Z",
+      "branch": "US-11-US-16-Attendace-and-new-members",
+      "commit": "69165f7d04b8bdb8ab918375e85a42438aff0918",
+      "totals": {
+        "line": 62.63
+      },
+      "groups": {
+        "Controllers": {
+          "line": 53.43
+        },
+        "Helpers": {
+          "line": 76.92
+        },
+        "Models": {
+          "line": 92.85
+        }
+      },
+      "files": {
+        "app/controllers/admin/base_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/dashboards_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/events_controller.rb": {
+          "line": 48.27
+        },
+        "app/controllers/admin/members_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/roster_controller.rb": {
+          "line": 30.0
+        },
+        "app/controllers/api/attendance_controller.rb": {
+          "line": 31.57
+        },
+        "app/controllers/application_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/attendances_controller.rb": {
+          "line": 19.04
+        },
+        "app/controllers/concerns/authentication.rb": {
+          "line": 84.61
+        },
+        "app/controllers/dashboards_controller.rb": {
+          "line": 50.0
+        },
+        "app/controllers/events_controller.rb": {
+          "line": 15.62
+        },
+        "app/controllers/pages_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/sessions_controller.rb": {
+          "line": 66.66
+        },
+        "app/helpers/admin/members_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/admin/roster_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/api/attendance_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/application_helper.rb": {
+          "line": 66.66
+        },
+        "app/helpers/attendances_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/events_helper.rb": {
+          "line": 60.0
+        },
+        "app/helpers/pages_helper.rb": {
+          "line": 100.0
+        },
+        "app/models/application_record.rb": {
+          "line": 100.0
+        },
+        "app/models/attendance.rb": {
+          "line": 80.0
+        },
+        "app/models/event.rb": {
+          "line": 92.3
+        },
+        "app/models/event_officer.rb": {
+          "line": 100.0
+        },
+        "app/models/event_type.rb": {
+          "line": 100.0
+        },
+        "app/models/member.rb": {
+          "line": 95.0
+        },
+        "app/models/role.rb": {
+          "line": 100.0
+        }
+      }
+    },
+    {
+      "created_at": "2026-10-09T10:16:09Z",
+      "branch": "US-11-US-16-Attendace-and-new-members",
+      "commit": "69165f7d04b8bdb8ab918375e85a42438aff0918",
+      "totals": {
+        "line": 74.72
+      },
+      "groups": {
+        "Controllers": {
+          "line": 67.64
+        },
+        "Helpers": {
+          "line": 76.92
+        },
+        "Models": {
+          "line": 100.0
+        }
+      },
+      "files": {
+        "app/controllers/admin/base_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/dashboards_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/events_controller.rb": {
+          "line": 48.27
+        },
+        "app/controllers/admin/members_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/roster_controller.rb": {
+          "line": 30.0
+        },
+        "app/controllers/api/attendance_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/application_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/attendances_controller.rb": {
+          "line": 95.23
+        },
+        "app/controllers/concerns/authentication.rb": {
+          "line": 84.61
+        },
+        "app/controllers/dashboards_controller.rb": {
+          "line": 50.0
+        },
+        "app/controllers/events_controller.rb": {
+          "line": 15.62
+        },
+        "app/controllers/pages_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/sessions_controller.rb": {
+          "line": 66.66
+        },
+        "app/helpers/admin/members_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/admin/roster_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/api/attendance_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/application_helper.rb": {
+          "line": 66.66
+        },
+        "app/helpers/attendances_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/events_helper.rb": {
+          "line": 60.0
+        },
+        "app/helpers/pages_helper.rb": {
+          "line": 100.0
+        },
+        "app/models/application_record.rb": {
+          "line": 100.0
+        },
+        "app/models/attendance.rb": {
+          "line": 100.0
         },
         "app/models/event.rb": {
           "line": 100.0
