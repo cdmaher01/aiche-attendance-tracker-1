@@ -1,7 +1,6 @@
 require 'rails_helper'
 
 RSpec.describe "admin/roster/index", type: :view do
-  # before { host! "localhost" }
   let!(:member1) { Member.create!(first_name: "Jane", last_name: "Doe",
                                   email: "jane@tamu.edu", role: "Member",
                                   classification: "Junior", major: "CHEN") }
@@ -9,7 +8,13 @@ RSpec.describe "admin/roster/index", type: :view do
                                   email: "john@tamu.edu", role: "Officer",
                                   classification: "Senior", major: "MEEN") }
 
-  before { assign(:members, Member.all) }
+  # US-13: the view also needs the current filters and the role/major dropdown options.
+  before do
+    assign(:members, Member.includes(:role).all)
+    assign(:filters, {}.with_indifferent_access)
+    assign(:roles, Role.in_roster_order.pluck(:role_name))
+    assign(:majors, Member.where.not(major: nil).distinct.order(:major).pluck(:major))
+  end
 
   # AC-26.1
   it "T-26.1: displays the roster heading" do
@@ -53,10 +58,11 @@ RSpec.describe "admin/roster/index", type: :view do
     expect(rendered).to have_selector("form")
   end
 
+  # Column labels follow the US-13 roster view ("Last name", not "Last Name").
   it "T-26.2: renders sortable column headers" do
     render
-    expect(rendered).to include("Last Name")
-    expect(rendered).to include("First Name")
+    expect(rendered).to include("Last name")
+    expect(rendered).to include("First name")
     expect(rendered).to include("Major")
     expect(rendered).to include("Classification")
   end

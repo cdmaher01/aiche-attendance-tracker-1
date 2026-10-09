@@ -1,0 +1,43 @@
+<% content_for :title, "#{@member.full_name} – Attendance" %>
+
+<p><%= link_to "← Back to roster", admin_roster_index_path, id: "back-to-roster" %></p>
+
+<h1><%= @member.full_name %></h1>
+
+<section class="card">
+  <dl class="member-details">
+    <dt>Email</dt><dd><%= @member.email %></dd>
+    <dt>Role</dt><dd><%= @member.role.role_name %></dd>
+    <dt>Major</dt><dd><%= roster_value(@member.major) %></dd>
+    <dt>Classification</dt><dd><%= roster_value(@member.classification) %></dd>
+  </dl>
+
+  <h2>Events attended: <span id="attendance-count"><%= @attendances.size %></span></h2>
+
+  <% if @attendances.any? %>
+    <div class="table-scroll">
+      <table class="events-table attendance-table">
+        <thead>
+          <tr>
+            <th scope="col">Event</th>
+            <th scope="col">Date &amp; time</th>
+            <th scope="col">Role at check-in</th>
+            <th scope="col">Checked in at</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @attendances.each do |attendance| %>
+            <tr>
+              <td><%= link_to attendance.event.event_name, event_path(attendance.event) %></td>
+              <td><%= event_time_label(attendance.event) %></td>
+              <td><%= attendance.role_at_check_in.role_name %></td>
+              <td><%= attendance.time_of_check_in.strftime("%-I:%M %p") %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <p id="no-attendance" class="muted">No attendance recorded yet.</p>
+  <% end %>
+</section>

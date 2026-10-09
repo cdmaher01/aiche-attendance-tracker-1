@@ -1,0 +1,91 @@
+
+US-13 Admin roster search, sort, and filter
+  when signed in as an administrator
+    AC-13.1 [1]
+      T-US13-1 (sunny): The admin dashboard links to the member roster
+      T-US13-2 (sunny): The roster shows a member/officer table with a sort button on every column
+      T-US13-3 (sunny): All members and officers are listed, and the member count matches
+      T-US13-4 (sunny): Each row shows the member's name, email, role, major, and classification
+      T-US13-5 (rainy): A missing major or classification is shown as "—" instead of a blank cell
+      T-US13-6 (rainy): With only the admin in the system, the table still renders with one row
+      T-US13-7 (rainy): HTML in a member's name is escaped and shown as text
+    AC-13.2 [1]
+      T-US13-8 (sunny): The roster has a search bar
+      T-US13-9 (sunny): Searching a first name in lowercase finds the member
+      T-US13-10 (sunny): Searching a last name in capitals finds the member
+      T-US13-11 (sunny): Search matches part of a name in mixed case
+      T-US13-12 (sunny): Searching a full name finds the member, ignoring case
+      T-US13-13 (sunny): Searching an email finds the member, ignoring case
+      T-US13-14 (sunny): Spaces around the search term are ignored
+      T-US13-15 (sunny): The search term stays in the search bar after searching
+      T-US13-16 (rainy): A search with no matches shows an empty-state message and a count of 0
+      T-US13-17 (rainy): A blank (spaces-only) search shows all members
+      T-US13-18 (rainy): % and _ are searched literally, not as wildcards
+      T-US13-19 (rainy): A SQL-injection search returns no rows and leaves the members table unchanged
+      T-US13-20 (rainy): A malformed (array) search parameter is ignored and all members are shown
+    AC-13.3 [1]
+      T-US13-21 (sunny): The classification dropdown lists "All classifications" plus Freshman through Graduate
+      T-US13-22 (sunny): Filtering by one classification returns only matching members
+      T-US13-23 (sunny): Filtering by Senior returns every senior, officers included
+      T-US13-24 (sunny): The classification filter combines with search
+      T-US13-25 (sunny): The chosen classification stays selected after filtering
+      T-US13-26 (rainy): A blank classification shows all members, including unclassified ones
+      T-US13-27 (rainy): An unknown classification in the URL returns HTTP 200 with the empty-state message
+      T-US13-28 (rainy): Classification matching ignores letter case
+    AC-13.4 [1]
+      T-US13-29 (sunny): The role dropdown lists roles in order Member, Admin, Officer, President
+      T-US13-30 (sunny): The major dropdown lists the 4-letter major codes on file, A→Z
+      T-US13-31 (sunny): Filtering by Officer returns only officers
+      T-US13-32 (sunny): Filtering by Admin returns only members with the Admin role
+      T-US13-33 (sunny): Filtering by major code returns only members in that major
+      T-US13-34 (sunny): Role, major, classification, and search filters combine
+      T-US13-35 (sunny): The member count updates with the filter, and "Clear" resets all filters
+      T-US13-36 (rainy): Major filtering ignores letter case
+      T-US13-37 (rainy): Role filtering ignores letter case
+      T-US13-38 (rainy): An unknown role or major returns HTTP 200 with the empty-state message
+      T-US13-39 (rainy): Filters that match no one together show the empty-state message
+    Sorting [1]
+      T-US13-40 (sunny): The table is sorted by last name A→Z by default
+      T-US13-41 (sunny): Sorting by last name descending reverses the order
+      T-US13-42 (sunny): Sorting by first name orders members A→Z by first name
+      T-US13-43 (sunny): Sorting by email orders members A→Z by email
+      T-US13-44 (sunny): Sorting by role orders Member → Admin → Officer → President
+      T-US13-45 (sunny): Sorting by role descending orders President → Officer → Admin → Member
+      T-US13-46 (sunny): Sorting by classification orders Freshman → Sophomore → Junior → Senior → Graduate
+      T-US13-47 (sunny): Sorting by classification descending orders Graduate → Freshman, blanks still last
+      T-US13-48 (sunny): Sorting by major orders codes A→Z, blanks last
+      T-US13-49 (sunny): Sorting by major descending orders codes Z→A, blanks still last
+      T-US13-50 (sunny): A sort button flips direction when clicked again and keeps active filters
+      T-US13-51 (sunny): Sorting works together with search and filters
+      T-US13-52 (rainy): Last-name sorting ignores capitalization
+      T-US13-53 (rainy): An invalid sort column falls back to the default sort by last name
+      T-US13-54 (rainy): SQL injected into the sort parameter is ignored and the table is unchanged
+      T-US13-55 (rainy): An invalid sort direction falls back to ascending
+      T-US13-56 (rainy): A member with a role outside the standard list sorts after President
+    Major codes [1]
+      T-US13-57 (sunny): A 4-letter major code matches the major format and is accepted
+      T-US13-58 (sunny): A major is saved in capitals, ignoring case and surrounding spaces
+      T-US13-59 (rainy): A spelled-out major is rejected with a clear error
+      T-US13-60 (rainy): A major shorter or longer than 4 letters, or with digits or symbols, is rejected
+      T-US13-61 (rainy): A blank major is allowed and stored as empty
+      T-US13-62 (sunny): Seed members use 4-letter major codes
+    Attendance link [1]
+      T-US13-63 (sunny): Each member's name in the roster links to their attendance page
+      T-US13-64 (sunny): The attendance page shows the member's details and number of events attended
+      T-US13-65 (sunny): The attendance page lists each event attended, newest first, with date, role at check-in, and check-in time
+      T-US13-66 (sunny): Each event on the attendance page links to that event's page
+      T-US13-67 (sunny): The attendance page links back to the roster
+      T-US13-68 (rainy): A member with no attendance sees an empty-state message and a count of 0
+      T-US13-69 (rainy): The attendance page only lists that member's own check-ins
+      T-US13-70 (rainy): The role at check-in is kept even after the member's role changes
+      T-US13-71 (rainy): An unknown member id returns 404
+      T-US13-72 (rainy): HTML in an event name is escaped on the attendance page
+  Access control [1]
+    T-US13-73 (rainy): A general member is redirected away from the roster
+    T-US13-74 (rainy): An officer without admin status is redirected away from the roster
+    T-US13-75 (rainy): A non-admin cannot open another member's attendance page
+    T-US13-76 (rainy): A guest (not logged in) is redirected to the login page
+
+Finished in 9.7 seconds (files took 2.1 seconds to load)
+76 examples, 0 failures
+

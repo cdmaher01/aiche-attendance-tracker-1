@@ -52,4 +52,71 @@ class Member < ApplicationRecord
      validates :classification, allow_nil: true,
                                 inclusion: { in: CLASSIFICATIONS, message: CLASSIFICATION_ERROR }
      validates :major, allow_nil: true, format: { with: MAJOR_FORMAT, message: MAJOR_ERROR }
+
+     # --- US-13: admin roster search, filters, and sort orders ---
+     # Reuses CLASSIFICATIONS and the 4-letter major rule above (shared with US-15).
+     ROLE_ORDER = %w[Member Admin Officer President].freeze
+
+     # Ranks a value by its position in a list, ignoring case; unlisted values rank NULL.
+     def self.rank_sql(column, values)
+          whens = values.each_with_index.map do |value, rank|
+               "WHEN '#{value.downcase}' THEN #{rank}"
+          end
+          "CASE LOWER(#{column}) #{whens.join(' ')} END".freeze
+     end
+     private_class_method :rank_sql
+
+     ROLE_RANK_SQL = rank_sql("roles.role_name", ROLE_ORDER)
+
+     # Sortable roster columns -> the SQL each one sorts by. Only these keys are ever used.
+     ROSTER_SORT_SQL = {
+          "last_name"      => "LOWER(members.last_name)",
+          "first_name"     => "LOWER(members.first_name)",
+          "email"          => "LOWER(members.email)",
+          "role"           => ROLE_RANK_SQL,
+          "major"          => "members.major",
+          "classification" => rank_sql("members.classification", CLASSIFICATIONS)
+     }.freeze
+     ROSTER_SORTS = ROSTER_SORT_SQL.keys.freeze
+
+     # Case-insensitive partial match on first name, last name, full name, or email.
+     # % and _ are escaped so they are searched literally.
+     def self.roster_search(term)
+          term = term.to_s.strip
+          return all if term.empty?
+
+          pattern = "%#{sanitize_sql_like(term)}%"
+          where("members.first_name ILIKE :pattern OR members.last_name ILIKE :pattern " \
+                "OR members.email ILIKE :pattern " \
+                "OR CONCAT(members.first_name, ' ', members.last_name) ILIKE :pattern",
+                pattern:)
+     end
+
+     def self.with_classification(value)
+          value = value.to_s.strip
+          value.empty? ? all : where("LOWER(members.classification) = ?", value.downcase)
+     end
+
+     def self.with_role(value)
+          value = value.to_s.strip
+          value.empty? ? all : joins(:role).where("LOWER(roles.role_name) = ?", value.downcase)
+     end
+
+     def self.with_major(value)
+          value = value.to_s.strip
+          value.empty? ? all : where(major: value.upcase)
+     end
+
+     # Sorts by one roster column (unknown columns fall back to last name). Blank values always
+     # go last; ties are broken by last name, then first name.
+     def self.roster_sorted(column, direction)
+          column   = ROSTER_SORTS.include?(column) ? column : "last_name"
+          sql      = Arel.sql(ROSTER_SORT_SQL.fetch(column))
+          ordering = direction.to_s == "desc" ? sql.desc : sql.asc
+          scope    = column == "role" ? joins(:role) : all
+
+          scope.order(ordering.nulls_last)
+               .order(Arel.sql("LOWER(members.last_name)"),
+                      Arel.sql("LOWER(members.first_name)"), :id)
+     end
 end
