@@ -78,7 +78,8 @@ RSpec.describe "US-4 Member login", type: :request do
       sign_in_as(member)
       get dashboard_path
 
-      expect(response.body).to include("My attendance (1)", "Resume Workshop", "ZACH 102", "Networking Night")
+      expect(response.body).to include("My Attendance", "Showing 1 attendance record",
+                                       "Resume Workshop", "ZACH 102", "Networking Night")
     end
 
     # T-US4-8 (sunny): Login matches the email regardless of capitalization, since Google may use a different case than we stored.
