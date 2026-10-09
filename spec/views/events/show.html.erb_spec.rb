@@ -2,76 +2,86 @@ require 'rails_helper'
 
 RSpec.describe "events/show", type: :view do
   let(:event) { Event.create!(
-    event_name: "Test Event",
-    event_time: DateTime.now + 1.day,
+    event_name:     "Test Event",
+    event_time:     DateTime.now + 1.day,
     event_location: "TEST ROOM",
-    event_info: "A test event",
-    event_type: "Social"
+    event_info:     "A test event",
+    event_type:     "Social"
   )}
 
   before do
-  assign(:event, event)
-  assign(:attendances, [])  # add this
+    assign(:event, event)
+    assign(:attendances, [])
   end
 
-  it "displays the event name" do
+  # AC-20.1
+  it "AC-20.1: displays the event name" do
     render
     expect(rendered).to include("Test Event")
   end
 
-  it "displays the date and time" do
+  # AC-20.1
+  it "AC-20.1: displays the date and time label" do
     render
-    expect(rendered).to include("Date & Time")
+    expect(rendered).to include("Date &amp; Time")
   end
 
-  it "displays the location" do
+  # AC-20.1
+  it "AC-20.1: displays the location" do
     render
     expect(rendered).to include("TEST ROOM")
   end
 
-  it "displays the event type" do
+  # AC-20.1
+  it "AC-20.1: displays the event type" do
     render
     expect(rendered).to include("Social")
   end
 
-  it "displays the description" do
+  # AC-20.1
+  it "AC-20.1: displays the description" do
     render
     expect(rendered).to include("A test event")
   end
 
-  xcontext "when current_user is an admin" do
-    pending "needs to merge with OAuth"
+  context "when current_member is an admin" do
     let(:member) { Member.create!(first_name: "Jane", last_name: "Doe",
-                                  email: "jane@example.com") }
+                                  email: "jane@tamu.edu", role: "Member") }
     let(:attendance) { Attendance.create!(event: event, member: member,
                                           time_of_check_in: Time.current,
-                                          role_at_time_of_check_in: "member") }
+                                          role_at_time_of_check_in: "Member") }
 
     before do
       assign(:event, event)
-      assign(:attendances, [ attendance ])
-      allow(view).to receive(:current_user).and_return(double(admin?: true))
+      assign(:attendances, [attendance])
+      allow(view).to receive(:current_member)
+        .and_return(double("Member", admin?: true))
     end
 
-    it "displays the attendance table" do
-      pending "needs to merge with OAuth"
+    # AC-20.1
+    it "AC-20.1: displays the attendance table" do
       render
       expect(rendered).to include("Attendance")
       expect(rendered).to include("Jane")
       expect(rendered).to include("Doe")
     end
+
+    # AC-20.1
+    it "AC-20.1: displays attendance count" do
+      render
+      expect(rendered).to include("Attendance (1)")
+    end
   end
 
-  xcontext "when current_user is not an admin" do
-    pending "needs to merge with OAuth"
+  context "when current_member is not an admin" do
     before do
       assign(:event, event)
       assign(:attendances, [])
-      allow(view).to receive(:current_user).and_return(nil)
+      allow(view).to receive(:current_member).and_return(nil)
     end
 
-    it "does not display the attendance table" do
-      pending "needs to merge with OAuth"
+    # AC-20.1
+    it "AC-20.1: does not display the attendance table" do
       render
       expect(rendered).not_to include("Attendance")
     end
