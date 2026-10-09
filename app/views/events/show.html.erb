@@ -5,7 +5,7 @@
 <p><strong>Type:</strong> <%= @event.event_type.event_type %></p>
 <p><strong>Description:</strong> <%= @event.event_info %></p>
 
-<% if current_member&.admin? %>
+<% if @show_attendance %>
   <h2>Attendance (<%= @attendances.count %>)</h2>
 
   <% if @attendances.any? %>
