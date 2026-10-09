@@ -55,3 +55,48 @@ body { font-family: system-ui, sans-serif; margin: 0; color: #222; }
 .event-form__fields { display: grid; gap: .4rem; margin-bottom: 1rem; }
 .event-form__fields input, .event-form__fields textarea, .event-form__fields select { font: inherit; padding: .4rem; }
 .event-form__fields select[multiple] { min-height: 6rem; }
+/* Admin roster (US-13) */
+.roster-filters { display: flex; flex-wrap: wrap; gap: .75rem; align-items: flex-end; margin-bottom: 1rem; }
+.roster-filters label { display: flex; flex-direction: column; gap: .25rem; font-size: .875rem; }
+.roster-filters input, .roster-filters select { font: inherit; padding: .35rem .4rem; }
+.sort-link { color: inherit; text-decoration: none; display: inline-flex; gap: .3rem; align-items: center;
+             padding: .15rem .4rem; border: 1px solid var(--border); border-radius: 4px; background: #fff; }
+.sort-link:hover, .sort-link:focus-visible { border-color: var(--brand); }
+th[aria-sort="ascending"] .sort-link, th[aria-sort="descending"] .sort-link { border-color: var(--brand); color: var(--brand); }
+.member-details { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; margin: 0 0 1rem; }
+.member-details dt { color: var(--muted); }
+.member-details dd { margin: 0; }
+
+/* Event summary (US-15) */
+.summary-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem; margin: 0; }
+.summary-stats div { border: 1px solid var(--border); border-radius: 6px; padding: .5rem .75rem; }
+.summary-stats dt { font-size: .8rem; color: var(--muted); }
+.summary-stats dd { margin: 0; font-size: 1.5rem; font-weight: 700; color: var(--brand); }
+.summary-group { margin-top: 1.25rem; }
+.summary-group h3 { margin: 0 0 .25rem; }
+.summary-table th.num, .summary-table td.num { text-align: right; }
+
+/* Attendance chart (US-15): one stacked bar per event; click a bar to see who attended. */
+.chart-legend { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; padding: 0; margin: 0 0 .25rem; font-size: .875rem; }
+.chart-swatch { display: inline-block; width: .75rem; height: .75rem; border-radius: 2px; margin-right: .35rem; vertical-align: -1px; }
+.chart-swatch--members, .bar-chart__segment--members { background: #2a78d6; }
+.chart-swatch--officers, .bar-chart__segment--officers { background: #eb6834; }
+.bar-chart { list-style: none; padding: 0; margin: .75rem 0 0; display: grid; gap: .25rem; }
+.bar-chart__row { display: grid; grid-template-columns: minmax(8rem, 16rem) 1fr; gap: .75rem; align-items: center;
+                  padding: .3rem .4rem; border-radius: 6px; cursor: pointer; list-style: none; }
+.bar-chart__row::-webkit-details-marker { display: none; }
+.bar-chart__row:hover, .bar-chart__item[open] > .bar-chart__row { background: #f4eeee; }
+.bar-chart__row:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.bar-chart__label { font-size: .875rem; overflow-wrap: anywhere; }
+.bar-chart__label::before { content: "▸ "; color: var(--muted); }
+.bar-chart__item[open] .bar-chart__label::before { content: "▾ "; }
+.bar-chart__area { display: flex; align-items: center; gap: .4rem; min-width: 0; }
+.bar-chart__bars { display: flex; gap: 2px; height: 18px; }
+.bar-chart__segment { flex: 1 1 0; min-width: 3px; }
+.bar-chart__bars > :last-child { border-radius: 0 4px 4px 0; }
+.bar-chart__value { font-size: .875rem; font-variant-numeric: tabular-nums; }
+.attendee-list { display: flex; flex-wrap: wrap; gap: .5rem 2.5rem; padding: .25rem .75rem .75rem 1.6rem; font-size: .9rem; }
+.attendee-list h3 { font-size: .9rem; margin: .25rem 0; }
+.attendee-list ul { margin: 0; padding-left: 1.1rem; }
+.attendee-list p { margin: .25rem 0; }
+@media (max-width: 40rem) { .bar-chart__row { grid-template-columns: 1fr; gap: .25rem; } }

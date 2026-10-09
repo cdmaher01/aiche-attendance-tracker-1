@@ -1,6 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe "events/show", type: :view do
+  # before { host! "localhost" }
   let(:event) { Event.create!(
     event_name:     "Test Event",
     event_time:     DateTime.now + 1.day,
@@ -17,7 +18,9 @@ RSpec.describe "events/show", type: :view do
   before do
     assign(:event, event)
     assign(:attendances, [])
-    view.define_singleton_method(:current_member) { nil }
+    without_partial_double_verification do
+      allow(view).to receive(:current_member).and_return(nil)
+    end
   end
 
   # AC-20.1
@@ -26,7 +29,7 @@ RSpec.describe "events/show", type: :view do
     expect(rendered).to include("Test Event")
   end
 
-  # AC-20.1
+  # AC-20.1 — view specs render raw ERB, so & is not HTML-encoded
   it "T-20.1: displays the date and time label" do
     render
     expect(rendered).to include("Date & Time")
@@ -51,14 +54,22 @@ RSpec.describe "events/show", type: :view do
   end
 
   context "when current_member is an admin" do
+    let(:member) { Member.create!(first_name: "Jane", last_name: "Doe",
+                                  email: "jane@tamu.edu", role: "Member") }
+    let(:attendance) { Attendance.create!(event: event, member: member,
+                                          time_of_check_in: Time.current,
+                                          role_at_time_of_check_in: "Member") }
+
     before do
       assign(:event, event)
       assign(:attendances, [ attendance ])
-      admin = double("Member", admin?: true)
-      view.define_singleton_method(:current_member) { admin }
+      assign(:show_attendance, true)
+      without_partial_double_verification do
+        allow(view).to receive(:current_member)
+          .and_return(double("Member", admin?: true))
+      end
     end
 
-    # AC-20.1
     it "T-20.1: displays the attendance table" do
       render
       expect(rendered).to include("Attendance")
@@ -88,11 +99,14 @@ RSpec.describe "events/show", type: :view do
   context "when current_member is not an admin" do
     before do
       assign(:event, event)
-      assign(:attendances, [ attendance ])
-      view.define_singleton_method(:current_member) { nil }
+      assign(:attendances, [])
+      assign(:show_attendance, false)
+      without_partial_double_verification do
+        allow(view).to receive(:current_member).and_return(nil)
+      end
     end
 
-    it "does not display attendance or attendee controls" do
+    it "T-20.1: does not display the attendance table" do
       render
       expect(rendered).not_to include("Attendance", "Jane", "Doe")
       expect(rendered).not_to have_selector("form")

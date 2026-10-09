@@ -5,8 +5,11 @@
 <section class="card">
   <h2>Manage chapter</h2>
   <div class="actions">
+    <%= link_to "Member roster", admin_roster_index_path, class: "button" %>
     <%= link_to "Manage events", admin_events_path, class: "button" %>
     <%= link_to "Manage members", admin_roster_index_path, class: "button"%>
+    <%= link_to "Manage admin privileges", admin_privileges_path, class: "button" %>
+    <%= link_to "Event summary", admin_event_summary_path, class: "button" %>
   </div>
   <p id="coming-soon" class="muted">Member and officer management is coming in a future sprint.</p>
 </section>

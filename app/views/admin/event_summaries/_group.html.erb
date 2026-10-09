@@ -1,0 +1,34 @@
+<div class="summary-group" data-group="<%= group.name %>">
+  <h3><%= group.name %></h3>
+  <p class="muted">
+    <span data-stat="events"><%= group.event_count %></span> <%= "event".pluralize(group.event_count) %> ·
+    <span data-stat="members"><%= group.member_count %></span> member and
+    <span data-stat="officers"><%= group.officer_count %></span> officer check-ins ·
+    <span data-stat="total"><%= group.total %></span> total ·
+    <span data-stat="average"><%= number_with_precision(group.average, precision: 1, strip_insignificant_zeros: true) %></span> per event
+  </p>
+  <div class="table-scroll" role="region" aria-label="<%= group.name %> events" tabindex="0">
+    <table class="events-table summary-table">
+      <thead>
+        <tr>
+          <th scope="col">Date</th>
+          <th scope="col">Event</th>
+          <th scope="col" class="num">Members</th>
+          <th scope="col" class="num">Officers</th>
+          <th scope="col" class="num">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% group.rows.each do |row| %>
+          <tr>
+            <td><%= row.event.event_time.strftime("%b %-d, %Y") %></td>
+            <td><%= row.event.event_name %></td>
+            <td class="num"><%= row.member_count %></td>
+            <td class="num"><%= row.officer_count %></td>
+            <td class="num"><%= row.total %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

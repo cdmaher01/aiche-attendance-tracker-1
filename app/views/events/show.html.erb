@@ -5,7 +5,7 @@
 <p><strong>Type:</strong> <%= @event.event_type.event_type %></p>
 <p><strong>Description:</strong> <%= @event.event_info %></p>
 
-<% if current_member&.admin? %>
+<% if @show_attendance %>
   <h2>Attendance (<%= @attendances.count %>)</h2>
 
   <h3>Add Attendee</h3>
@@ -52,5 +52,3 @@
     <p>No attendance recorded for this event.</p>
   <% end %>
 <% end %>
-
-<%# <%= link_to "Back to Events", events_path %>

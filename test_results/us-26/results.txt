@@ -1,0 +1,58 @@
+
+Events
+  GET /events/:id
+    when logged in as a member
+[32m      T-20.1: returns http success for a valid event[0m
+[32m      T-20.1: displays the event name[0m
+[32m      T-20.1: displays the event time[0m
+[32m      T-20.1: displays the event location[0m
+[32m      T-20.1: displays the event type[0m
+[32m      T-20.1: displays the event description[0m
+[32m      returns 404 for a nonexistent event[0m
+[32m      T-20.1: hides attendance table from non-admin[0m
+    when admin is logged in
+[32m      T-20.1: displays attendance table when admin is logged in[0m
+
+Admin::Roster
+  when logged in as admin
+[32m    T-26.1: admin can access roster and receives HTTP 200[0m
+[32m    T-26.1: displays all members in the table[0m
+[32m    T-26.1: displays member names, emails, roles, majors, and classifications[0m
+[32m    T-26.2: filters by name returns only matching members[0m
+[32m    T-26.2: filters by major returns only matching members[0m
+[32m    T-26.2: filters by classification returns only matching members[0m
+[32m    T-26.2: filters by role returns only matching members[0m
+[32m    T-26.2: sorting by last name reorders the table[0m
+[32m    T-26.2: sorting by major reorders the table[0m
+[32m    T-26.2: filtering with no matches shows empty table body[0m
+[32m    T-26.2: invalid sort column falls back to default sort by last name[0m
+  when logged in as non-admin
+[32m    T-26.1: blocks non-admin from accessing roster[0m
+  when not logged in
+[32m    T-26.1: redirects guest away from roster[0m
+
+events/show
+[32m  T-20.1: displays the event name[0m
+[32m  T-20.1: displays the date and time label[0m
+[32m  T-20.1: displays the location[0m
+[32m  T-20.1: displays the event type[0m
+[32m  T-20.1: displays the description[0m
+  when current_member is an admin
+[32m    T-20.1: displays the attendance table[0m
+[32m    T-20.1: displays attendance count[0m
+  when current_member is not an admin
+[32m    T-20.1: does not display the attendance table[0m
+
+admin/roster/index
+[32m  T-26.1: displays the roster heading[0m
+[32m  T-26.1: displays member names[0m
+[32m  T-26.1: displays member emails[0m
+[32m  T-26.1: displays member roles[0m
+[32m  T-26.1: displays member majors[0m
+[32m  T-26.1: displays member classifications[0m
+[32m  T-26.2: renders a filter form[0m
+[32m  T-26.2: renders sortable column headers[0m
+
+Finished in 1 minute 49.55 seconds (files took 12.85 seconds to load)
+[32m38 examples, 0 failures[0m
+
