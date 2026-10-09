@@ -64,6 +64,20 @@ RSpec.describe "dashboards/show", type: :view do
     expect(rendered).to have_link("Clear", href: dashboard_path)
   end
 
+  # T-3.4.2 (rainy): An event without an event page is listed without a link.
+  it "T-3.4.2 does not link an event that has no event page" do
+    unsaved_event = Event.new(event_name: "Pageless Event", event_time: Time.zone.parse("2025-05-10 18:00"),
+                              event_location: "Room 303", event_type:)
+    attendance = Attendance.new(time_of_check_in: check_in_time)
+    assign(:attended_events, [ unsaved_event ])
+    assign(:attendances_by_event_id, { nil => attendance })
+
+    render
+
+    expect(rendered).to include("Pageless Event")
+    expect(rendered).not_to have_link("Pageless Event")
+  end
+
   context "when the member has no attendance" do
     before { assign(:attended_events, Event.none) }
 

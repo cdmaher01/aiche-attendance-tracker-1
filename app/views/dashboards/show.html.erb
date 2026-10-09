@@ -36,7 +36,13 @@
           <% @attended_events.each do |event| %>
             <% attendance = @attendances_by_event_id.fetch(event.id) %>
             <tr>
-              <td class="events-table__name"><%= link_to event.event_name, event_path(event) %></td>
+              <td class="events-table__name">
+                <% if event.persisted? %>
+                  <%= link_to event.event_name, event_path(event) %>
+                <% else %>
+                  <%= event.event_name %>
+                <% end %>
+              </td>
               <td><%= event_time_label(event) %></td>
               <td><%= field_or_blank(event.event_location) %></td>
               <td><%= attendance.time_of_check_in.strftime("%a, %b %-d, %Y · %-I:%M %p") %></td>
