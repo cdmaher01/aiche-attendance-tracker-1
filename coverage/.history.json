@@ -753,6 +753,9 @@
           "app/controllers/sessions_controller.rb": {
             "line": 66.66
           },
+          "app/helpers/admin/members_table_helper.rb": {
+            "line": 100.0
+          },
           "app/helpers/admin/roster_helper.rb": {
             "line": 100.0
           },

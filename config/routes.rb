@@ -30,6 +30,7 @@ Rails.application.routes.draw do
   # --- Admin area: every controller inherits Admin::BaseController ---
   namespace :admin do
     resource :dashboard, only: :show
+    resource :event_summary, only: :show # US-15
     resources :roster, only: [ :index, :show ] # US-26 roster; US-13 adds per-member attendance
     resources :events, except: :show
     resources :privileges, only: :index do

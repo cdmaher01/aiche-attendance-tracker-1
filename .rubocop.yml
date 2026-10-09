@@ -1,8 +1,162 @@
+# Load the todo list first so existing (legacy) offenses are grandfathered in.
+# Anything listed there is ignored; everything else is checked against the rules below.
+inherit_from: .rubocop_todo.yml
+ 
 # Omakase Ruby styling for Rails
 inherit_gem: { rubocop-rails-omakase: rubocop.yml }
-
-# Overwrite or add rules to create your own house style
+ 
+# Add our Exclude lists to the inherited ones instead of replacing them
+# (otherwise Omakase's own excludes and the todo file's excludes are lost).
+inherit_mode:
+  merge:
+    - Exclude
+ 
+# --- Files RuboCop should skip: generated or framework-owned code.
+AllCops:
+  Exclude:
+    - 'db/**/*'
+    - 'config/**/*'
+    - 'script/**/*'
+    - 'bin/{rails,rake}'
+ 
+# ---------------------------------------------------------------------------
+# House style: Ruby on Rails coding standard (Org A)
 #
-# # Use `[a, [b, c]]` not `[ a, [ b, c ] ]`
-# Layout/SpaceInsideArrayLiteralBrackets:
-#   Enabled: false
+# Omakase disables most departments, so every cop below is turned on
+# explicitly with `Enabled: true`.
+# ---------------------------------------------------------------------------
+ 
+# --- Comments: "Go easy on comments. If the code is obvious, don't comment."
+# Don't require a documentation comment on every class/module.
+Style/Documentation:
+  Enabled: false
+ 
+# --- Indentation: "Use five space indentation" (changed from two-space).
+# Enforced for new code starting today; legacy files are in .rubocop_todo.yml.
+Layout/IndentationWidth:
+  Enabled: true
+  Width: 5
+ 
+Layout/IndentationConsistency:
+  Enabled: true
+  EnforcedStyle: indented_internal_methods
+ 
+# --- Maximum characters per line.
+Layout/LineLength:
+  Enabled: true
+  Max: 100
+ 
+# --- Control flow
+# "Use each instead of for."
+Style/For:
+  Enabled: true
+  EnforcedStyle: each
+ 
+# "Use unless instead of !if."
+Style/NegatedIf:
+  Enabled: true
+ 
+# "Never use unless-else."
+Style/UnlessElse:
+  Enabled: true
+ 
+# "Use until instead of while! (negated condition)."
+Style/NegatedWhile:
+  Enabled: true
+ 
+# --- "Use meaningful variable names."
+Naming/MethodParameterName:
+  Enabled: true
+  MinNameLength: 3
+ 
+Naming/BlockParameterName:
+  Enabled: true
+  MinNameLength: 2
+ 
+# --- "Use snake_case for methods and variables."
+Naming/MethodName:
+  Enabled: true
+  EnforcedStyle: snake_case
+ 
+# Also covers instance variables: "a lowercase letter should be used after the @."
+Naming/VariableName:
+  Enabled: true
+  EnforcedStyle: snake_case
+ 
+# --- "Use CamelCase for classes and modules (keep acronyms like HTTP uppercase)."
+Naming/ClassAndModuleCamelCase:
+  Enabled: true
+ 
+# --- "Always name your files in snake_case."
+Naming/FileName:
+  Enabled: true
+ 
+# --- Predicate methods: "should end in a question mark. Avoid prefixing
+# predicate methods with auxiliary verbs such as is, does, can."
+# (RuboCop < 1.76: this cop is named Naming/PredicateName.)
+Naming/PredicatePrefix:
+  Enabled: true
+  NamePrefix:
+    - is_
+    - does_
+    - can_
+    - has_
+    - have_
+  ForbiddenPrefixes:
+    - is_
+    - does_
+    - can_
+    - has_
+    - have_
+ 
+# Methods that return true/false must end in `?` (RuboCop 1.76+).
+Naming/PredicateMethod:
+  Enabled: true
+ 
+# --- "Constants should be all upper case with words separated by underscores."
+Naming/ConstantName:
+  Enabled: true
+ 
+# --- "Skinny controllers, fat models."
+# Size limits apply to controllers only; models are free to grow.
+Metrics/ClassLength:
+  Enabled: true
+  Max: 100
+  Include:
+    - 'app/controllers/**/*.rb'
+ 
+Metrics/MethodLength:
+  Enabled: true
+  Max: 10
+  Include:
+    - 'app/controllers/**/*.rb'
+ 
+# Long blocks are normal in config files and tests (describe/it, routes).
+Metrics/BlockLength:
+  Enabled: true
+  Exclude:
+    - 'config/**/*'
+    - 'spec/**/*'
+    - 'test/**/*'
+ 
+# --- "Use def with parentheses when there are parameters. Omit the
+# parentheses when the method doesn't accept any parameters."
+Style/MethodDefParentheses:
+  Enabled: true
+  EnforcedStyle: require_parentheses
+ 
+Style/DefWithParentheses:
+  Enabled: true
+ 
+# --- "Convention over Configuration - use the Rails defaults."
+# Table names should follow the Rails convention, not be set by hand.
+Rails/TableNameAssignment:
+  Enabled: true
+ 
+# --- "Smart use of Enums."
+Rails/EnumHash:
+  Enabled: true
+ 
+Rails/EnumUniqueness:
+  Enabled: true
+ 
