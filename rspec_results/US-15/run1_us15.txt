@@ -1,0 +1,67 @@
+
+US-15 Total event summary
+  when signed in as an administrator
+    AC-15.1 [1]
+[32m      T-US15-1 (sunny): The admin dashboard links to the event summary page[0m
+[32m      T-US15-2 (sunny): The summary shows the current school year's events held, member, officer, and total attendance[0m
+[32m      T-US15-3 (sunny): The running summary lists each held event in date order with running totals[0m
+[32m      T-US15-4 (sunny): Officer titles like Treasurer or Vice President count as officer attendance[0m
+[32m      T-US15-5 (sunny): Each event name links to that event's page[0m
+[32m      T-US15-6 (sunny): Choosing an earlier school year shows that year's events and totals[0m
+[32m      T-US15-7 (sunny): The year dropdown lists every school year with events, newest first, with the current year selected[0m
+[32m      T-US15-8 (rainy): Upcoming events are not counted until they happen[0m
+[32m      T-US15-9 (rainy): An event earlier today counts, but one later today does not[0m
+[32m      T-US15-10 (rainy): An event on July 31 belongs to the previous school year and one on August 1 to the new one[0m
+[32m      T-US15-11 (rainy): A held event with no check-ins is listed with zeros[0m
+[32m      T-US15-12 (rainy): A role at check-in of lowercase "member" still counts as member attendance[0m
+[32m      T-US15-13 (rainy): With no events held this year, totals are 0 and an empty-state message is shown[0m
+[32m      T-US15-14 (rainy): A school year with only upcoming events shows the empty-state message[0m
+[32m      T-US15-15 (rainy): An unknown, future, or malformed year falls back to the current school year[0m
+[32m      T-US15-16 (rainy): HTML in an event name is escaped and shown as text[0m
+    AC-15.2 [1]
+[32m      T-US15-17 (sunny): Events are grouped by the officer leading them, sorted by name, with unassigned events last[0m
+[32m      T-US15-18 (sunny): Each officer's group lists that officer's held events in date order[0m
+[32m      T-US15-19 (sunny): Each officer's group shows its event count, member, officer, total, and average attendance[0m
+[32m      T-US15-20 (sunny): An event led by two officers is listed under both, so group totals can exceed the yearly total[0m
+[32m      T-US15-21 (rainy): Events with no officer assigned are grouped under "No officer assigned"[0m
+[32m      T-US15-22 (rainy): An officer whose only event is upcoming has no group yet[0m
+[32m      T-US15-23 (rainy): The "No officer assigned" group is left out when every event has an officer[0m
+    AC-15.3 [1]
+[32m      T-US15-24 (sunny): Events are grouped by repeating series (event type), sorted by name[0m
+[32m      T-US15-25 (sunny): Each series lists its held events in date order[0m
+[32m      T-US15-26 (sunny): Each series shows its event count, member, officer, total, and average attendance[0m
+[32m      T-US15-27 (rainy): A series with only upcoming events is not listed[0m
+[32m      T-US15-28 (rainy): Past-year events are not mixed into this year's series[0m
+  AC-15.4 [1]
+[32m    T-US15-29 (sunny): Every school-year classification is accepted[0m
+[32m    T-US15-30 (sunny): Classification is saved in standard form, ignoring case and spaces[0m
+[32m    T-US15-31 (rainy): An unknown classification is rejected with a clear error[0m
+[32m    T-US15-32 (rainy): Abbreviations and misspellings are rejected[0m
+[32m    T-US15-33 (rainy): Changing a member to an invalid classification is refused and the saved value is kept[0m
+[32m    T-US15-34 (rainy): A blank classification is allowed and stored as empty[0m
+  AC-15.5 [1]
+[32m    T-US15-35 (sunny): A 4-letter major code is accepted[0m
+[32m    T-US15-36 (sunny): Major is saved in capitals, ignoring case and spaces[0m
+[32m    T-US15-37 (rainy): A major shorter or longer than 4 letters is rejected with a clear error[0m
+[32m    T-US15-38 (rainy): A 4-character major with digits, spaces, or symbols is rejected[0m
+[32m    T-US15-39 (rainy): Changing a member to an invalid major is refused and the saved value is kept[0m
+[32m    T-US15-40 (rainy): A blank major is allowed and stored as empty[0m
+[32m    T-US15-41 (sunny): Seed members follow the classification and major rules[0m
+  Access control
+[32m    T-US15-42 (rainy): A general member is redirected away from the event summary[0m
+[32m    T-US15-43 (rainy): An officer without admin status is redirected away from the event summary[0m
+[32m    T-US15-44 (rainy): A guest (not logged in) is redirected to the login page[0m
+
+Finished in 35.41 seconds (files took 9.32 seconds to load)
+[32m44 examples, 0 failures[0m
+
+
+SimpleCov (2026-10-09T05:39:29.114+00:00)
+Line coverage: 76 / 76 (100.0%)
+  app/controllers/admin/event_summaries_controller.rb     8 / 8    (100.0%)
+  app/models/event_summary.rb                            68 / 68   (100.0%)
+
+SimpleCov (2026-10-09T05:47:00.801+00:00)
+Line coverage: 82 / 82 (100.0%)
+  app/controllers/admin/event_summaries_controller.rb     8 / 8    (100.0%)
+  app/models/event_summary.rb                            74 / 74   (100.0%)

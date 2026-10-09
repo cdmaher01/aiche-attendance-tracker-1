@@ -7,7 +7,7 @@
 require "simplecov"
 
 SimpleCov.start "rails" do
-  # Fail the run if any app/ or lib/ line is untested.
-  # Checking one spec file? Add MIN_COVERAGE=0 so partial coverage doesn't fail the run.
-  minimum_coverage ENV.fetch("MIN_COVERAGE", 100).to_i
+     # Fail the run if any app/ or lib/ line is untested.
+     # Checking one spec file? Add MIN_COVERAGE=0 so partial coverage doesn't fail the run.
+     minimum_coverage ENV.fetch("MIN_COVERAGE", 100).to_i
 end
