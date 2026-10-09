@@ -4,6 +4,9 @@ RSpec.describe "Admin::Rosters", type: :request do
   let!(:member1) { Member.create!(first_name: "Jane", last_name: "Doe",   email: "jane@example.com", role: "member",  classification: "Junior", major: "CHEN") }
   let!(:member2) { Member.create!(first_name: "John", last_name: "Smith", email: "john@example.com", role: "officer", classification: "Senior", major: "MEEN") }
 
+  # US-13: the roster is admin-only, so sign in as an admin first.
+  before { sign_in_as(create_member(email: "admin@example.com", role: "President", first_name: "Avery", last_name: "Admin")) }
+
   describe "GET /admin/roster" do
     it "returns http success" do
       get admin_roster_index_path

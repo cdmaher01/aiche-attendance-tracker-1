@@ -1,0 +1,783 @@
+
+US-13 Admin roster search, sort, and filter
+  when signed in as an administrator
+    AC-13.1 [1]
+      T-US13-1 (sunny): The admin dashboard links to the member roster (FAILED - 1)
+      T-US13-2 (sunny): The roster shows a member/officer table with a sort button on every column (FAILED - 2)
+      T-US13-3 (sunny): All members and officers are listed, and the member count matches (FAILED - 3)
+      T-US13-4 (sunny): Each row shows the member's name, email, role, major, and classification (FAILED - 4)
+      T-US13-5 (rainy): A missing major or classification is shown as "—" instead of a blank cell (FAILED - 5)
+      T-US13-6 (rainy): With only the admin in the system, the table still renders with one row (FAILED - 6)
+      T-US13-7 (rainy): HTML in a member's name is escaped and shown as text
+    AC-13.2 [1]
+      T-US13-8 (sunny): The roster has a search bar (FAILED - 7)
+      T-US13-9 (sunny): Searching a first name in lowercase finds the member (FAILED - 8)
+      T-US13-10 (sunny): Searching a last name in capitals finds the member (FAILED - 9)
+      T-US13-11 (sunny): Search matches part of a name in mixed case (FAILED - 10)
+      T-US13-12 (sunny): Searching a full name finds the member, ignoring case (FAILED - 11)
+      T-US13-13 (sunny): Searching an email finds the member, ignoring case (FAILED - 12)
+      T-US13-14 (sunny): Spaces around the search term are ignored (FAILED - 13)
+      T-US13-15 (sunny): The search term stays in the search bar after searching
+      T-US13-16 (rainy): A search with no matches shows an empty-state message and a count of 0 (FAILED - 14)
+      T-US13-17 (rainy): A blank (spaces-only) search shows all members (FAILED - 15)
+      T-US13-18 (rainy): % and _ are searched literally, not as wildcards (FAILED - 16)
+      T-US13-19 (rainy): A SQL-injection search returns no rows and leaves the members table unchanged (FAILED - 17)
+      T-US13-20 (rainy): A malformed (array) search parameter is ignored and all members are shown (FAILED - 18)
+    AC-13.3 [1]
+      T-US13-21 (sunny): The classification dropdown lists "All classifications" plus Freshman through Graduate (FAILED - 19)
+      T-US13-22 (sunny): Filtering by one classification returns only matching members (FAILED - 20)
+      T-US13-23 (sunny): Filtering by Senior returns every senior, officers included (FAILED - 21)
+      T-US13-24 (sunny): The classification filter combines with search (FAILED - 22)
+      T-US13-25 (sunny): The chosen classification stays selected after filtering (FAILED - 23)
+      T-US13-26 (rainy): A blank classification shows all members, including unclassified ones (FAILED - 24)
+      T-US13-27 (rainy): An unknown classification in the URL returns HTTP 200 with the empty-state message (FAILED - 25)
+      T-US13-28 (rainy): Classification matching ignores letter case (FAILED - 26)
+    AC-13.4 [1]
+      T-US13-29 (sunny): The role dropdown lists roles in order Member, Admin, Officer, President (FAILED - 27)
+      T-US13-30 (sunny): The major dropdown lists the 4-letter major codes on file, A→Z (FAILED - 28)
+      T-US13-31 (sunny): Filtering by Officer returns only officers (FAILED - 29)
+      T-US13-32 (sunny): Filtering by Admin returns only members with the Admin role (FAILED - 30)
+      T-US13-33 (sunny): Filtering by major code returns only members in that major (FAILED - 31)
+      T-US13-34 (sunny): Role, major, classification, and search filters combine (FAILED - 32)
+      T-US13-35 (sunny): The member count updates with the filter, and "Clear" resets all filters (FAILED - 33)
+      T-US13-36 (rainy): Major filtering ignores letter case (FAILED - 34)
+      T-US13-37 (rainy): Role filtering ignores letter case (FAILED - 35)
+      T-US13-38 (rainy): An unknown role or major returns HTTP 200 with the empty-state message (FAILED - 36)
+      T-US13-39 (rainy): Filters that match no one together show the empty-state message (FAILED - 37)
+    Sorting [1]
+      T-US13-40 (sunny): The table is sorted by last name A→Z by default (FAILED - 38)
+      T-US13-41 (sunny): Sorting by last name descending reverses the order (FAILED - 39)
+      T-US13-42 (sunny): Sorting by first name orders members A→Z by first name (FAILED - 40)
+      T-US13-43 (sunny): Sorting by email orders members A→Z by email (FAILED - 41)
+      T-US13-44 (sunny): Sorting by role orders Member → Admin → Officer → President (FAILED - 42)
+      T-US13-45 (sunny): Sorting by role descending orders President → Officer → Admin → Member (FAILED - 43)
+      T-US13-46 (sunny): Sorting by classification orders Freshman → Sophomore → Junior → Senior → Graduate (FAILED - 44)
+      T-US13-47 (sunny): Sorting by classification descending orders Graduate → Freshman, blanks still last (FAILED - 45)
+      T-US13-48 (sunny): Sorting by major orders codes A→Z, blanks last (FAILED - 46)
+      T-US13-49 (sunny): Sorting by major descending orders codes Z→A, blanks still last (FAILED - 47)
+      T-US13-50 (sunny): A sort button flips direction when clicked again and keeps active filters (FAILED - 48)
+      T-US13-51 (sunny): Sorting works together with search and filters (FAILED - 49)
+      T-US13-52 (rainy): Last-name sorting ignores capitalization (FAILED - 50)
+      T-US13-53 (rainy): An invalid sort column falls back to the default sort by last name (FAILED - 51)
+      T-US13-54 (rainy): SQL injected into the sort parameter is ignored and the table is unchanged (FAILED - 52)
+      T-US13-55 (rainy): An invalid sort direction falls back to ascending (FAILED - 53)
+      T-US13-56 (rainy): A member with a role outside the standard list sorts after President (FAILED - 54)
+    Major codes [1]
+      T-US13-57 (sunny): A 4-letter major code matches the major format and is accepted (FAILED - 55)
+      T-US13-58 (sunny): A major is saved in capitals, ignoring case and surrounding spaces (FAILED - 56)
+      T-US13-59 (rainy): A spelled-out major is rejected with a clear error (FAILED - 57)
+      T-US13-60 (rainy): A major shorter or longer than 4 letters, or with digits or symbols, is rejected (FAILED - 58)
+      T-US13-61 (rainy): A blank major is allowed and stored as empty (FAILED - 59)
+      T-US13-62 (sunny): Seed members use 4-letter major codes (FAILED - 60)
+    Attendance link [1]
+      T-US13-63 (sunny): Each member's name in the roster links to their attendance page (FAILED - 61)
+      T-US13-64 (sunny): The attendance page shows the member's details and number of events attended (FAILED - 62)
+      T-US13-65 (sunny): The attendance page lists each event attended, newest first, with date, role at check-in, and check-in time (FAILED - 63)
+      T-US13-66 (sunny): Each event on the attendance page links to that event's page (FAILED - 64)
+      T-US13-67 (sunny): The attendance page links back to the roster (FAILED - 65)
+      T-US13-68 (rainy): A member with no attendance sees an empty-state message and a count of 0 (FAILED - 66)
+      T-US13-69 (rainy): The attendance page only lists that member's own check-ins (FAILED - 67)
+      T-US13-70 (rainy): The role at check-in is kept even after the member's role changes (FAILED - 68)
+      T-US13-71 (rainy): An unknown member id returns 404 (FAILED - 69)
+      T-US13-72 (rainy): HTML in an event name is escaped on the attendance page (FAILED - 70)
+  Access control [1]
+    T-US13-73 (rainy): A general member is redirected away from the roster (FAILED - 71)
+    T-US13-74 (rainy): An officer without admin status is redirected away from the roster (FAILED - 72)
+    T-US13-75 (rainy): A non-admin cannot open another member's attendance page (FAILED - 73)
+    T-US13-76 (rainy): A guest (not logged in) is redirected to the login page (FAILED - 74)
+
+Failures:
+
+  1) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.1 [1] T-US13-1 (sunny): The admin dashboard links to the member roster
+     Failure/Error: expect(html.at_css("a[href='#{admin_roster_index_path}']")&.text).to include("Member roster")
+       expected nil to include "Member roster", but it does not respond to `include?`
+     # ./spec/requests/us13_admin_roster_spec.rb:68:in 'block (4 levels) in <top (required)>'
+
+  2) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.1 [1] T-US13-2 (sunny): The roster shows a member/officer table with a sort button on every column
+     Failure/Error: expect(headers).to eq([ "Last name", "First name", "Email", "Role", "Major", "Classification" ])
+
+       expected: ["Last name", "First name", "Email", "Role", "Major", "Classification"]
+            got: []
+
+       (compared using ==)
+     # ./spec/requests/us13_admin_roster_spec.rb:75:in 'block (4 levels) in <top (required)>'
+
+  3) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.1 [1] T-US13-3 (sunny): All members and officers are listed, and the member count matches
+     Failure/Error: expect(listed_last_names).to eq(everyone_by_last_name)
+
+       expected: ["Adams", "Brooks", "Ito", "Martinez", "Nguyen", "Okafor", "Patel"]
+            got: []
+
+       (compared using ==)
+     # ./spec/requests/us13_admin_roster_spec.rb:82:in 'block (4 levels) in <top (required)>'
+
+  4) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.1 [1] T-US13-4 (sunny): Each row shows the member's name, email, role, major, and classification
+     Failure/Error: expect(row_cells("Patel")).to eq([ "Patel", "Maya", "maya.patel@tamu.edu", "Officer", "CHEN", "Junior" ])
+
+       expected: ["Patel", "Maya", "maya.patel@tamu.edu", "Officer", "CHEN", "Junior"]
+            got: nil
+
+       (compared using ==)
+     # ./spec/requests/us13_admin_roster_spec.rb:89:in 'block (4 levels) in <top (required)>'
+
+  5) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.1 [1] T-US13-5 (rainy): A missing major or classification is shown as "—" instead of a blank cell
+     Failure/Error: expect(row_cells("Brooks")).to eq([ "Brooks", "Zoe", "zoe.brooks@tamu.edu", "Member", "—", "—" ])
+
+       expected: ["Brooks", "Zoe", "zoe.brooks@tamu.edu", "Member", "—", "—"]
+            got: nil
+
+       (compared using ==)
+     # ./spec/requests/us13_admin_roster_spec.rb:95:in 'block (4 levels) in <top (required)>'
+
+  6) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.1 [1] T-US13-6 (rainy): With only the admin in the system, the table still renders with one row
+     Failure/Error: expect(listed_last_names).to eq([ "Adams" ])
+
+       expected: ["Adams"]
+            got: []
+
+       (compared using ==)
+     # ./spec/requests/us13_admin_roster_spec.rb:102:in 'block (4 levels) in <top (required)>'
+
+  7) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-8 (sunny): The roster has a search bar
+     Failure/Error: expect(html.at_css("form#roster-filters input[type='search'][name='name']")).not_to be_nil
+
+       expected: not nil
+            got: nil
+     # ./spec/requests/us13_admin_roster_spec.rb:119:in 'block (4 levels) in <top (required)>'
+
+  8) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-9 (sunny): Searching a first name in lowercase finds the member
+     Failure/Error: expect(listed_last_names).to eq([ "Patel" ])
+
+       expected: ["Patel"]
+            got: []
+
+       (compared using ==)
+     # ./spec/requests/us13_admin_roster_spec.rb:124:in 'block (4 levels) in <top (required)>'
+
+  9) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-10 (sunny): Searching a last name in capitals finds the member
+     Failure/Error: expect(listed_last_names).to eq([ "Patel" ])
+
+       expected: ["Patel"]
+            got: []
+
+       (compared using ==)
+     # ./spec/requests/us13_admin_roster_spec.rb:129:in 'block (4 levels) in <top (required)>'
+
+  10) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-11 (sunny): Search matches part of a name in mixed case
+      Failure/Error: expect(listed_last_names).to eq([ "Patel" ])
+
+        expected: ["Patel"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:134:in 'block (4 levels) in <top (required)>'
+
+  11) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-12 (sunny): Searching a full name finds the member, ignoring case
+      Failure/Error: expect(listed_last_names).to eq([ "Patel" ])
+
+        expected: ["Patel"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:139:in 'block (4 levels) in <top (required)>'
+
+  12) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-13 (sunny): Searching an email finds the member, ignoring case
+      Failure/Error: expect(listed_last_names).to eq([ "Nguyen" ])
+
+        expected: ["Nguyen"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:144:in 'block (4 levels) in <top (required)>'
+
+  13) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-14 (sunny): Spaces around the search term are ignored
+      Failure/Error: expect(listed_last_names).to eq([ "Okafor" ])
+
+        expected: ["Okafor"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:149:in 'block (4 levels) in <top (required)>'
+
+  14) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-16 (rainy): A search with no matches shows an empty-state message and a count of 0
+      Failure/Error: expect(empty_state?).to be(true)
+
+        expected true
+             got false
+      # ./spec/requests/us13_admin_roster_spec.rb:162:in 'block (4 levels) in <top (required)>'
+
+  15) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-17 (rainy): A blank (spaces-only) search shows all members
+      Failure/Error: expect(listed_last_names).to eq(everyone_by_last_name)
+
+        expected: ["Adams", "Brooks", "Ito", "Martinez", "Nguyen", "Okafor", "Patel"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:168:in 'block (4 levels) in <top (required)>'
+
+  16) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-18 (rainy): % and _ are searched literally, not as wildcards
+      Failure/Error: expect(empty_state?).to be(true)
+
+        expected true
+             got false
+      # ./spec/requests/us13_admin_roster_spec.rb:173:in 'block (4 levels) in <top (required)>'
+
+  17) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-19 (rainy): A SQL-injection search returns no rows and leaves the members table unchanged
+      Failure/Error: expect(empty_state?).to be(true)
+
+        expected true
+             got false
+      # ./spec/requests/us13_admin_roster_spec.rb:183:in 'block (4 levels) in <top (required)>'
+
+  18) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-20 (rainy): A malformed (array) search parameter is ignored and all members are shown
+      Failure/Error: expect(listed_last_names).to eq(everyone_by_last_name)
+
+        expected: ["Adams", "Brooks", "Ito", "Martinez", "Nguyen", "Okafor", "Patel"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:191:in 'block (4 levels) in <top (required)>'
+
+  19) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.3 [1] T-US13-21 (sunny): The classification dropdown lists "All classifications" plus Freshman through Graduate
+      Failure/Error:
+        expect(option_texts("classification"))
+          .to eq([ "All classifications", "Freshman", "Sophomore", "Junior", "Senior", "Graduate" ])
+
+        expected: ["All classifications", "Freshman", "Sophomore", "Junior", "Senior", "Graduate"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:199:in 'block (4 levels) in <top (required)>'
+
+  20) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.3 [1] T-US13-22 (sunny): Filtering by one classification returns only matching members
+      Failure/Error: expect(listed_last_names).to eq([ "Patel" ])
+
+        expected: ["Patel"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:204:in 'block (4 levels) in <top (required)>'
+
+  21) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.3 [1] T-US13-23 (sunny): Filtering by Senior returns every senior, officers included
+      Failure/Error: expect(listed_last_names).to eq(%w[Adams Okafor])
+
+        expected: ["Adams", "Okafor"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:209:in 'block (4 levels) in <top (required)>'
+
+  22) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.3 [1] T-US13-24 (sunny): The classification filter combines with search
+      Failure/Error: expect(listed_last_names).to eq([ "Okafor" ])
+
+        expected: ["Okafor"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:214:in 'block (4 levels) in <top (required)>'
+
+  23) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.3 [1] T-US13-25 (sunny): The chosen classification stays selected after filtering
+      Failure/Error: expect(selected_option("classification")).to eq("Junior")
+
+        expected: "Junior"
+             got: nil
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:219:in 'block (4 levels) in <top (required)>'
+
+  24) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.3 [1] T-US13-26 (rainy): A blank classification shows all members, including unclassified ones
+      Failure/Error: expect(listed_last_names).to eq(everyone_by_last_name)
+
+        expected: ["Adams", "Brooks", "Ito", "Martinez", "Nguyen", "Okafor", "Patel"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:224:in 'block (4 levels) in <top (required)>'
+
+  25) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.3 [1] T-US13-27 (rainy): An unknown classification in the URL returns HTTP 200 with the empty-state message
+      Failure/Error: expect(empty_state?).to be(true)
+
+        expected true
+             got false
+      # ./spec/requests/us13_admin_roster_spec.rb:231:in 'block (4 levels) in <top (required)>'
+
+  26) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.3 [1] T-US13-28 (rainy): Classification matching ignores letter case
+      Failure/Error: expect(listed_last_names).to eq([ "Patel" ])
+
+        expected: ["Patel"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:236:in 'block (4 levels) in <top (required)>'
+
+  27) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-29 (sunny): The role dropdown lists roles in order Member, Admin, Officer, President
+      Failure/Error: expect(option_texts("role")).to eq([ "All roles", "Member", "Admin", "Officer", "President" ])
+
+        expected: ["All roles", "Member", "Admin", "Officer", "President"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:243:in 'block (4 levels) in <top (required)>'
+
+  28) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-30 (sunny): The major dropdown lists the 4-letter major codes on file, A→Z
+      Failure/Error: expect(option_texts("major")).to eq([ "All majors", "BMEN", "CHEM", "CHEN", "MEEN" ])
+
+        expected: ["All majors", "BMEN", "CHEM", "CHEN", "MEEN"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:248:in 'block (4 levels) in <top (required)>'
+
+  29) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-31 (sunny): Filtering by Officer returns only officers
+      Failure/Error: expect(listed_last_names).to eq(%w[Nguyen Patel])
+
+        expected: ["Nguyen", "Patel"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:253:in 'block (4 levels) in <top (required)>'
+
+  30) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-32 (sunny): Filtering by Admin returns only members with the Admin role
+      Failure/Error: expect(listed_last_names).to eq([ "Ito" ])
+
+        expected: ["Ito"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:258:in 'block (4 levels) in <top (required)>'
+
+  31) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-33 (sunny): Filtering by major code returns only members in that major
+      Failure/Error: expect(listed_last_names).to eq(%w[Adams Martinez Patel])
+
+        expected: ["Adams", "Martinez", "Patel"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:263:in 'block (4 levels) in <top (required)>'
+
+  32) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-34 (sunny): Role, major, classification, and search filters combine
+      Failure/Error: expect(listed_last_names).to eq([ "Martinez" ])
+
+        expected: ["Martinez"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:268:in 'block (4 levels) in <top (required)>'
+
+  33) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-35 (sunny): The member count updates with the filter, and "Clear" resets all filters
+      Failure/Error: expect(member_count).to eq("2")
+
+        expected: "2"
+             got: nil
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:274:in 'block (4 levels) in <top (required)>'
+
+  34) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-36 (rainy): Major filtering ignores letter case
+      Failure/Error: expect(listed_last_names).to eq(%w[Adams Martinez Patel])
+
+        expected: ["Adams", "Martinez", "Patel"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:281:in 'block (4 levels) in <top (required)>'
+
+  35) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-37 (rainy): Role filtering ignores letter case
+      Failure/Error: expect(listed_last_names).to eq(%w[Nguyen Patel])
+
+        expected: ["Nguyen", "Patel"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:286:in 'block (4 levels) in <top (required)>'
+
+  36) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-38 (rainy): An unknown role or major returns HTTP 200 with the empty-state message
+      Failure/Error: expect(empty_state?).to be(true)
+
+        expected true
+             got false
+      # ./spec/requests/us13_admin_roster_spec.rb:292:in 'block (4 levels) in <top (required)>'
+
+  37) US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-39 (rainy): Filters that match no one together show the empty-state message
+      Failure/Error: expect(empty_state?).to be(true)
+
+        expected true
+             got false
+      # ./spec/requests/us13_admin_roster_spec.rb:303:in 'block (4 levels) in <top (required)>'
+
+  38) US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-40 (sunny): The table is sorted by last name A→Z by default
+      Failure/Error: expect(listed_last_names).to eq(everyone_by_last_name)
+
+        expected: ["Adams", "Brooks", "Ito", "Martinez", "Nguyen", "Okafor", "Patel"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:310:in 'block (4 levels) in <top (required)>'
+
+  39) US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-41 (sunny): Sorting by last name descending reverses the order
+      Failure/Error: expect(listed_last_names).to eq(everyone_by_last_name.reverse)
+
+        expected: ["Patel", "Okafor", "Nguyen", "Martinez", "Ito", "Brooks", "Adams"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:316:in 'block (4 levels) in <top (required)>'
+
+  40) US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-42 (sunny): Sorting by first name orders members A→Z by first name
+      Failure/Error: expect(listed_last_names).to eq(%w[Adams Nguyen Okafor Patel Ito Martinez Brooks])
+
+        expected: ["Adams", "Nguyen", "Okafor", "Patel", "Ito", "Martinez", "Brooks"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:321:in 'block (4 levels) in <top (required)>'
+
+  41) US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-43 (sunny): Sorting by email orders members A→Z by email
+      Failure/Error: expect(listed_last_names).to eq(%w[Adams Nguyen Okafor Patel Ito Martinez Brooks])
+
+        expected: ["Adams", "Nguyen", "Okafor", "Patel", "Ito", "Martinez", "Brooks"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:326:in 'block (4 levels) in <top (required)>'
+
+  42) US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-44 (sunny): Sorting by role orders Member → Admin → Officer → President
+      Failure/Error: expect(listed_last_names).to eq(%w[Brooks Martinez Okafor Ito Nguyen Patel Adams])
+
+        expected: ["Brooks", "Martinez", "Okafor", "Ito", "Nguyen", "Patel", "Adams"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:331:in 'block (4 levels) in <top (required)>'
+
+  43) US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-45 (sunny): Sorting by role descending orders President → Officer → Admin → Member
+      Failure/Error: expect(listed_last_names).to eq(%w[Adams Nguyen Patel Ito Brooks Martinez Okafor])
+
+        expected: ["Adams", "Nguyen", "Patel", "Ito", "Brooks", "Martinez", "Okafor"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:336:in 'block (4 levels) in <top (required)>'
+
+  44) US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-46 (sunny): Sorting by classification orders Freshman → Sophomore → Junior → Senior → Graduate
+      Failure/Error: expect(listed_last_names).to eq(%w[Martinez Nguyen Patel Adams Okafor Ito Brooks])
+
+        expected: ["Martinez", "Nguyen", "Patel", "Adams", "Okafor", "Ito", "Brooks"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:341:in 'block (4 levels) in <top (required)>'
+
+  45) US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-47 (sunny): Sorting by classification descending orders Graduate → Freshman, blanks still last
+      Failure/Error: expect(listed_last_names).to eq(%w[Ito Adams Okafor Patel Nguyen Martinez Brooks])
+
+        expected: ["Ito", "Adams", "Okafor", "Patel", "Nguyen", "Martinez", "Brooks"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:346:in 'block (4 levels) in <top (required)>'
+
+  46) US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-48 (sunny): Sorting by major orders codes A→Z, blanks last
+      Failure/Error: expect(listed_last_names).to eq(%w[Nguyen Okafor Adams Martinez Patel Ito Brooks])
+
+        expected: ["Nguyen", "Okafor", "Adams", "Martinez", "Patel", "Ito", "Brooks"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:351:in 'block (4 levels) in <top (required)>'
+
+  47) US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-49 (sunny): Sorting by major descending orders codes Z→A, blanks still last
+      Failure/Error: expect(listed_last_names).to eq(%w[Ito Adams Martinez Patel Okafor Nguyen Brooks])
+
+        expected: ["Ito", "Adams", "Martinez", "Patel", "Okafor", "Nguyen", "Brooks"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:356:in 'block (4 levels) in <top (required)>'
+
+  48) US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-50 (sunny): A sort button flips direction when clicked again and keeps active filters
+      Failure/Error: expect(sort_link("last_name")["href"]).to include("sort=last_name", "direction=desc", "classification=Senior")
+
+      NoMethodError:
+        undefined method '[]' for nil
+      # ./spec/requests/us13_admin_roster_spec.rb:361:in 'block (4 levels) in <top (required)>'
+
+  49) US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-51 (sunny): Sorting works together with search and filters
+      Failure/Error: expect(listed_last_names).to eq(%w[Martinez Okafor])
+
+        expected: ["Martinez", "Okafor"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:371:in 'block (4 levels) in <top (required)>'
+
+  50) US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-52 (rainy): Last-name sorting ignores capitalization
+      Failure/Error: expect(listed_last_names.first(3)).to eq(%w[Adams adler Brooks])
+
+        expected: ["Adams", "adler", "Brooks"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:377:in 'block (4 levels) in <top (required)>'
+
+  51) US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-53 (rainy): An invalid sort column falls back to the default sort by last name
+      Failure/Error: expect(listed_last_names).to eq(everyone_by_last_name)
+
+        expected: ["Adams", "Brooks", "Ito", "Martinez", "Nguyen", "Okafor", "Patel"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:384:in 'block (4 levels) in <top (required)>'
+
+  52) US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-54 (rainy): SQL injected into the sort parameter is ignored and the table is unchanged
+      Failure/Error: expect(listed_last_names).to eq(everyone_by_last_name)
+
+        expected: ["Adams", "Brooks", "Ito", "Martinez", "Nguyen", "Okafor", "Patel"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:391:in 'block (4 levels) in <top (required)>'
+
+  53) US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-55 (rainy): An invalid sort direction falls back to ascending
+      Failure/Error: expect(listed_last_names).to eq(everyone_by_last_name)
+
+        expected: ["Adams", "Brooks", "Ito", "Martinez", "Nguyen", "Okafor", "Patel"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:397:in 'block (4 levels) in <top (required)>'
+
+  54) US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-56 (rainy): A member with a role outside the standard list sorts after President
+      Failure/Error: expect(listed_last_names.last(2)).to eq(%w[Adams Abbott])
+
+        expected: ["Adams", "Abbott"]
+             got: []
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:403:in 'block (4 levels) in <top (required)>'
+
+  55) US-13 Admin roster search, sort, and filter when signed in as an administrator Major codes [1] T-US13-57 (sunny): A 4-letter major code matches the major format and is accepted
+      Failure/Error: expect(Member::MAJOR_FORMAT).to match("CHEN")
+
+      NameError:
+        uninitialized constant Member::MAJOR_FORMAT
+      # ./spec/requests/us13_admin_roster_spec.rb:409:in 'block (4 levels) in <top (required)>'
+
+  56) US-13 Admin roster search, sort, and filter when signed in as an administrator Major codes [1] T-US13-58 (sunny): A major is saved in capitals, ignoring case and surrounding spaces
+      Failure/Error: expect(member.reload.major).to eq("CHEN")
+
+        expected: "CHEN"
+             got: "  chen "
+
+        (compared using ==)
+      # ./spec/requests/us13_admin_roster_spec.rb:415:in 'block (4 levels) in <top (required)>'
+
+  57) US-13 Admin roster search, sort, and filter when signed in as an administrator Major codes [1] T-US13-59 (rainy): A spelled-out major is rejected with a clear error
+      Failure/Error: expect(member).not_to be_valid
+        expected #<Member id: nil, first_name: "A", last_name: "B", email: [FILTERED], classification: nil, major: "Chemical Engineering", role_id: 2069> not to be valid
+      # ./spec/requests/us13_admin_roster_spec.rb:422:in 'block (4 levels) in <top (required)>'
+
+  58) US-13 Admin roster search, sort, and filter when signed in as an administrator Major codes [1] T-US13-60 (rainy): A major shorter or longer than 4 letters, or with digits or symbols, is rejected
+      Failure/Error: expect(member).not_to be_valid, "expected #{code} to be rejected"
+        expected CHE to be rejected
+      # ./spec/requests/us13_admin_roster_spec.rb:429:in 'block (5 levels) in <top (required)>'
+      # ./spec/requests/us13_admin_roster_spec.rb:427:in 'Array#each'
+      # ./spec/requests/us13_admin_roster_spec.rb:427:in 'block (4 levels) in <top (required)>'
+
+  59) US-13 Admin roster search, sort, and filter when signed in as an administrator Major codes [1] T-US13-61 (rainy): A blank major is allowed and stored as empty
+      Failure/Error: expect(member.reload.major).to be_nil
+
+        expected: nil
+             got: "   "
+      # ./spec/requests/us13_admin_roster_spec.rb:435:in 'block (4 levels) in <top (required)>'
+
+  60) US-13 Admin roster search, sort, and filter when signed in as an administrator Major codes [1] T-US13-62 (sunny): Seed members use 4-letter major codes
+      Failure/Error: expect(Member.where.not(major: nil).pluck(:major)).to all(match(/\A[A-Z]{4}\z/))
+
+        expected ["Chemical Engineering", "Chemical Engineering", "Chemical Engineering", "Chemical Engineering"] to all match /\A[A-Z]{4}\z/
+
+           object at index 0 failed to match:
+              expected "Chemical Engineering" to match /\A[A-Z]{4}\z/
+
+           object at index 1 failed to match:
+              expected "Chemical Engineering" to match /\A[A-Z]{4}\z/
+
+           object at index 2 failed to match:
+              expected "Chemical Engineering" to match /\A[A-Z]{4}\z/
+
+           object at index 3 failed to match:
+              expected "Chemical Engineering" to match /\A[A-Z]{4}\z/
+      # ./spec/requests/us13_admin_roster_spec.rb:442:in 'block (4 levels) in <top (required)>'
+
+  61) US-13 Admin roster search, sort, and filter when signed in as an administrator Attendance link [1] T-US13-63 (sunny): Each member's name in the roster links to their attendance page
+      Failure/Error: links = table_rows.find { |r| r.at_css("td").text.strip == "Patel" }.css("a").map { |a| a["href"] }
+
+      NoMethodError:
+        undefined method 'css' for nil
+      # ./spec/requests/us13_admin_roster_spec.rb:458:in 'block (4 levels) in <top (required)>'
+
+  62) US-13 Admin roster search, sort, and filter when signed in as an administrator Attendance link [1] T-US13-64 (sunny): The attendance page shows the member's details and number of events attended
+      Failure/Error: get admin_roster_path(maya)
+
+      NoMethodError:
+        undefined method 'admin_roster_path' for #<RSpec::ExampleGroups::US13AdminRosterSearchSortAndFilter::WhenSignedInAsAnAdministrator::AttendanceLink1:0x0000750cd06e2448>
+      # ./spec/requests/us13_admin_roster_spec.rb:464:in 'block (4 levels) in <top (required)>'
+
+  63) US-13 Admin roster search, sort, and filter when signed in as an administrator Attendance link [1] T-US13-65 (sunny): The attendance page lists each event attended, newest first, with date, role at check-in, and check-in time
+      Failure/Error: get admin_roster_path(maya)
+
+      NoMethodError:
+        undefined method 'admin_roster_path' for #<RSpec::ExampleGroups::US13AdminRosterSearchSortAndFilter::WhenSignedInAsAnAdministrator::AttendanceLink1:0x0000750cd8f8f7a0>
+      # ./spec/requests/us13_admin_roster_spec.rb:473:in 'block (4 levels) in <top (required)>'
+
+  64) US-13 Admin roster search, sort, and filter when signed in as an administrator Attendance link [1] T-US13-66 (sunny): Each event on the attendance page links to that event's page
+      Failure/Error: get admin_roster_path(maya)
+
+      NoMethodError:
+        undefined method 'admin_roster_path' for #<RSpec::ExampleGroups::US13AdminRosterSearchSortAndFilter::WhenSignedInAsAnAdministrator::AttendanceLink1:0x0000750cdb2ae4c0>
+      # ./spec/requests/us13_admin_roster_spec.rb:481:in 'block (4 levels) in <top (required)>'
+
+  65) US-13 Admin roster search, sort, and filter when signed in as an administrator Attendance link [1] T-US13-67 (sunny): The attendance page links back to the roster
+      Failure/Error: get admin_roster_path(maya)
+
+      NoMethodError:
+        undefined method 'admin_roster_path' for #<RSpec::ExampleGroups::US13AdminRosterSearchSortAndFilter::WhenSignedInAsAnAdministrator::AttendanceLink1:0x0000750cd01a8180>
+      # ./spec/requests/us13_admin_roster_spec.rb:487:in 'block (4 levels) in <top (required)>'
+
+  66) US-13 Admin roster search, sort, and filter when signed in as an administrator Attendance link [1] T-US13-68 (rainy): A member with no attendance sees an empty-state message and a count of 0
+      Failure/Error: get admin_roster_path(liam)
+
+      NoMethodError:
+        undefined method 'admin_roster_path' for #<RSpec::ExampleGroups::US13AdminRosterSearchSortAndFilter::WhenSignedInAsAnAdministrator::AttendanceLink1:0x0000750cd0559e28>
+      # ./spec/requests/us13_admin_roster_spec.rb:493:in 'block (4 levels) in <top (required)>'
+
+  67) US-13 Admin roster search, sort, and filter when signed in as an administrator Attendance link [1] T-US13-69 (rainy): The attendance page only lists that member's own check-ins
+      Failure/Error: get admin_roster_path(sofia)
+
+      NoMethodError:
+        undefined method 'admin_roster_path' for #<RSpec::ExampleGroups::US13AdminRosterSearchSortAndFilter::WhenSignedInAsAnAdministrator::AttendanceLink1:0x0000750cd8d23c00>
+      # ./spec/requests/us13_admin_roster_spec.rb:501:in 'block (4 levels) in <top (required)>'
+
+  68) US-13 Admin roster search, sort, and filter when signed in as an administrator Attendance link [1] T-US13-70 (rainy): The role at check-in is kept even after the member's role changes
+      Failure/Error: get admin_roster_path(maya)
+
+      NoMethodError:
+        undefined method 'admin_roster_path' for #<RSpec::ExampleGroups::US13AdminRosterSearchSortAndFilter::WhenSignedInAsAnAdministrator::AttendanceLink1:0x0000750cda664250>
+      # ./spec/requests/us13_admin_roster_spec.rb:509:in 'block (4 levels) in <top (required)>'
+
+  69) US-13 Admin roster search, sort, and filter when signed in as an administrator Attendance link [1] T-US13-71 (rainy): An unknown member id returns 404
+      Failure/Error: get admin_roster_path(id: 0)
+
+      NoMethodError:
+        undefined method 'admin_roster_path' for #<RSpec::ExampleGroups::US13AdminRosterSearchSortAndFilter::WhenSignedInAsAnAdministrator::AttendanceLink1:0x0000750cd08599c0>
+      # ./spec/requests/us13_admin_roster_spec.rb:515:in 'block (4 levels) in <top (required)>'
+
+  70) US-13 Admin roster search, sort, and filter when signed in as an administrator Attendance link [1] T-US13-72 (rainy): HTML in an event name is escaped on the attendance page
+      Failure/Error: get admin_roster_path(liam)
+
+      NoMethodError:
+        undefined method 'admin_roster_path' for #<RSpec::ExampleGroups::US13AdminRosterSearchSortAndFilter::WhenSignedInAsAnAdministrator::AttendanceLink1:0x0000750cd012c440>
+      # ./spec/requests/us13_admin_roster_spec.rb:522:in 'block (4 levels) in <top (required)>'
+
+  71) US-13 Admin roster search, sort, and filter Access control [1] T-US13-73 (rainy): A general member is redirected away from the roster
+      Failure/Error: expect(response).to redirect_to(dashboard_path)
+        Expected response to be a <3XX: redirect>, but was a <200: OK>
+      # ./spec/requests/us13_admin_roster_spec.rb:535:in 'block (3 levels) in <top (required)>'
+
+  72) US-13 Admin roster search, sort, and filter Access control [1] T-US13-74 (rainy): An officer without admin status is redirected away from the roster
+      Failure/Error: expect(response).to redirect_to(dashboard_path)
+        Expected response to be a <3XX: redirect>, but was a <200: OK>
+      # ./spec/requests/us13_admin_roster_spec.rb:542:in 'block (3 levels) in <top (required)>'
+
+  73) US-13 Admin roster search, sort, and filter Access control [1] T-US13-75 (rainy): A non-admin cannot open another member's attendance page
+      Failure/Error: get admin_roster_path(maya)
+
+      NoMethodError:
+        undefined method 'admin_roster_path' for #<RSpec::ExampleGroups::US13AdminRosterSearchSortAndFilter::AccessControl1:0x0000750cd066c810>
+      # ./spec/requests/us13_admin_roster_spec.rb:547:in 'block (3 levels) in <top (required)>'
+
+  74) US-13 Admin roster search, sort, and filter Access control [1] T-US13-76 (rainy): A guest (not logged in) is redirected to the login page
+      Failure/Error: expect(response).to redirect_to(login_path)
+        Expected response to be a <3XX: redirect>, but was a <200: OK>
+      # ./spec/requests/us13_admin_roster_spec.rb:555:in 'block (3 levels) in <top (required)>'
+
+Finished in 9.55 seconds (files took 3.26 seconds to load)
+76 examples, 74 failures
+
+Failed examples:
+
+rspec ./spec/requests/us13_admin_roster_spec.rb:65 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.1 [1] T-US13-1 (sunny): The admin dashboard links to the member roster
+rspec ./spec/requests/us13_admin_roster_spec.rb:71 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.1 [1] T-US13-2 (sunny): The roster shows a member/officer table with a sort button on every column
+rspec ./spec/requests/us13_admin_roster_spec.rb:79 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.1 [1] T-US13-3 (sunny): All members and officers are listed, and the member count matches
+rspec ./spec/requests/us13_admin_roster_spec.rb:86 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.1 [1] T-US13-4 (sunny): Each row shows the member's name, email, role, major, and classification
+rspec ./spec/requests/us13_admin_roster_spec.rb:92 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.1 [1] T-US13-5 (rainy): A missing major or classification is shown as "—" instead of a blank cell
+rspec ./spec/requests/us13_admin_roster_spec.rb:98 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.1 [1] T-US13-6 (rainy): With only the admin in the system, the table still renders with one row
+rspec ./spec/requests/us13_admin_roster_spec.rb:116 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-8 (sunny): The roster has a search bar
+rspec ./spec/requests/us13_admin_roster_spec.rb:122 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-9 (sunny): Searching a first name in lowercase finds the member
+rspec ./spec/requests/us13_admin_roster_spec.rb:127 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-10 (sunny): Searching a last name in capitals finds the member
+rspec ./spec/requests/us13_admin_roster_spec.rb:132 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-11 (sunny): Search matches part of a name in mixed case
+rspec ./spec/requests/us13_admin_roster_spec.rb:137 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-12 (sunny): Searching a full name finds the member, ignoring case
+rspec ./spec/requests/us13_admin_roster_spec.rb:142 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-13 (sunny): Searching an email finds the member, ignoring case
+rspec ./spec/requests/us13_admin_roster_spec.rb:147 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-14 (sunny): Spaces around the search term are ignored
+rspec ./spec/requests/us13_admin_roster_spec.rb:157 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-16 (rainy): A search with no matches shows an empty-state message and a count of 0
+rspec ./spec/requests/us13_admin_roster_spec.rb:166 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-17 (rainy): A blank (spaces-only) search shows all members
+rspec ./spec/requests/us13_admin_roster_spec.rb:171 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-18 (rainy): % and _ are searched literally, not as wildcards
+rspec ./spec/requests/us13_admin_roster_spec.rb:179 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-19 (rainy): A SQL-injection search returns no rows and leaves the members table unchanged
+rspec ./spec/requests/us13_admin_roster_spec.rb:187 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-20 (rainy): A malformed (array) search parameter is ignored and all members are shown
+rspec ./spec/requests/us13_admin_roster_spec.rb:196 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.3 [1] T-US13-21 (sunny): The classification dropdown lists "All classifications" plus Freshman through Graduate
+rspec ./spec/requests/us13_admin_roster_spec.rb:202 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.3 [1] T-US13-22 (sunny): Filtering by one classification returns only matching members
+rspec ./spec/requests/us13_admin_roster_spec.rb:207 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.3 [1] T-US13-23 (sunny): Filtering by Senior returns every senior, officers included
+rspec ./spec/requests/us13_admin_roster_spec.rb:212 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.3 [1] T-US13-24 (sunny): The classification filter combines with search
+rspec ./spec/requests/us13_admin_roster_spec.rb:217 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.3 [1] T-US13-25 (sunny): The chosen classification stays selected after filtering
+rspec ./spec/requests/us13_admin_roster_spec.rb:222 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.3 [1] T-US13-26 (rainy): A blank classification shows all members, including unclassified ones
+rspec ./spec/requests/us13_admin_roster_spec.rb:227 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.3 [1] T-US13-27 (rainy): An unknown classification in the URL returns HTTP 200 with the empty-state message
+rspec ./spec/requests/us13_admin_roster_spec.rb:234 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.3 [1] T-US13-28 (rainy): Classification matching ignores letter case
+rspec ./spec/requests/us13_admin_roster_spec.rb:241 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-29 (sunny): The role dropdown lists roles in order Member, Admin, Officer, President
+rspec ./spec/requests/us13_admin_roster_spec.rb:246 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-30 (sunny): The major dropdown lists the 4-letter major codes on file, A→Z
+rspec ./spec/requests/us13_admin_roster_spec.rb:251 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-31 (sunny): Filtering by Officer returns only officers
+rspec ./spec/requests/us13_admin_roster_spec.rb:256 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-32 (sunny): Filtering by Admin returns only members with the Admin role
+rspec ./spec/requests/us13_admin_roster_spec.rb:261 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-33 (sunny): Filtering by major code returns only members in that major
+rspec ./spec/requests/us13_admin_roster_spec.rb:266 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-34 (sunny): Role, major, classification, and search filters combine
+rspec ./spec/requests/us13_admin_roster_spec.rb:271 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-35 (sunny): The member count updates with the filter, and "Clear" resets all filters
+rspec ./spec/requests/us13_admin_roster_spec.rb:279 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-36 (rainy): Major filtering ignores letter case
+rspec ./spec/requests/us13_admin_roster_spec.rb:284 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-37 (rainy): Role filtering ignores letter case
+rspec ./spec/requests/us13_admin_roster_spec.rb:289 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-38 (rainy): An unknown role or major returns HTTP 200 with the empty-state message
+rspec ./spec/requests/us13_admin_roster_spec.rb:299 # US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-39 (rainy): Filters that match no one together show the empty-state message
+rspec ./spec/requests/us13_admin_roster_spec.rb:308 # US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-40 (sunny): The table is sorted by last name A→Z by default
+rspec ./spec/requests/us13_admin_roster_spec.rb:314 # US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-41 (sunny): Sorting by last name descending reverses the order
+rspec ./spec/requests/us13_admin_roster_spec.rb:319 # US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-42 (sunny): Sorting by first name orders members A→Z by first name
+rspec ./spec/requests/us13_admin_roster_spec.rb:324 # US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-43 (sunny): Sorting by email orders members A→Z by email
+rspec ./spec/requests/us13_admin_roster_spec.rb:329 # US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-44 (sunny): Sorting by role orders Member → Admin → Officer → President
+rspec ./spec/requests/us13_admin_roster_spec.rb:334 # US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-45 (sunny): Sorting by role descending orders President → Officer → Admin → Member
+rspec ./spec/requests/us13_admin_roster_spec.rb:339 # US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-46 (sunny): Sorting by classification orders Freshman → Sophomore → Junior → Senior → Graduate
+rspec ./spec/requests/us13_admin_roster_spec.rb:344 # US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-47 (sunny): Sorting by classification descending orders Graduate → Freshman, blanks still last
+rspec ./spec/requests/us13_admin_roster_spec.rb:349 # US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-48 (sunny): Sorting by major orders codes A→Z, blanks last
+rspec ./spec/requests/us13_admin_roster_spec.rb:354 # US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-49 (sunny): Sorting by major descending orders codes Z→A, blanks still last
+rspec ./spec/requests/us13_admin_roster_spec.rb:359 # US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-50 (sunny): A sort button flips direction when clicked again and keeps active filters
+rspec ./spec/requests/us13_admin_roster_spec.rb:369 # US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-51 (sunny): Sorting works together with search and filters
+rspec ./spec/requests/us13_admin_roster_spec.rb:374 # US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-52 (rainy): Last-name sorting ignores capitalization
+rspec ./spec/requests/us13_admin_roster_spec.rb:380 # US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-53 (rainy): An invalid sort column falls back to the default sort by last name
+rspec ./spec/requests/us13_admin_roster_spec.rb:387 # US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-54 (rainy): SQL injected into the sort parameter is ignored and the table is unchanged
+rspec ./spec/requests/us13_admin_roster_spec.rb:395 # US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-55 (rainy): An invalid sort direction falls back to ascending
+rspec ./spec/requests/us13_admin_roster_spec.rb:400 # US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-56 (rainy): A member with a role outside the standard list sorts after President
+rspec ./spec/requests/us13_admin_roster_spec.rb:408 # US-13 Admin roster search, sort, and filter when signed in as an administrator Major codes [1] T-US13-57 (sunny): A 4-letter major code matches the major format and is accepted
+rspec ./spec/requests/us13_admin_roster_spec.rb:413 # US-13 Admin roster search, sort, and filter when signed in as an administrator Major codes [1] T-US13-58 (sunny): A major is saved in capitals, ignoring case and surrounding spaces
+rspec ./spec/requests/us13_admin_roster_spec.rb:418 # US-13 Admin roster search, sort, and filter when signed in as an administrator Major codes [1] T-US13-59 (rainy): A spelled-out major is rejected with a clear error
+rspec ./spec/requests/us13_admin_roster_spec.rb:426 # US-13 Admin roster search, sort, and filter when signed in as an administrator Major codes [1] T-US13-60 (rainy): A major shorter or longer than 4 letters, or with digits or symbols, is rejected
+rspec ./spec/requests/us13_admin_roster_spec.rb:433 # US-13 Admin roster search, sort, and filter when signed in as an administrator Major codes [1] T-US13-61 (rainy): A blank major is allowed and stored as empty
+rspec ./spec/requests/us13_admin_roster_spec.rb:438 # US-13 Admin roster search, sort, and filter when signed in as an administrator Major codes [1] T-US13-62 (sunny): Seed members use 4-letter major codes
+rspec ./spec/requests/us13_admin_roster_spec.rb:456 # US-13 Admin roster search, sort, and filter when signed in as an administrator Attendance link [1] T-US13-63 (sunny): Each member's name in the roster links to their attendance page
+rspec ./spec/requests/us13_admin_roster_spec.rb:463 # US-13 Admin roster search, sort, and filter when signed in as an administrator Attendance link [1] T-US13-64 (sunny): The attendance page shows the member's details and number of events attended
+rspec ./spec/requests/us13_admin_roster_spec.rb:472 # US-13 Admin roster search, sort, and filter when signed in as an administrator Attendance link [1] T-US13-65 (sunny): The attendance page lists each event attended, newest first, with date, role at check-in, and check-in time
+rspec ./spec/requests/us13_admin_roster_spec.rb:480 # US-13 Admin roster search, sort, and filter when signed in as an administrator Attendance link [1] T-US13-66 (sunny): Each event on the attendance page links to that event's page
+rspec ./spec/requests/us13_admin_roster_spec.rb:486 # US-13 Admin roster search, sort, and filter when signed in as an administrator Attendance link [1] T-US13-67 (sunny): The attendance page links back to the roster
+rspec ./spec/requests/us13_admin_roster_spec.rb:492 # US-13 Admin roster search, sort, and filter when signed in as an administrator Attendance link [1] T-US13-68 (rainy): A member with no attendance sees an empty-state message and a count of 0
+rspec ./spec/requests/us13_admin_roster_spec.rb:500 # US-13 Admin roster search, sort, and filter when signed in as an administrator Attendance link [1] T-US13-69 (rainy): The attendance page only lists that member's own check-ins
+rspec ./spec/requests/us13_admin_roster_spec.rb:507 # US-13 Admin roster search, sort, and filter when signed in as an administrator Attendance link [1] T-US13-70 (rainy): The role at check-in is kept even after the member's role changes
+rspec ./spec/requests/us13_admin_roster_spec.rb:514 # US-13 Admin roster search, sort, and filter when signed in as an administrator Attendance link [1] T-US13-71 (rainy): An unknown member id returns 404
+rspec ./spec/requests/us13_admin_roster_spec.rb:520 # US-13 Admin roster search, sort, and filter when signed in as an administrator Attendance link [1] T-US13-72 (rainy): HTML in an event name is escaped on the attendance page
+rspec ./spec/requests/us13_admin_roster_spec.rb:531 # US-13 Admin roster search, sort, and filter Access control [1] T-US13-73 (rainy): A general member is redirected away from the roster
+rspec ./spec/requests/us13_admin_roster_spec.rb:538 # US-13 Admin roster search, sort, and filter Access control [1] T-US13-74 (rainy): An officer without admin status is redirected away from the roster
+rspec ./spec/requests/us13_admin_roster_spec.rb:545 # US-13 Admin roster search, sort, and filter Access control [1] T-US13-75 (rainy): A non-admin cannot open another member's attendance page
+rspec ./spec/requests/us13_admin_roster_spec.rb:552 # US-13 Admin roster search, sort, and filter Access control [1] T-US13-76 (rainy): A guest (not logged in) is redirected to the login page
+

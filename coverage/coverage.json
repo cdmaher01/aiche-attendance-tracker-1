@@ -8,9 +8,9 @@
       "RSpec"
     ],
     "project_name": "Rails",
-    "timestamp": "2026-09-28T23:01:39.382+00:00",
+    "timestamp": "2026-10-09T06:44:24.370+00:00",
     "root": "/rails",
-    "commit": "f524cf064ddfec48c533343ba30102748c86d9b0",
+    "commit": "c5f91eeedf37f6705a7e6e40a6f25630a45aa1b2",
     "primary_coverage": "line",
     "line_coverage": true,
     "branch_coverage": false,
@@ -18,12 +18,12 @@
   },
   "total": {
     "lines": {
-      "covered": 202,
-      "missed": 5,
-      "omitted": 171,
-      "total": 207,
-      "percent": 97.58454106280193,
-      "strength": 17.14009661835749
+      "covered": 285,
+      "missed": 1,
+      "omitted": 270,
+      "total": 286,
+      "percent": 99.65034965034965,
+      "strength": 53.67132867132867
     }
   },
   "coverage": {
@@ -198,44 +198,191 @@
       "omitted_lines": 28,
       "total_lines": 29
     },
-    "app/controllers/admin/roster_controller.rb": {
+    "app/controllers/admin/privileges_controller.rb": {
       "source": [
-        "class Admin::RosterController < ApplicationController",
-        "  SORTABLE_COLUMNS = %w[first_name last_name email major classification].freeze",
+        "module Admin",
+        "  # Lets admins grant or revoke admin status when new officers are elected.",
+        "  # Admin::BaseController already blocks anyone who isn't an admin (AC-12.4).",
+        "  class PrivilegesController < BaseController",
+        "    GRANTED_ROLE = \"Admin\".freeze",
+        "    REVOKED_ROLE = \"Member\".freeze",
         "",
-        "  def index",
-        "    @members = Member.includes(:role)",
-        "    @members = @members.where(\"first_name LIKE ? OR last_name LIKE ?\",",
-        "                              \"%#{params[:name]}%\", \"%#{params[:name]}%\") if params[:name].present?",
-        "    @members = @members.where(major: params[:major])                      if params[:major].present?",
-        "    @members = @members.where(classification: params[:classification])    if params[:classification].present?",
-        "    @members = @members.joins(:role).where(roles: { role_name: params[:role] }) if params[:role].present?",
-        "    sort_column = SORTABLE_COLUMNS.include?(params[:sort]) ? params[:sort] : \"last_name\"",
-        "    @members = params[:sort] == \"role\" ? @members.joins(:role).order(\"roles.role_name\") : @members.order(sort_column)",
+        "    before_action :set_member, only: [ :grant, :revoke ]",
+        "",
+        "    # GET /admin/privileges",
+        "    def index",
+        "      @members = Member.includes(:role).order(:last_name, :first_name)",
+        "    end",
+        "",
+        "    # PATCH /admin/privileges/:id/grant",
+        "    def grant",
+        "      if @member.admin?",
+        "        redirect_to admin_privileges_path, alert: \"#{@member.full_name} is already an admin.\"",
+        "      else",
+        "        @member.update!(role: GRANTED_ROLE)",
+        "        redirect_to admin_privileges_path, notice: \"#{@member.full_name} is now an admin.\"",
+        "      end",
+        "    end",
+        "",
+        "    # PATCH /admin/privileges/:id/revoke",
+        "    # Admins can't revoke themselves, so the chapter always keeps at least one admin.",
+        "    def revoke",
+        "      if @member == current_member",
+        "        redirect_to admin_privileges_path, alert: \"You can't revoke your own admin status.\"",
+        "      elsif !@member.admin?",
+        "        redirect_to admin_privileges_path, alert: \"#{@member.full_name} is not an admin.\"",
+        "      else",
+        "        @member.update!(role: REVOKED_ROLE)",
+        "        redirect_to admin_privileges_path, notice: \"#{@member.full_name} is no longer an admin.\"",
+        "      end",
+        "    end",
+        "",
+        "    private",
+        "",
+        "    def set_member",
+        "      @member = Member.find(params[:id])",
+        "    end",
         "  end",
         "end"
       ],
       "lines": [
         1,
+        null,
+        null,
+        1,
+        1,
         1,
         null,
         1,
-        6,
         null,
-        6,
-        6,
-        6,
-        6,
-        6,
-        6,
+        null,
+        1,
+        1,
+        null,
+        null,
+        null,
+        1,
+        4,
+        1,
+        null,
+        3,
+        3,
+        null,
+        null,
+        null,
+        null,
+        null,
+        1,
+        4,
+        1,
+        3,
+        1,
+        null,
+        2,
+        2,
+        null,
+        null,
+        null,
+        1,
+        null,
+        1,
+        8,
+        null,
         null,
         null
       ],
       "lines_covered_percent": 100.0,
-      "covered_lines": 10,
+      "covered_lines": 22,
       "missed_lines": 0,
-      "omitted_lines": 4,
-      "total_lines": 10
+      "omitted_lines": 22,
+      "total_lines": 22
+    },
+    "app/controllers/admin/roster_controller.rb": {
+      "source": [
+        "module Admin",
+        "  # US-26 member roster, extended by US-13: case-insensitive search, filters, a sort button on",
+        "  # every column, and a per-member attendance page. Admin::BaseController limits it to admins.",
+        "  class RosterController < BaseController",
+        "    FILTER_KEYS = %i[name classification role major sort direction].freeze",
+        "",
+        "    # GET /admin/roster",
+        "    def index",
+        "      @filters = roster_filters",
+        "      @members = Member.includes(:role)",
+        "                       .roster_search(@filters[:name])",
+        "                       .with_classification(@filters[:classification])",
+        "                       .with_role(@filters[:role])",
+        "                       .with_major(@filters[:major])",
+        "                       .roster_sorted(@filters[:sort], @filters[:direction])",
+        "                       .load",
+        "      @roles  = Role.in_roster_order.pluck(:role_name)",
+        "      @majors = Member.where.not(major: nil).distinct.order(:major).pluck(:major)",
+        "    end",
+        "",
+        "    # GET /admin/roster/:id",
+        "    # US-13: one member's attendance, newest event first.",
+        "    def show",
+        "      @member = Member.includes(:role).find(params[:id])",
+        "      @attendances = @member.attendances.joins(:event).includes(:event, :role_at_check_in)",
+        "                            .order(Event.arel_table[:event_time].desc).load",
+        "    rescue ActiveRecord::RecordNotFound",
+        "      head :not_found",
+        "    end",
+        "",
+        "    private",
+        "",
+        "    # Read-only filter values; anything that isn't a plain string (e.g. name[]=x) is ignored.",
+        "    def roster_filters",
+        "      FILTER_KEYS.index_with { |key| params[key].is_a?(String) ? params[key] : nil }.with_indifferent_access",
+        "    end",
+        "  end",
+        "end"
+      ],
+      "lines": [
+        1,
+        null,
+        null,
+        1,
+        1,
+        null,
+        null,
+        1,
+        65,
+        65,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        65,
+        65,
+        null,
+        null,
+        null,
+        null,
+        1,
+        9,
+        8,
+        null,
+        null,
+        1,
+        null,
+        null,
+        1,
+        null,
+        null,
+        1,
+        455,
+        null,
+        null,
+        null
+      ],
+      "lines_covered_percent": 100.0,
+      "covered_lines": 15,
+      "missed_lines": 0,
+      "omitted_lines": 23,
+      "total_lines": 15
     },
     "app/controllers/application_controller.rb": {
       "source": [
@@ -322,19 +469,19 @@
         1,
         null,
         1,
-        217,
+        691,
         null,
-        75,
-        null,
-        null,
-        1,
-        120,
+        177,
         null,
         null,
         1,
-        47,
-        47,
-        47,
+        309,
+        null,
+        null,
+        1,
+        148,
+        148,
+        148,
         null,
         null,
         1,
@@ -343,21 +490,21 @@
         null,
         null,
         1,
-        50,
+        151,
         null,
         null,
         null,
         1,
-        29,
+        39,
         null,
-        4,
+        8,
         null,
         null,
         1,
-        25,
-        24,
+        116,
+        114,
         null,
-        5,
+        10,
         null,
         null
       ],
@@ -386,15 +533,15 @@
         null,
         null,
         1,
-        0,
-        0,
-        0,
+        6,
+        6,
+        6,
         null,
         null
       ],
-      "lines_covered_percent": 50.0,
-      "covered_lines": 3,
-      "missed_lines": 3,
+      "lines_covered_percent": 100.0,
+      "covered_lines": 6,
+      "missed_lines": 0,
       "omitted_lines": 4,
       "total_lines": 6
     },
@@ -451,6 +598,7 @@
         "  def show",
         "    @event = Event.includes(attendances: :member).find(params[:id])",
         "    @attendances = @event.attendances.order(:time_of_check_in)",
+        "    @show_attendance = current_member&.admin?",
         "  rescue ActiveRecord::RecordNotFound",
         "    head :not_found",
         "  end",
@@ -506,18 +654,19 @@
         null,
         null,
         1,
-        3,
-        2,
+        6,
+        5,
+        5,
         null,
         1,
         null,
         null
       ],
       "lines_covered_percent": 100.0,
-      "covered_lines": 32,
+      "covered_lines": 33,
       "missed_lines": 0,
       "omitted_lines": 23,
-      "total_lines": 32
+      "total_lines": 33
     },
     "app/controllers/pages_controller.rb": {
       "source": [
@@ -605,36 +754,36 @@
         null,
         null,
         1,
-        6,
+        9,
         null,
         null,
         null,
         null,
         1,
-        3,
+        4,
         null,
         null,
         null,
         1,
-        49,
-        49,
+        151,
+        151,
         null,
-        49,
+        151,
+        2,
+        null,
+        149,
         1,
         null,
-        48,
-        1,
         null,
-        null,
-        47,
-        47,
+        148,
+        148,
         null,
         null,
         null,
         null,
         1,
-        1,
-        1,
+        2,
+        2,
         null,
         null,
         null,
@@ -646,12 +795,12 @@
         1,
         null,
         1,
-        12,
+        16,
         null,
         null,
         null,
         1,
-        56,
+        162,
         null,
         null
       ],
@@ -664,17 +813,91 @@
     "app/helpers/admin/roster_helper.rb": {
       "source": [
         "module Admin::RosterHelper",
+        "  # US-13: roster columns, in display order, with the sort key each sort button uses.",
+        "  ROSTER_COLUMNS = [",
+        "    [ \"Last name\", \"last_name\" ], [ \"First name\", \"first_name\" ], [ \"Email\", \"email\" ],",
+        "    [ \"Role\", \"role\" ], [ \"Major\", \"major\" ], [ \"Classification\", \"classification\" ]",
+        "  ].freeze",
+        "",
+        "  def roster_sort_column(filters)",
+        "    Member::ROSTER_SORTS.include?(filters[:sort]) ? filters[:sort] : \"last_name\"",
+        "  end",
+        "",
+        "  def roster_sort_descending?(filters)",
+        "    filters[:direction] == \"desc\"",
+        "  end",
+        "",
+        "  # Sort button for one column. Clicking an inactive column sorts it in its natural order;",
+        "  # clicking the active column flips the direction. Search and filters are kept.",
+        "  def roster_sort_link(label, column, filters)",
+        "    active    = roster_sort_column(filters) == column",
+        "    direction = active && !roster_sort_descending?(filters) ? \"desc\" : \"asc\"",
+        "    query     = filters.to_h.merge(\"sort\" => column, \"direction\" => direction).compact_blank",
+        "    arrow     = tag.span(roster_sort_descending?(filters) ? \"▼\" : \"▲\", aria: { hidden: true }) if active",
+        "",
+        "    link_to admin_roster_index_path(query), class: \"sort-link\", data: { sort: column },",
+        "                                            title: \"Sort by #{label.downcase}\" do",
+        "      safe_join([ label, arrow ].compact, \" \")",
+        "    end",
+        "  end",
+        "",
+        "  def roster_aria_sort(column, filters)",
+        "    return \"none\" unless roster_sort_column(filters) == column",
+        "",
+        "    roster_sort_descending?(filters) ? \"descending\" : \"ascending\"",
+        "  end",
+        "",
+        "  def roster_value(value)",
+        "    value.presence || \"—\"",
+        "  end",
         "end"
       ],
       "lines": [
         1,
+        null,
+        null,
+        1,
+        null,
+        null,
+        null,
+        1,
+        768,
+        null,
+        null,
+        1,
+        192,
+        null,
+        null,
+        null,
+        null,
+        1,
+        384,
+        384,
+        384,
+        384,
+        null,
+        384,
+        null,
+        384,
+        null,
+        null,
+        null,
+        1,
+        384,
+        null,
+        64,
+        null,
+        null,
+        1,
+        540,
+        null,
         null
       ],
       "lines_covered_percent": 100.0,
-      "covered_lines": 1,
+      "covered_lines": 18,
       "missed_lines": 0,
-      "omitted_lines": 1,
-      "total_lines": 1
+      "omitted_lines": 21,
+      "total_lines": 18
     },
     "app/helpers/application_helper.rb": {
       "source": [
@@ -689,7 +912,7 @@
         1,
         null,
         1,
-        118,
+        133,
         null,
         null
       ],
@@ -793,17 +1016,17 @@
         null,
         null,
         1,
-        0,
+        1,
         null,
         null,
         1,
-        7,
+        14,
         null,
         null
       ],
-      "lines_covered_percent": 90.0,
-      "covered_lines": 9,
-      "missed_lines": 1,
+      "lines_covered_percent": 100.0,
+      "covered_lines": 10,
+      "missed_lines": 0,
       "omitted_lines": 7,
       "total_lines": 10
     },
@@ -844,13 +1067,13 @@
         null,
         1,
         null,
-        2,
-        1,
+        14,
+        7,
         28,
         null,
         null,
         1,
-        175,
+        212,
         null,
         null
       ],
@@ -943,6 +1166,75 @@
         "  def full_name",
         "    \"#{first_name} #{last_name}\"",
         "  end",
+        "",
+        "  # --- US-13: admin roster search, filters, sort orders, and 4-letter major codes ---",
+        "  CLASSIFICATIONS = %w[Freshman Sophomore Junior Senior Graduate].freeze",
+        "  ROLE_ORDER      = %w[Member Admin Officer President].freeze",
+        "  MAJOR_FORMAT    = /\\A[A-Z]{4}\\z/",
+        "  MAJOR_ERROR     = \"must be exactly 4 letters, like CHEN\".freeze",
+        "",
+        "  # Majors are stored as 4-letter codes in capitals (\" chen \" -> \"CHEN\"); blank means none on file.",
+        "  normalizes :major, with: ->(value) { value.strip.upcase.presence }",
+        "  validates :major, allow_nil: true, format: { with: MAJOR_FORMAT, message: MAJOR_ERROR }",
+        "",
+        "  # Ranks a value by its position in a list (case-insensitive); values not in the list rank NULL.",
+        "  def self.rank_sql(column, values)",
+        "    whens = values.each_with_index.map { |value, rank| \"WHEN '#{value.downcase}' THEN #{rank}\" }",
+        "    \"CASE LOWER(#{column}) #{whens.join(\" \")} END\".freeze",
+        "  end",
+        "  private_class_method :rank_sql",
+        "",
+        "  ROLE_RANK_SQL = rank_sql(\"roles.role_name\", ROLE_ORDER)",
+        "",
+        "  # Sortable roster columns -> the SQL each one sorts by. Only these keys are ever used.",
+        "  ROSTER_SORT_SQL = {",
+        "    \"last_name\"      => \"LOWER(members.last_name)\",",
+        "    \"first_name\"     => \"LOWER(members.first_name)\",",
+        "    \"email\"          => \"LOWER(members.email)\",",
+        "    \"role\"           => ROLE_RANK_SQL,",
+        "    \"major\"          => \"members.major\",",
+        "    \"classification\" => rank_sql(\"members.classification\", CLASSIFICATIONS)",
+        "  }.freeze",
+        "  ROSTER_SORTS = ROSTER_SORT_SQL.keys.freeze",
+        "",
+        "  # Case-insensitive partial match on first name, last name, full name, or email.",
+        "  # % and _ are escaped so they are searched literally.",
+        "  def self.roster_search(term)",
+        "    term = term.to_s.strip",
+        "    return all if term.empty?",
+        "",
+        "    pattern = \"%#{sanitize_sql_like(term)}%\"",
+        "    where(\"members.first_name ILIKE :pattern OR members.last_name ILIKE :pattern \" \\",
+        "          \"OR members.email ILIKE :pattern \" \\",
+        "          \"OR CONCAT(members.first_name, ' ', members.last_name) ILIKE :pattern\", pattern:)",
+        "  end",
+        "",
+        "  def self.with_classification(value)",
+        "    value = value.to_s.strip",
+        "    value.empty? ? all : where(\"LOWER(members.classification) = ?\", value.downcase)",
+        "  end",
+        "",
+        "  def self.with_role(value)",
+        "    value = value.to_s.strip",
+        "    value.empty? ? all : joins(:role).where(\"LOWER(roles.role_name) = ?\", value.downcase)",
+        "  end",
+        "",
+        "  def self.with_major(value)",
+        "    value = value.to_s.strip",
+        "    value.empty? ? all : where(major: value.upcase)",
+        "  end",
+        "",
+        "  # Sorts by one roster column (unknown columns fall back to last name). Blank values always go",
+        "  # last; ties are broken by last name, then first name.",
+        "  def self.roster_sorted(column, direction)",
+        "    column = ROSTER_SORTS.include?(column) ? column : \"last_name\"",
+        "    sql      = Arel.sql(ROSTER_SORT_SQL.fetch(column))",
+        "    ordering = direction.to_s == \"desc\" ? sql.desc : sql.asc",
+        "    scope    = column == \"role\" ? joins(:role) : all",
+        "",
+        "    scope.order(ordering.nulls_last)",
+        "         .order(Arel.sql(\"LOWER(members.last_name)\"), Arel.sql(\"LOWER(members.first_name)\"), :id)",
+        "  end",
         "end"
       ],
       "lines": [
@@ -960,36 +1252,105 @@
         1,
         null,
         null,
-        394,
+        1745,
         null,
         null,
         null,
         1,
-        54,
-        54,
+        156,
+        156,
         null,
-        52,
-        null,
-        null,
-        1,
-        118,
-        null,
+        154,
         null,
         null,
         1,
-        160,
+        408,
+        null,
         null,
         null,
         1,
-        28,
+        783,
+        null,
+        null,
+        1,
+        582,
+        null,
+        null,
+        null,
+        1,
+        1,
+        1,
+        1,
+        null,
+        null,
+        504,
+        1,
+        null,
+        null,
+        1,
+        11,
+        2,
+        null,
+        1,
+        null,
+        1,
+        null,
+        null,
+        null,
+        1,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        1,
+        null,
+        null,
+        null,
+        1,
+        65,
+        65,
+        null,
+        15,
+        15,
+        null,
+        null,
+        null,
+        null,
+        1,
+        65,
+        65,
+        null,
+        null,
+        1,
+        65,
+        65,
+        null,
+        null,
+        1,
+        65,
+        65,
+        null,
+        null,
+        null,
+        null,
+        1,
+        65,
+        65,
+        65,
+        65,
+        null,
+        65,
+        null,
         null,
         null
       ],
       "lines_covered_percent": 100.0,
-      "covered_lines": 20,
+      "covered_lines": 53,
       "missed_lines": 0,
-      "omitted_lines": 18,
-      "total_lines": 20
+      "omitted_lines": 54,
+      "total_lines": 53
     },
     "app/models/role.rb": {
       "source": [
@@ -998,6 +1359,9 @@
         "  has_many :attendances, foreign_key: :role_at_check_in_id, inverse_of: :role_at_check_in",
         "",
         "  validates :role_name, presence: true, uniqueness: true",
+        "",
+        "  # US-13: Member, Admin, Officer, President first, then any other roles A→Z.",
+        "  scope :in_roster_order, -> { order(Arel.sql(Member::ROLE_RANK_SQL).asc.nulls_last, :role_name) }",
         "end"
       ],
       "lines": [
@@ -1006,29 +1370,33 @@
         1,
         null,
         1,
+        null,
+        null,
+        73,
         null
       ],
       "lines_covered_percent": 100.0,
-      "covered_lines": 4,
+      "covered_lines": 5,
       "missed_lines": 0,
-      "omitted_lines": 2,
-      "total_lines": 4
+      "omitted_lines": 4,
+      "total_lines": 5
     }
   },
   "groups": {
     "Controllers": {
       "lines": {
-        "covered": 137,
-        "missed": 4,
-        "omitted": 121,
-        "total": 141,
-        "percent": 97.16312056737588,
-        "strength": 12.21985815602837
+        "covered": 168,
+        "missed": 1,
+        "omitted": 162,
+        "total": 169,
+        "percent": 99.40828402366864,
+        "strength": 27.130177514792898
       },
       "files": [
         "app/controllers/admin/base_controller.rb",
         "app/controllers/admin/dashboards_controller.rb",
         "app/controllers/admin/events_controller.rb",
+        "app/controllers/admin/privileges_controller.rb",
         "app/controllers/admin/roster_controller.rb",
         "app/controllers/application_controller.rb",
         "app/controllers/concerns/authentication.rb",
@@ -1040,12 +1408,12 @@
     },
     "Helpers": {
       "lines": {
-        "covered": 10,
+        "covered": 27,
         "missed": 0,
-        "omitted": 10,
-        "total": 10,
+        "omitted": 30,
+        "total": 27,
         "percent": 100.0,
-        "strength": 70.9
+        "strength": 184.5185185185185
       },
       "files": [
         "app/helpers/admin/roster_helper.rb",
@@ -1056,12 +1424,12 @@
     },
     "Models": {
       "lines": {
-        "covered": 55,
-        "missed": 1,
-        "omitted": 40,
-        "total": 56,
-        "percent": 98.21428571428571,
-        "strength": 19.928571428571427
+        "covered": 90,
+        "missed": 0,
+        "omitted": 78,
+        "total": 90,
+        "percent": 100.0,
+        "strength": 64.25555555555556
       },
       "files": [
         "app/models/application_record.rb",
@@ -1074,7 +1442,14 @@
       ]
     }
   },
-  "errors": {},
+  "errors": {
+    "minimum_coverage": {
+      "lines": {
+        "expected": 100,
+        "actual": 99.65
+      }
+    }
+  },
   "history": [
     {
       "created_at": "2026-09-26T06:25:58Z",
@@ -1776,21 +2151,108 @@
       }
     },
     {
-      "created_at": "2026-09-28T23:01:39Z",
-      "branch": "dev",
-      "commit": "f524cf064ddfec48c533343ba30102748c86d9b0",
+      "created_at": "2026-10-09T06:44:00Z",
+      "branch": "US-13-admin-filter",
+      "commit": "c5f91eeedf37f6705a7e6e40a6f25630a45aa1b2",
       "totals": {
-        "line": 97.58
+        "line": 74.82
       },
       "groups": {
         "Controllers": {
-          "line": 97.16
+          "line": 59.17
+        },
+        "Helpers": {
+          "line": 92.59
+        },
+        "Models": {
+          "line": 98.88
+        }
+      },
+      "files": {
+        "app/controllers/admin/base_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/dashboards_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/events_controller.rb": {
+          "line": 48.27
+        },
+        "app/controllers/admin/privileges_controller.rb": {
+          "line": 45.45
+        },
+        "app/controllers/admin/roster_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/application_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/concerns/authentication.rb": {
+          "line": 92.3
+        },
+        "app/controllers/dashboards_controller.rb": {
+          "line": 50.0
+        },
+        "app/controllers/events_controller.rb": {
+          "line": 15.15
+        },
+        "app/controllers/pages_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/sessions_controller.rb": {
+          "line": 66.66
+        },
+        "app/helpers/admin/roster_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/application_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/events_helper.rb": {
+          "line": 60.0
+        },
+        "app/helpers/pages_helper.rb": {
+          "line": 100.0
+        },
+        "app/models/application_record.rb": {
+          "line": 100.0
+        },
+        "app/models/attendance.rb": {
+          "line": 90.0
+        },
+        "app/models/event.rb": {
+          "line": 100.0
+        },
+        "app/models/event_officer.rb": {
+          "line": 100.0
+        },
+        "app/models/event_type.rb": {
+          "line": 100.0
+        },
+        "app/models/member.rb": {
+          "line": 100.0
+        },
+        "app/models/role.rb": {
+          "line": 100.0
+        }
+      }
+    },
+    {
+      "created_at": "2026-10-09T06:44:24Z",
+      "branch": "US-13-admin-filter",
+      "commit": "c5f91eeedf37f6705a7e6e40a6f25630a45aa1b2",
+      "totals": {
+        "line": 99.65
+      },
+      "groups": {
+        "Controllers": {
+          "line": 99.4
         },
         "Helpers": {
           "line": 100.0
         },
         "Models": {
-          "line": 98.21
+          "line": 100.0
         }
       },
       "files": {
@@ -1803,6 +2265,9 @@
         "app/controllers/admin/events_controller.rb": {
           "line": 96.55
         },
+        "app/controllers/admin/privileges_controller.rb": {
+          "line": 100.0
+        },
         "app/controllers/admin/roster_controller.rb": {
           "line": 100.0
         },
@@ -1813,7 +2278,7 @@
           "line": 100.0
         },
         "app/controllers/dashboards_controller.rb": {
-          "line": 50.0
+          "line": 100.0
         },
         "app/controllers/events_controller.rb": {
           "line": 100.0
@@ -1840,7 +2305,7 @@
           "line": 100.0
         },
         "app/models/attendance.rb": {
-          "line": 90.0
+          "line": 100.0
         },
         "app/models/event.rb": {
           "line": 100.0
