@@ -9,6 +9,11 @@ RSpec.describe "events/show", type: :view do
     event_info:     "A test event",
     event_type:     "Social"
   )}
+  let(:member) { Member.create!(first_name: "Jane", last_name: "Doe",
+                                email: "jane@tamu.edu", role: "Member") }
+  let(:attendance) { Attendance.create!(event: event, member: member,
+                                        time_of_check_in: Time.current,
+                                        role_at_time_of_check_in: "Member") }
 
   before do
     assign(:event, event)
@@ -30,16 +35,19 @@ RSpec.describe "events/show", type: :view do
     expect(rendered).to include("Date & Time")
   end
 
+  # AC-20.1
   it "T-20.1: displays the location" do
     render
     expect(rendered).to include("TEST ROOM")
   end
 
+  # AC-20.1
   it "T-20.1: displays the event type" do
     render
     expect(rendered).to include("Social")
   end
 
+  # AC-20.1
   it "T-20.1: displays the description" do
     render
     expect(rendered).to include("A test event")
@@ -69,9 +77,22 @@ RSpec.describe "events/show", type: :view do
       expect(rendered).to include("Doe")
     end
 
+    # AC-20.1
     it "T-20.1: displays attendance count" do
       render
       expect(rendered).to include("Attendance (1)")
+    end
+
+    # AC-16.1
+    it "T-16.1: displays remove button for each attendee" do
+      render
+      expect(rendered).to include("Remove")
+    end
+
+    # AC-16.1
+    it "T-16.1: displays add attendee form" do
+      render
+      expect(rendered).to have_selector("form")
     end
   end
 
@@ -87,7 +108,8 @@ RSpec.describe "events/show", type: :view do
 
     it "T-20.1: does not display the attendance table" do
       render
-      expect(rendered).not_to include("Attendance")
+      expect(rendered).not_to include("Attendance", "Jane", "Doe")
+      expect(rendered).not_to have_selector("form")
     end
   end
 end

@@ -70,7 +70,7 @@ RSpec.describe "US-13 Admin roster search, sort, and filter", type: :request do
 
       it "T-US13-2 (sunny): The roster shows a member/officer table with a sort button on every column" do
         roster
-        headers = html.css("table.roster-table thead th").map { |th| th.text.gsub(/[▲▼]/, "").strip }
+        headers = html.css("table.roster-table thead th").first(6).map { |th| th.text.gsub(/[▲▼]/, "").strip }
 
         expect(headers).to eq([ "Last name", "First name", "Email", "Role", "Major", "Classification" ])
         expect(html.css("table.roster-table thead a.sort-link").size).to eq(6)
@@ -86,13 +86,13 @@ RSpec.describe "US-13 Admin roster search, sort, and filter", type: :request do
       it "T-US13-4 (sunny): Each row shows the member's name, email, role, major, and classification" do
         roster
 
-        expect(row_cells("Patel")).to eq([ "Patel", "Maya", "maya.patel@tamu.edu", "Officer", "CHEN", "Junior" ])
+        expect(row_cells("Patel").first(6)).to eq([ "Patel", "Maya", "maya.patel@tamu.edu", "Officer", "CHEN", "Junior" ])
       end
 
       it "T-US13-5 (rainy): A missing major or classification is shown as \"—\" instead of a blank cell" do
         roster
 
-        expect(row_cells("Brooks")).to eq([ "Brooks", "Zoe", "zoe.brooks@tamu.edu", "Member", "—", "—" ])
+        expect(row_cells("Brooks").first(6)).to eq([ "Brooks", "Zoe", "zoe.brooks@tamu.edu", "Member", "—", "—" ])
       end
 
       it "T-US13-6 (rainy): With only the admin in the system, the table still renders with one row" do

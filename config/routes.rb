@@ -25,7 +25,9 @@ Rails.application.routes.draw do
   resource :dashboard, only: :show
 
   # --- Events: list for signed-in members (US-1, US-2) and single-event page (US-20) ---
-  resources :events, only: [ :index, :show ]
+  resources :events, only: [ :index, :show ] do
+    resources :attendances, only: [ :create, :destroy ], shallow: true
+  end
 
   # --- Admin area: every controller inherits Admin::BaseController ---
   namespace :admin do
@@ -33,11 +35,15 @@ Rails.application.routes.draw do
     resource :event_summary, only: :show # US-15
     resources :roster, only: [ :index, :show ] # US-26 roster; US-13 adds per-member attendance
     resources :events, except: :show
+    resources :members, only: [ :new, :create, :edit, :update, :destroy ]
     resources :privileges, only: :index do
       member do
         patch :grant
         patch :revoke
       end
     end
+  end
+  namespace :api do
+    post "attendance", to: "attendance#create"
   end
 end

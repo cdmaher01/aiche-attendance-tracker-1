@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_09_27_000000) do
+ActiveRecord::Schema[8.0].define(version: 2026_10_09_061955) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -55,6 +55,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_09_27_000000) do
     t.string "classification", limit: 50
     t.string "major", limit: 100
     t.bigint "role_id", null: false
+    t.boolean "auto_created", default: false, null: false
     t.index ["email"], name: "index_members_on_email", unique: true
     t.index ["role_id"], name: "index_members_on_role_id"
   end

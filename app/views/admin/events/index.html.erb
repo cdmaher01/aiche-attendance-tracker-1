@@ -10,6 +10,7 @@
     <table class="events-table">
       <thead>
         <tr>
+          <th>ID</th>
           <th>Event</th>
           <th>Date &amp; Time</th>
           <th>Type</th>
@@ -20,7 +21,8 @@
       <tbody>
         <% @events.each do |event| %>
           <tr id="event_<%= event.id %>">
-            <td><%= event.event_name %></td>
+            <td><%= event.id %></td>
+            <td><%= link_to event.event_name, event_path(event) %></td>
             <td><%= event_time_label(event) %></td>
             <td><%= event.event_type.event_type %></td>
             <td><%= officers_in_charge_label(event) %></td>
