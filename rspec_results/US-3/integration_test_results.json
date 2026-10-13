@@ -1,0 +1,1236 @@
+{
+  "version": "3.13.6",
+  "messages": [
+    "\nWhile loading ./spec/requests/us4_member_login_spec.rb a `raise SyntaxError` occurred, RSpec will now quit.\n\u001b[31mFailure/Error: __send__(method, file)\u001b[0m\n\u001b[31m\u001b[0m\n\u001b[31mSyntaxError:\u001b[0m\n\u001b[31m  --> /rails/spec/requests/us4_member_login_spec.rb\u001b[0m\n\u001b[31m\u001b[0m\n\u001b[31m  Unmatched `(', missing `)' ?\u001b[0m\n\u001b[31m  Unmatched keyword, missing `end' ?\u001b[0m\n\u001b[31m\u001b[0m\n\u001b[31m      5  RSpec.describe \"US-4 Member login\", type: :request do\r\u001b[0m\n\u001b[31m  \u001b[0m    9    describe \"AC-4.1: from the homepage I can access a login page and enter my credentials\" do\r\u001b[0m\n\u001b[31m  \u001b[0m>  20  \u001b[1;3m    it \"shows a Google sign-in form on the login page\" do\r\u001b[0m\n\u001b[31m  \u001b[0m>  21  \u001b[1;3m      get login_path\r\u001b[0m\n\u001b[31m  \u001b[0m>  23  \u001b[1;3m      expect(response).to have_http_status(:ok)\r\u001b[0m\n\u001b[31m  \u001b[0m>  24  \u001b[1;3m      expect(response.body).to include(\"Log In\", \"Sign in with Google\",\r\u001b[0m\n\u001b[31m  \u001b[0m>  25  \u001b[1;3m                                       action=\"/auth/google_oauth2\"', 'method=\"post\"', 'data-turbo=\"false\"')\r\u001b[0m\n\u001b[31m  \u001b[0m>  26  \u001b[1;3m    end\r\u001b[0m\n\u001b[31m  \u001b[0m   58    end\r\u001b[0m\n\u001b[31m  \u001b[0m  172  end\r\u001b[0m\n\u001b[31m  \u001b[0m\u001b[0m\n\u001b[31m  \u001b[1m/rails/spec/requests/us4_member_login_spec.rb:25: syntax errors found (\u001b[1;4mSyntaxError\u001b[m\u001b[1m)\u001b[m\u001b[0m\n\u001b[31m  \u001b[1m  \u001b[2m 23 | \u001b[m      expect(response).to have_http_status(:ok)\r\u001b[m\u001b[0m\n\u001b[31m  \u001b[1m  \u001b[2m 24 | \u001b[m      expect(response.body).to include(\"Log In\", \"Sign in with Google\",\r\u001b[m\u001b[0m\n\u001b[31m  \u001b[1m\u001b[1;31m> \u001b[m\u001b[2m 25 | \u001b[m... method=\"post\"', 'data-turbo=\"false\"')\r\u001b[m\u001b[0m\n\u001b[31m  \u001b[1m  \u001b[2m    | \u001b[m    \u001b[1;31m^~~~~~\u001b[m unexpected local variable or method, expecting end-of-input\u001b[m\u001b[0m\n\u001b[31m  \u001b[1m  \u001b[2m    | \u001b[m    \u001b[1;31m^~~~~~\u001b[m unexpected local variable or method; expected a `)` to close the arguments\u001b[m\u001b[0m\n\u001b[31m  \u001b[1m  \u001b[2m    | \u001b[m                     \u001b[1;31m^~~~\u001b[m unexpected local variable or method, expecting end-of-input\u001b[m\u001b[0m\n\u001b[31m  \u001b[1m  \u001b[2m 26 | \u001b[m    end\r\u001b[m\u001b[0m\n\u001b[31m  \u001b[1m  \u001b[2m 27 | \u001b[m\r\u001b[m\u001b[0m\n\u001b[31m  \u001b[1m  \u001b[2m 28 | \u001b[m    # T-US4-3 (rainy): Starting Google sign-in with GET is refused (OmniAuth CSRF protection),\r\u001b[m\u001b[0m\n\u001b[31m  \u001b[1m\u001b[1;31m> \u001b[m\u001b[2m 29 | \u001b[m... t start a login.\r\u001b[m\u001b[0m\n\u001b[31m  \u001b[1m  \u001b[2m    | \u001b[m    \u001b[1;31m^\u001b[m unexpected local variable or method, expecting end-of-input\u001b[m\u001b[0m\n\u001b[31m  \u001b[1m  \u001b[2m 30 | \u001b[m    it \"refuses to start Google sign-in with a GET request\" do\r\u001b[m\u001b[0m\n\u001b[31m  \u001b[1m  \u001b[2m 31 | \u001b[m      get \"/auth/google_oauth2\"\r\u001b[m\u001b[0m\n\u001b[31m  \u001b[1m\u001b[2m  ~~~~~~~\u001b[m\u001b[m\u001b[0m\n\u001b[31m  \u001b[1m  \u001b[2m170 | \u001b[m    end\r\u001b[m\u001b[0m\n\u001b[31m  \u001b[1m  \u001b[2m171 | \u001b[m  end\r\u001b[m\u001b[0m\n\u001b[31m  \u001b[1m\u001b[1;31m> \u001b[m\u001b[2m172 | \u001b[mend\r\u001b[m\u001b[0m\n\u001b[31m  \u001b[1m  \u001b[2m    | \u001b[m    \u001b[1;31m^\u001b[m unexpected end-of-input, assuming it is closing the parent top level context\u001b[m\u001b[0m\n\u001b[31m  \u001b[1m\u001b[1;31m> \u001b[m\u001b[2m173 | \u001b[m\u001b[m\u001b[0m\n\u001b[31m  \u001b[1m  \u001b[2m    | \u001b[m\u001b[1;31m^\u001b[m expected a block beginning with `do` to end with `end`\u001b[m\u001b[0m\n\u001b[36m# /usr/local/bundle/gems/rspec-core-3.13.6/lib/rspec/core/configuration.rb:2144:in 'Kernel#load'\u001b[0m\n\u001b[36m# /usr/local/bundle/gems/rspec-core-3.13.6/lib/rspec/core/configuration.rb:2144:in 'RSpec::Core::Configuration#load_file_handling_errors'\u001b[0m\n\u001b[36m# /usr/local/bundle/gems/rspec-core-3.13.6/lib/rspec/core/configuration.rb:1643:in 'block in RSpec::Core::Configuration#load_spec_files'\u001b[0m\n\u001b[36m# /usr/local/bundle/gems/rspec-core-3.13.6/lib/rspec/core/configuration.rb:1641:in 'Array#each'\u001b[0m\n\u001b[36m# /usr/local/bundle/gems/rspec-core-3.13.6/lib/rspec/core/configuration.rb:1641:in 'RSpec::Core::Configuration#load_spec_files'\u001b[0m\n\u001b[36m# /usr/local/bundle/gems/rspec-core-3.13.6/lib/rspec/core/runner.rb:102:in 'RSpec::Core::Runner#setup'\u001b[0m\n\u001b[36m# /usr/local/bundle/gems/rspec-core-3.13.6/lib/rspec/core/runner.rb:86:in 'RSpec::Core::Runner#run'\u001b[0m\n\u001b[36m# /usr/local/bundle/gems/rspec-core-3.13.6/lib/rspec/core/runner.rb:71:in 'RSpec::Core::Runner.run'\u001b[0m\n\u001b[36m# /usr/local/bundle/gems/rspec-core-3.13.6/lib/rspec/core/runner.rb:45:in 'RSpec::Core::Runner.invoke'\u001b[0m\n\u001b[36m# /usr/local/bundle/gems/rspec-core-3.13.6/exe/rspec:4:in '<top (required)>'\u001b[0m\n\u001b[36m# /usr/local/bundle/bin/rspec:25:in 'Kernel#load'\u001b[0m\n\u001b[36m# /usr/local/bundle/bin/rspec:25:in '<top (required)>'\u001b[0m\n\u001b[36m# /usr/local/bundle/gems/bundler-2.7.2/lib/bundler/cli/exec.rb:59:in 'Kernel.load'\u001b[0m\n\u001b[36m# /usr/local/bundle/gems/bundler-2.7.2/lib/bundler/cli/exec.rb:59:in 'Bundler::CLI::Exec#kernel_load'\u001b[0m\n\u001b[36m# /usr/local/bundle/gems/bundler-2.7.2/lib/bundler/cli/exec.rb:23:in 'Bundler::CLI::Exec#run'\u001b[0m\n\u001b[36m# /usr/local/bundle/gems/bundler-2.7.2/lib/bundler/cli.rb:456:in 'Bundler::CLI#exec'\u001b[0m\n\u001b[36m# /usr/local/bundle/gems/bundler-2.7.2/lib/bundler/vendor/thor/lib/thor/command.rb:28:in 'Bundler::Thor::Command#run'\u001b[0m\n\u001b[36m# /usr/local/bundle/gems/bundler-2.7.2/lib/bundler/vendor/thor/lib/thor/invocation.rb:127:in 'Bundler::Thor::Invocation#invoke_command'\u001b[0m\n\u001b[36m# /usr/local/bundle/gems/bundler-2.7.2/lib/bundler/vendor/thor/lib/thor.rb:538:in 'Bundler::Thor.dispatch'\u001b[0m\n\u001b[36m# /usr/local/bundle/gems/bundler-2.7.2/lib/bundler/cli.rb:35:in 'Bundler::CLI.dispatch'\u001b[0m\n\u001b[36m# /usr/local/bundle/gems/bundler-2.7.2/lib/bundler/vendor/thor/lib/thor/base.rb:584:in 'Bundler::Thor::Base::ClassMethods#start'\u001b[0m\n\u001b[36m# /usr/local/bundle/gems/bundler-2.7.2/lib/bundler/cli.rb:29:in 'Bundler::CLI.start'\u001b[0m\n\u001b[36m# /usr/local/bundle/gems/bundler-2.7.2/exe/bundle:28:in 'block in <top (required)>'\u001b[0m\n\u001b[36m# /usr/local/bundle/gems/bundler-2.7.2/lib/bundler/friendly_errors.rb:118:in 'Bundler.with_friendly_errors'\u001b[0m\n\u001b[36m# /usr/local/bundle/gems/bundler-2.7.2/exe/bundle:20:in '<top (required)>'\u001b[0m\n\u001b[36m# /usr/local/bundle/bin/bundle:25:in 'Kernel#load'\u001b[0m\n\u001b[36m# /usr/local/bundle/bin/bundle:25:in '<main>'\u001b[0m\n\u001b[36m# \u001b[0m\n\u001b[36m#   Showing full backtrace because every line was filtered out.\u001b[0m\n\u001b[36m#   See docs for RSpec::Configuration#backtrace_exclusion_patterns and\u001b[0m\n\u001b[36m#   RSpec::Configuration#backtrace_inclusion_patterns for more information.\u001b[0m\n"
+  ],
+  "examples": [
+    {
+      "id": "./spec/helpers/admin/roster_helper_spec.rb[1:1]",
+      "description": "add some examples to (or delete) /rails/spec/helpers/admin/roster_helper_spec.rb",
+      "full_description": "Admin::RosterHelper add some examples to (or delete) /rails/spec/helpers/admin/roster_helper_spec.rb",
+      "status": "pending",
+      "file_path": "./spec/helpers/admin/roster_helper_spec.rb",
+      "line_number": 14,
+      "run_time": 0.000019302,
+      "pending_message": "Not yet implemented"
+    },
+    {
+      "id": "./spec/helpers/events_helper_spec.rb[1:1]",
+      "description": "add some examples to (or delete) /rails/spec/helpers/events_helper_spec.rb",
+      "full_description": "EventsHelper add some examples to (or delete) /rails/spec/helpers/events_helper_spec.rb",
+      "status": "pending",
+      "file_path": "./spec/helpers/events_helper_spec.rb",
+      "line_number": 14,
+      "run_time": 0.000005801,
+      "pending_message": "Not yet implemented"
+    },
+    {
+      "id": "./spec/models/core_models_spec.rb[1:1]",
+      "description": "requires the fields mandated for members and events",
+      "full_description": "Core models requires the fields mandated for members and events",
+      "status": "passed",
+      "file_path": "./spec/models/core_models_spec.rb",
+      "line_number": 12,
+      "run_time": 0.061871131,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/core_models_spec.rb[1:2]",
+      "description": "enforces unique member email addresses",
+      "full_description": "Core models enforces unique member email addresses",
+      "status": "passed",
+      "file_path": "./spec/models/core_models_spec.rb",
+      "line_number": 18,
+      "run_time": 0.136845857,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/core_models_spec.rb[1:3]",
+      "description": "associates check-ins with members and events",
+      "full_description": "Core models associates check-ins with members and events",
+      "status": "passed",
+      "file_path": "./spec/models/core_models_spec.rb",
+      "line_number": 28,
+      "run_time": 0.135856436,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/core_models_spec.rb[1:4]",
+      "description": "requires a check-in timestamp",
+      "full_description": "Core models requires a check-in timestamp",
+      "status": "passed",
+      "file_path": "./spec/models/core_models_spec.rb",
+      "line_number": 37,
+      "run_time": 0.071710929,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/core_models_spec.rb[1:5]",
+      "description": "allows only one attendance per member and event",
+      "full_description": "Core models allows only one attendance per member and event",
+      "status": "passed",
+      "file_path": "./spec/models/core_models_spec.rb",
+      "line_number": 45,
+      "run_time": 0.052836131,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/core_models_spec.rb[1:6]",
+      "description": "associates event officers with members and events",
+      "full_description": "Core models associates event officers with members and events",
+      "status": "passed",
+      "file_path": "./spec/models/core_models_spec.rb",
+      "line_number": 54,
+      "run_time": 0.071431095,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/core_models_spec.rb[1:7]",
+      "description": "connects members, events, and check-ins to their lookup records",
+      "full_description": "Core models connects members, events, and check-ins to their lookup records",
+      "status": "passed",
+      "file_path": "./spec/models/core_models_spec.rb",
+      "line_number": 61,
+      "run_time": 0.082149999,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/event_spec.rb[1:1]",
+      "description": "orders events newest added first",
+      "full_description": "Event orders events newest added first",
+      "status": "passed",
+      "file_path": "./spec/models/event_spec.rb",
+      "line_number": 10,
+      "run_time": 0.055968012,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/event_spec.rb[1:2]",
+      "description": "keeps a fixed order for events added at the same time",
+      "full_description": "Event keeps a fixed order for events added at the same time",
+      "status": "passed",
+      "file_path": "./spec/models/event_spec.rb",
+      "line_number": 18,
+      "run_time": 0.049025267,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/member_auth_spec.rb[1:1:1]",
+      "description": "is true for each admin role",
+      "full_description": "Member#admin? is true for each admin role",
+      "status": "passed",
+      "file_path": "./spec/models/member_auth_spec.rb",
+      "line_number": 8,
+      "run_time": 0.034628615,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/member_auth_spec.rb[1:1:2]",
+      "description": "is false for non-admin, misspelled, and missing roles",
+      "full_description": "Member#admin? is false for non-admin, misspelled, and missing roles",
+      "status": "passed",
+      "file_path": "./spec/models/member_auth_spec.rb",
+      "line_number": 13,
+      "run_time": 0.050041191,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/member_auth_spec.rb[1:2:1]",
+      "description": "stores emails lowercase and trimmed",
+      "full_description": "Member email normalization stores emails lowercase and trimmed",
+      "status": "passed",
+      "file_path": "./spec/models/member_auth_spec.rb",
+      "line_number": 20,
+      "run_time": 0.032797392,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/member_auth_spec.rb[1:2:2]",
+      "description": "treats differently-cased emails as duplicates",
+      "full_description": "Member email normalization treats differently-cased emails as duplicates",
+      "status": "passed",
+      "file_path": "./spec/models/member_auth_spec.rb",
+      "line_number": 27,
+      "run_time": 0.056879423,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/member_auth_spec.rb[1:3:1]",
+      "description": "finds the member for a registered email",
+      "full_description": "Member.find_for_google finds the member for a registered email",
+      "status": "passed",
+      "file_path": "./spec/models/member_auth_spec.rb",
+      "line_number": 42,
+      "run_time": 0.03935489,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/member_auth_spec.rb[1:3:2]",
+      "description": "matches emails case-insensitively",
+      "full_description": "Member.find_for_google matches emails case-insensitively",
+      "status": "passed",
+      "file_path": "./spec/models/member_auth_spec.rb",
+      "line_number": 47,
+      "run_time": 0.027005987,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/member_auth_spec.rb[1:3:3]",
+      "description": "returns nil for an unregistered email",
+      "full_description": "Member.find_for_google returns nil for an unregistered email",
+      "status": "passed",
+      "file_path": "./spec/models/member_auth_spec.rb",
+      "line_number": 52,
+      "run_time": 0.033178639,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/member_auth_spec.rb[1:3:4]",
+      "description": "returns nil when Google sends no auth data or no email",
+      "full_description": "Member.find_for_google returns nil when Google sends no auth data or no email",
+      "status": "passed",
+      "file_path": "./spec/models/member_auth_spec.rb",
+      "line_number": 57,
+      "run_time": 0.027976506,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/member_auth_spec.rb[1:4:1]",
+      "description": "combines first and last name",
+      "full_description": "Member#full_name combines first and last name",
+      "status": "passed",
+      "file_path": "./spec/models/member_auth_spec.rb",
+      "line_number": 65,
+      "run_time": 0.007714739,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/seeds_spec.rb[1:1]",
+      "description": "creates the expected records and is idempotent",
+      "full_description": "Seed data creates the expected records and is idempotent",
+      "status": "passed",
+      "file_path": "./spec/models/seeds_spec.rb",
+      "line_number": 4,
+      "run_time": 0.473114489,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:1]",
+      "description": "creates an event with all six data items",
+      "full_description": "Admin event management creates an event with all six data items",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 22,
+      "run_time": 0.236928239,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:2]",
+      "description": "rejects an event with a missing name",
+      "full_description": "Admin event management rejects an event with a missing name",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 36,
+      "run_time": 0.420891131,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:3]",
+      "description": "shows a newly created event on the main events page",
+      "full_description": "Admin event management shows a newly created event on the main events page",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 47,
+      "run_time": 0.32155694,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:4]",
+      "description": "does not show an invalid event on the main events page",
+      "full_description": "Admin event management does not show an invalid event on the main events page",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 57,
+      "run_time": 0.227538696,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:5]",
+      "description": "allows an admin to submit event creation",
+      "full_description": "Admin event management allows an admin to submit event creation",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 67,
+      "run_time": 0.148387462,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:6]",
+      "description": "rejects non-admin event creation",
+      "full_description": "Admin event management rejects non-admin event creation",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 76,
+      "run_time": 0.084365569,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:7]",
+      "description": "updates all six event data items",
+      "full_description": "Admin event management updates all six event data items",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 86,
+      "run_time": 0.109476026,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:8]",
+      "description": "preserves an event when its update is invalid",
+      "full_description": "Admin event management preserves an event when its update is invalid",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 99,
+      "run_time": 0.129704188,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:9]",
+      "description": "shows updated event data on the main events page",
+      "full_description": "Admin event management shows updated event data on the main events page",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 112,
+      "run_time": 0.202522252,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:10]",
+      "description": "shows original event data after a rejected update",
+      "full_description": "Admin event management shows original event data after a rejected update",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 122,
+      "run_time": 0.244147918,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:11]",
+      "description": "allows an admin to submit an event update",
+      "full_description": "Admin event management allows an admin to submit an event update",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 133,
+      "run_time": 0.145342292,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:12]",
+      "description": "rejects non-admin event updates",
+      "full_description": "Admin event management rejects non-admin event updates",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 142,
+      "run_time": 0.128253811,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:13]",
+      "description": "deletes an event",
+      "full_description": "Admin event management deletes an event",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 152,
+      "run_time": 0.098166849,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:14]",
+      "description": "does not delete a nonexistent event",
+      "full_description": "Admin event management does not delete a nonexistent event",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 162,
+      "run_time": 0.882824859,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:15]",
+      "description": "allows an admin to submit event deletion",
+      "full_description": "Admin event management allows an admin to submit event deletion",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 172,
+      "run_time": 0.178784562,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:16]",
+      "description": "rejects non-admin event deletion",
+      "full_description": "Admin event management rejects non-admin event deletion",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 181,
+      "run_time": 0.169033575,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:17]",
+      "description": "renders a confirmation prompt for deletion",
+      "full_description": "Admin event management renders a confirmation prompt for deletion",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 191,
+      "run_time": 0.242413007,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:18]",
+      "description": "does not delete an event until the delete request is submitted",
+      "full_description": "Admin event management does not delete an event until the delete request is submitted",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 200,
+      "run_time": 0.199094334,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/roster_spec.rb[1:1:1]",
+      "description": "returns http success",
+      "full_description": "Admin::Rosters GET /admin/roster returns http success",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/roster_spec.rb",
+      "line_number": 8,
+      "run_time": 0.109951083,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/roster_spec.rb[1:1:2]",
+      "description": "displays all members",
+      "full_description": "Admin::Rosters GET /admin/roster displays all members",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/roster_spec.rb",
+      "line_number": 13,
+      "run_time": 0.075596102,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/roster_spec.rb[1:1:3]",
+      "description": "filters by name",
+      "full_description": "Admin::Rosters GET /admin/roster filters by name",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/roster_spec.rb",
+      "line_number": 19,
+      "run_time": 0.10047573,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/roster_spec.rb[1:1:4]",
+      "description": "filters by major",
+      "full_description": "Admin::Rosters GET /admin/roster filters by major",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/roster_spec.rb",
+      "line_number": 25,
+      "run_time": 0.104982879,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/roster_spec.rb[1:1:5]",
+      "description": "filters by classification",
+      "full_description": "Admin::Rosters GET /admin/roster filters by classification",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/roster_spec.rb",
+      "line_number": 31,
+      "run_time": 0.11238778,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/roster_spec.rb[1:1:6]",
+      "description": "filters by role",
+      "full_description": "Admin::Rosters GET /admin/roster filters by role",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/roster_spec.rb",
+      "line_number": 37,
+      "run_time": 0.07040727,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/events_spec.rb[1:1:1]",
+      "description": "returns http success",
+      "full_description": "Events GET /events/:id returns http success",
+      "status": "passed",
+      "file_path": "./spec/requests/events_spec.rb",
+      "line_number": 13,
+      "run_time": 0.094029145,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/events_spec.rb[1:1:2]",
+      "description": "displays the event name",
+      "full_description": "Events GET /events/:id displays the event name",
+      "status": "passed",
+      "file_path": "./spec/requests/events_spec.rb",
+      "line_number": 18,
+      "run_time": 0.073020088,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/events_spec.rb[1:1:3]",
+      "description": "returns 404 for a nonexistent event",
+      "full_description": "Events GET /events/:id returns 404 for a nonexistent event",
+      "status": "passed",
+      "file_path": "./spec/requests/events_spec.rb",
+      "line_number": 23,
+      "run_time": 0.027953103,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/events_spec.rb[1:1:4:1]",
+      "description": "displays the attendance table",
+      "full_description": "Events GET /events/:id when admin is logged in displays the attendance table",
+      "status": "pending",
+      "file_path": "./spec/requests/events_spec.rb",
+      "line_number": 30,
+      "run_time": 0.000026903,
+      "pending_message": "Temporarily skipped with xcontext"
+    },
+    {
+      "id": "./spec/requests/events_spec.rb[1:1:5:1]",
+      "description": "does not display the attendance table",
+      "full_description": "Events GET /events/:id when not logged in does not display the attendance table",
+      "status": "pending",
+      "file_path": "./spec/requests/events_spec.rb",
+      "line_number": 39,
+      "run_time": 0.000029903,
+      "pending_message": "Temporarily skipped with xcontext"
+    },
+    {
+      "id": "./spec/requests/pages_spec.rb[1:1:1]",
+      "description": "returns http success",
+      "full_description": "Pages GET /home returns http success",
+      "status": "passed",
+      "file_path": "./spec/requests/pages_spec.rb",
+      "line_number": 5,
+      "run_time": 0.058041165,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/sessions_spec.rb[1:1]",
+      "description": "signs the member out",
+      "full_description": "Sessions signs the member out",
+      "status": "passed",
+      "file_path": "./spec/requests/sessions_spec.rb",
+      "line_number": 8,
+      "run_time": 0.115939333,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/sessions_spec.rb[1:2]",
+      "description": "handles sign-out when nobody is signed in",
+      "full_description": "Sessions handles sign-out when nobody is signed in",
+      "status": "passed",
+      "file_path": "./spec/requests/sessions_spec.rb",
+      "line_number": 19,
+      "run_time": 0.032476811,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/sessions_spec.rb[1:3]",
+      "description": "redirects a signed-in member away from the login pages",
+      "full_description": "Sessions redirects a signed-in member away from the login pages",
+      "status": "passed",
+      "file_path": "./spec/requests/sessions_spec.rb",
+      "line_number": 26,
+      "run_time": 0.097280318,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/sessions_spec.rb[1:4]",
+      "description": "does not allow sign-out with GET",
+      "full_description": "Sessions does not allow sign-out with GET",
+      "status": "passed",
+      "file_path": "./spec/requests/sessions_spec.rb",
+      "line_number": 36,
+      "run_time": 0.331021727,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/sessions_spec.rb[1:5]",
+      "description": "clears the admin-portal flag when Google sign-in fails",
+      "full_description": "Sessions clears the admin-portal flag when Google sign-in fails",
+      "status": "passed",
+      "file_path": "./spec/requests/sessions_spec.rb",
+      "line_number": 43,
+      "run_time": 0.125850643,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us1_events_gui_spec.rb[1:1:1]",
+      "description": "shows the AIChE logo",
+      "full_description": "US-1 Events graphical interface AC-1.1: application shows AIChE logo on Events page shows the AIChE logo",
+      "status": "passed",
+      "file_path": "./spec/requests/us1_events_gui_spec.rb",
+      "line_number": 14,
+      "run_time": 0.069108933,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us1_events_gui_spec.rb[1:1:2]",
+      "description": "requires login",
+      "full_description": "US-1 Events graphical interface AC-1.1: application shows AIChE logo on Events page requires login",
+      "status": "passed",
+      "file_path": "./spec/requests/us1_events_gui_spec.rb",
+      "line_number": 23,
+      "run_time": 0.037858943,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us1_events_gui_spec.rb[1:2:1]",
+      "description": "shows date/time, location, and description first",
+      "full_description": "US-1 Events graphical interface AC-1.2: date/time, location, and description are clearly marked and seen first shows date/time, location, and description first",
+      "status": "passed",
+      "file_path": "./spec/requests/us1_events_gui_spec.rb",
+      "line_number": 34,
+      "run_time": 0.137467091,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us1_events_gui_spec.rb[1:2:2]",
+      "description": "shows a dash for missing fields",
+      "full_description": "US-1 Events graphical interface AC-1.2: date/time, location, and description are clearly marked and seen first shows a dash for missing fields",
+      "status": "passed",
+      "file_path": "./spec/requests/us1_events_gui_spec.rb",
+      "line_number": 44,
+      "run_time": 0.145715106,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us1_events_gui_spec.rb[1:3:1]",
+      "description": "shows 20 events per page",
+      "full_description": "US-1 Events graphical interface AC-1.3: able to show 20 events at a time shows 20 events per page",
+      "status": "passed",
+      "file_path": "./spec/requests/us1_events_gui_spec.rb",
+      "line_number": 59,
+      "run_time": 0.300980156,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us1_events_gui_spec.rb[1:3:2]",
+      "description": "handles invalid page numbers",
+      "full_description": "US-1 Events graphical interface AC-1.3: able to show 20 events at a time handles invalid page numbers",
+      "status": "passed",
+      "file_path": "./spec/requests/us1_events_gui_spec.rb",
+      "line_number": 69,
+      "run_time": 0.356971592,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us1_events_gui_spec.rb[1:4:1]",
+      "description": "sorts by event date",
+      "full_description": "US-1 Events graphical interface AC-1.4: able to organize events by date, type, and officer in charge sorts by event date",
+      "status": "passed",
+      "file_path": "./spec/requests/us1_events_gui_spec.rb",
+      "line_number": 89,
+      "run_time": 0.123046765,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us1_events_gui_spec.rb[1:4:2]",
+      "description": "sorts by type",
+      "full_description": "US-1 Events graphical interface AC-1.4: able to organize events by date, type, and officer in charge sorts by type",
+      "status": "passed",
+      "file_path": "./spec/requests/us1_events_gui_spec.rb",
+      "line_number": 96,
+      "run_time": 0.131938444,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us1_events_gui_spec.rb[1:4:3]",
+      "description": "filters by type and by officer in charge",
+      "full_description": "US-1 Events graphical interface AC-1.4: able to organize events by date, type, and officer in charge filters by type and by officer in charge",
+      "status": "passed",
+      "file_path": "./spec/requests/us1_events_gui_spec.rb",
+      "line_number": 103,
+      "run_time": 0.193409422,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us1_events_gui_spec.rb[1:4:4]",
+      "description": "explains when no events match",
+      "full_description": "US-1 Events graphical interface AC-1.4: able to organize events by date, type, and officer in charge explains when no events match",
+      "status": "passed",
+      "file_path": "./spec/requests/us1_events_gui_spec.rb",
+      "line_number": 114,
+      "run_time": 0.123767436,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us23_admin_login_spec.rb[1:1:1]",
+      "description": "links to the shared login page from the homepage, with no separate admin login",
+      "full_description": "US-23 Administrator login AC-23.1: from the homepage I can access the login portal links to the shared login page from the homepage, with no separate admin login",
+      "status": "passed",
+      "file_path": "./spec/requests/us23_admin_login_spec.rb",
+      "line_number": 14,
+      "run_time": 0.055839621,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us23_admin_login_spec.rb[1:1:2]",
+      "description": "tells administrators the shared login takes them to the admin dashboard",
+      "full_description": "US-23 Administrator login AC-23.1: from the homepage I can access the login portal tells administrators the shared login takes them to the admin dashboard",
+      "status": "passed",
+      "file_path": "./spec/requests/us23_admin_login_spec.rb",
+      "line_number": 22,
+      "run_time": 0.062604289,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us23_admin_login_spec.rb[1:1:3]",
+      "description": "skips the login page for an admin who is already signed in",
+      "full_description": "US-23 Administrator login AC-23.1: from the homepage I can access the login portal skips the login page for an admin who is already signed in",
+      "status": "passed",
+      "file_path": "./spec/requests/us23_admin_login_spec.rb",
+      "line_number": 30,
+      "run_time": 0.068665689,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us23_admin_login_spec.rb[1:2:1]",
+      "description": "redirects a President to the admin dashboard",
+      "full_description": "US-23 Administrator login AC-23.2: I enter unique credentials and, as an admin, am redirected to an admin page redirects a President to the admin dashboard",
+      "status": "passed",
+      "file_path": "./spec/requests/us23_admin_login_spec.rb",
+      "line_number": 40,
+      "run_time": 0.129224376,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us23_admin_login_spec.rb[1:2:2]",
+      "description": "redirects an Admin-role member to the admin dashboard",
+      "full_description": "US-23 Administrator login AC-23.2: I enter unique credentials and, as an admin, am redirected to an admin page redirects an Admin-role member to the admin dashboard",
+      "status": "passed",
+      "file_path": "./spec/requests/us23_admin_login_spec.rb",
+      "line_number": 51,
+      "run_time": 0.072281946,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us23_admin_login_spec.rb[1:2:3]",
+      "description": "sends an Officer to the member dashboard and blocks the admin dashboard",
+      "full_description": "US-23 Administrator login AC-23.2: I enter unique credentials and, as an admin, am redirected to an admin page sends an Officer to the member dashboard and blocks the admin dashboard",
+      "status": "passed",
+      "file_path": "./spec/requests/us23_admin_login_spec.rb",
+      "line_number": 61,
+      "run_time": 0.073687085,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us23_admin_login_spec.rb[1:2:4]",
+      "description": "sends a regular member to the member dashboard and blocks the admin dashboard",
+      "full_description": "US-23 Administrator login AC-23.2: I enter unique credentials and, as an admin, am redirected to an admin page sends a regular member to the member dashboard and blocks the admin dashboard",
+      "status": "passed",
+      "file_path": "./spec/requests/us23_admin_login_spec.rb",
+      "line_number": 72,
+      "run_time": 0.085879591,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us23_admin_login_spec.rb[1:2:5]",
+      "description": "rejects an unregistered Google account",
+      "full_description": "US-23 Administrator login AC-23.2: I enter unique credentials and, as an admin, am redirected to an admin page rejects an unregistered Google account",
+      "status": "passed",
+      "file_path": "./spec/requests/us23_admin_login_spec.rb",
+      "line_number": 84,
+      "run_time": 0.066571882,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us23_admin_login_spec.rb[1:2:6]",
+      "description": "requires login to view the admin dashboard",
+      "full_description": "US-23 Administrator login AC-23.2: I enter unique credentials and, as an admin, am redirected to an admin page requires login to view the admin dashboard",
+      "status": "passed",
+      "file_path": "./spec/requests/us23_admin_login_spec.rb",
+      "line_number": 93,
+      "run_time": 0.054548293,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us23_admin_login_spec.rb[1:3:1]",
+      "description": "signs an admin in from the direct admin login URL",
+      "full_description": "US-23 Administrator login Direct /admin/login URL (no longer linked from the UI, still handled by SessionsController) signs an admin in from the direct admin login URL",
+      "status": "passed",
+      "file_path": "./spec/requests/us23_admin_login_spec.rb",
+      "line_number": 102,
+      "run_time": 0.069239746,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us23_admin_login_spec.rb[1:3:2]",
+      "description": "refuses a non-admin at the direct admin login URL without logging them in",
+      "full_description": "US-23 Administrator login Direct /admin/login URL (no longer linked from the UI, still handled by SessionsController) refuses a non-admin at the direct admin login URL without logging them in",
+      "status": "passed",
+      "file_path": "./spec/requests/us23_admin_login_spec.rb",
+      "line_number": 110,
+      "run_time": 0.125129271,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us23_admin_login_spec.rb[1:4:1]",
+      "description": "shows the Manage events link and Add member / officer button",
+      "full_description": "US-23 Administrator login AC-23.3: from the admin page I can manage events and add members/officers shows the Manage events link and Add member / officer button",
+      "status": "passed",
+      "file_path": "./spec/requests/us23_admin_login_spec.rb",
+      "line_number": 125,
+      "run_time": 0.076211934,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us23_admin_login_spec.rb[1:4:2]",
+      "description": "disables the Add member / officer button until its feature exists",
+      "full_description": "US-23 Administrator login AC-23.3: from the admin page I can manage events and add members/officers disables the Add member / officer button until its feature exists",
+      "status": "passed",
+      "file_path": "./spec/requests/us23_admin_login_spec.rb",
+      "line_number": 133,
+      "run_time": 0.161303048,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us23_admin_login_spec.rb[1:4:3]",
+      "description": "shows admin navigation links",
+      "full_description": "US-23 Administrator login AC-23.3: from the admin page I can manage events and add members/officers shows admin navigation links",
+      "status": "passed",
+      "file_path": "./spec/requests/us23_admin_login_spec.rb",
+      "line_number": 141,
+      "run_time": 0.151268555,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us2_events_table_spec.rb[1:1:1]",
+      "description": "shows events in a scrolling table",
+      "full_description": "US-2 Scrolling events table AC-2.1: user can view all events without scrolling through an extremely long webpage shows events in a scrolling table",
+      "status": "passed",
+      "file_path": "./spec/requests/us2_events_table_spec.rb",
+      "line_number": 16,
+      "run_time": 0.127125669,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us2_events_table_spec.rb[1:1:2]",
+      "description": "never renders more than 20 rows",
+      "full_description": "US-2 Scrolling events table AC-2.1: user can view all events without scrolling through an extremely long webpage never renders more than 20 rows",
+      "status": "passed",
+      "file_path": "./spec/requests/us2_events_table_spec.rb",
+      "line_number": 25,
+      "run_time": 1.251728453,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us2_events_table_spec.rb[1:2:1]",
+      "description": "lists the newest event first",
+      "full_description": "US-2 Scrolling events table AC-2.2: events are sorted by date added, newest first lists the newest event first",
+      "status": "passed",
+      "file_path": "./spec/requests/us2_events_table_spec.rb",
+      "line_number": 40,
+      "run_time": 0.232226159,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us2_events_table_spec.rb[1:2:2]",
+      "description": "falls back to newest first for an unknown sort",
+      "full_description": "US-2 Scrolling events table AC-2.2: events are sorted by date added, newest first falls back to newest first for an unknown sort",
+      "status": "passed",
+      "file_path": "./spec/requests/us2_events_table_spec.rb",
+      "line_number": 47,
+      "run_time": 0.249289147,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us2_events_table_spec.rb[1:3:1]",
+      "description": "shows every event across the pages",
+      "full_description": "US-2 Scrolling events table AC-2.3: all events added by an officer are displayed accurately shows every event across the pages",
+      "status": "passed",
+      "file_path": "./spec/requests/us2_events_table_spec.rb",
+      "line_number": 57,
+      "run_time": 0.756619204,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us2_events_table_spec.rb[1:3:2]",
+      "description": "escapes HTML in event fields",
+      "full_description": "US-2 Scrolling events table AC-2.3: all events added by an officer are displayed accurately escapes HTML in event fields",
+      "status": "passed",
+      "file_path": "./spec/requests/us2_events_table_spec.rb",
+      "line_number": 70,
+      "run_time": 0.155533677,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us2_events_table_spec.rb[1:4:1]",
+      "description": "shows the event's details",
+      "full_description": "US-2 Scrolling events table AC-2.4: complete description of each event including Date & Time, Event, Location, and Description shows the event's details",
+      "status": "passed",
+      "file_path": "./spec/requests/us2_events_table_spec.rb",
+      "line_number": 80,
+      "run_time": 0.156833505,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us2_events_table_spec.rb[1:4:2]",
+      "description": "shows a long description in full",
+      "full_description": "US-2 Scrolling events table AC-2.4: complete description of each event including Date & Time, Event, Location, and Description shows a long description in full",
+      "status": "passed",
+      "file_path": "./spec/requests/us2_events_table_spec.rb",
+      "line_number": 89,
+      "run_time": 0.154732198,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us3_member_attendance_spec.rb[1:1:1]",
+      "description": "T-3.1.1 lists two attended events with accurate information, newest first",
+      "full_description": "US-3 Member attendance history AC-3.1: I can view a full list of everything I've been to T-3.1.1 lists two attended events with accurate information, newest first",
+      "status": "passed",
+      "file_path": "./spec/requests/us3_member_attendance_spec.rb",
+      "line_number": 24,
+      "run_time": 0.237091841,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us3_member_attendance_spec.rb[1:1:2]",
+      "description": "T-3.1.2 shows the count and each event's own check-in time",
+      "full_description": "US-3 Member attendance history AC-3.1: I can view a full list of everything I've been to T-3.1.2 shows the count and each event's own check-in time",
+      "status": "passed",
+      "file_path": "./spec/requests/us3_member_attendance_spec.rb",
+      "line_number": 39,
+      "run_time": 0.244332756,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us3_member_attendance_spec.rb[1:1:3]",
+      "description": "T-3.1.3 shows a zero count and the empty message when the member has no attendance",
+      "full_description": "US-3 Member attendance history AC-3.1: I can view a full list of everything I've been to T-3.1.3 shows a zero count and the empty message when the member has no attendance",
+      "status": "passed",
+      "file_path": "./spec/requests/us3_member_attendance_spec.rb",
+      "line_number": 51,
+      "run_time": 0.159619881,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us3_member_attendance_spec.rb[1:2:1]",
+      "description": "T-3.2.1 shows only the signed-in member's attendance",
+      "full_description": "US-3 Member attendance history AC-3.2: I cannot view another member's individual attendance (privacy) T-3.2.1 shows only the signed-in member's attendance",
+      "status": "passed",
+      "file_path": "./spec/requests/us3_member_attendance_spec.rb",
+      "line_number": 64,
+      "run_time": 0.367257909,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us3_member_attendance_spec.rb[1:2:2]",
+      "description": "T-3.2.2 updates the attendance history when a different member signs in",
+      "full_description": "US-3 Member attendance history AC-3.2: I cannot view another member's individual attendance (privacy) T-3.2.2 updates the attendance history when a different member signs in",
+      "status": "passed",
+      "file_path": "./spec/requests/us3_member_attendance_spec.rb",
+      "line_number": 78,
+      "run_time": 0.357574552,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us3_member_attendance_spec.rb[1:3:1]",
+      "description": "T-3.3.1 filters attended events inclusively by date and time",
+      "full_description": "US-3 Member attendance history AC-3.3: I can filter past events by Date & Time T-3.3.1 filters attended events inclusively by date and time",
+      "status": "passed",
+      "file_path": "./spec/requests/us3_member_attendance_spec.rb",
+      "line_number": 99,
+      "run_time": 0.233166334,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us3_member_attendance_spec.rb[1:3:2]",
+      "description": "T-3.3.2 shows no events for a range entirely in the future",
+      "full_description": "US-3 Member attendance history AC-3.3: I can filter past events by Date & Time T-3.3.2 shows no events for a range entirely in the future",
+      "status": "passed",
+      "file_path": "./spec/requests/us3_member_attendance_spec.rb",
+      "line_number": 116,
+      "run_time": 0.160650105,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us3_member_attendance_spec.rb[1:3:3]",
+      "description": "T-3.3.3 applies start-only and end-only time filters",
+      "full_description": "US-3 Member attendance history AC-3.3: I can filter past events by Date & Time T-3.3.3 applies start-only and end-only time filters",
+      "status": "passed",
+      "file_path": "./spec/requests/us3_member_attendance_spec.rb",
+      "line_number": 131,
+      "run_time": 0.328082827,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us3_member_attendance_spec.rb[1:3:4]",
+      "description": "T-3.3.4 shows no events when the start is after the end",
+      "full_description": "US-3 Member attendance history AC-3.3: I can filter past events by Date & Time T-3.3.4 shows no events when the start is after the end",
+      "status": "passed",
+      "file_path": "./spec/requests/us3_member_attendance_spec.rb",
+      "line_number": 149,
+      "run_time": 0.158768934,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us3_member_attendance_spec.rb[1:4:1]",
+      "description": "T-3.4.1 links to a page that displays the event's information",
+      "full_description": "US-3 Member attendance history AC-3.4: I can click an event in my history to see its information T-3.4.1 links to a page that displays the event's information",
+      "status": "passed",
+      "file_path": "./spec/requests/us3_member_attendance_spec.rb",
+      "line_number": 165,
+      "run_time": 0.256158788,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/admin/roster/index.html.erb_spec.rb[1:1]",
+      "description": "displays the roster heading",
+      "full_description": "admin/roster/index displays the roster heading",
+      "status": "passed",
+      "file_path": "./spec/views/admin/roster/index.html.erb_spec.rb",
+      "line_number": 9,
+      "run_time": 0.144344623,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/admin/roster/index.html.erb_spec.rb[1:2]",
+      "description": "displays member names",
+      "full_description": "admin/roster/index displays member names",
+      "status": "passed",
+      "file_path": "./spec/views/admin/roster/index.html.erb_spec.rb",
+      "line_number": 14,
+      "run_time": 0.090232603,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/admin/roster/index.html.erb_spec.rb[1:3]",
+      "description": "displays member emails",
+      "full_description": "admin/roster/index displays member emails",
+      "status": "passed",
+      "file_path": "./spec/views/admin/roster/index.html.erb_spec.rb",
+      "line_number": 20,
+      "run_time": 0.060242077,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/admin/roster/index.html.erb_spec.rb[1:4]",
+      "description": "displays member roles",
+      "full_description": "admin/roster/index displays member roles",
+      "status": "passed",
+      "file_path": "./spec/views/admin/roster/index.html.erb_spec.rb",
+      "line_number": 26,
+      "run_time": 0.065530858,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/admin/roster/index.html.erb_spec.rb[1:5]",
+      "description": "displays member majors",
+      "full_description": "admin/roster/index displays member majors",
+      "status": "passed",
+      "file_path": "./spec/views/admin/roster/index.html.erb_spec.rb",
+      "line_number": 32,
+      "run_time": 0.054070916,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/admin/roster/index.html.erb_spec.rb[1:6]",
+      "description": "displays member classifications",
+      "full_description": "admin/roster/index displays member classifications",
+      "status": "passed",
+      "file_path": "./spec/views/admin/roster/index.html.erb_spec.rb",
+      "line_number": 38,
+      "run_time": 0.059729931,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/admin/roster/index.html.erb_spec.rb[1:7]",
+      "description": "renders a filter form",
+      "full_description": "admin/roster/index renders a filter form",
+      "status": "passed",
+      "file_path": "./spec/views/admin/roster/index.html.erb_spec.rb",
+      "line_number": 44,
+      "run_time": 0.052764597,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/dashboards/show.html.erb_spec.rb[1:1]",
+      "description": "displays attendance count and event details in the specified columns",
+      "full_description": "dashboards/show displays attendance count and event details in the specified columns",
+      "status": "passed",
+      "file_path": "./spec/views/dashboards/show.html.erb_spec.rb",
+      "line_number": 34,
+      "run_time": 0.103274389,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/dashboards/show.html.erb_spec.rb[1:2]",
+      "description": "shows the newest attended event before older events",
+      "full_description": "dashboards/show shows the newest attended event before older events",
+      "status": "passed",
+      "file_path": "./spec/views/dashboards/show.html.erb_spec.rb",
+      "line_number": 45,
+      "run_time": 0.070588418,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/dashboards/show.html.erb_spec.rb[1:3]",
+      "description": "links each attended event to its event details page",
+      "full_description": "dashboards/show links each attended event to its event details page",
+      "status": "passed",
+      "file_path": "./spec/views/dashboards/show.html.erb_spec.rb",
+      "line_number": 51,
+      "run_time": 0.107787999,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/dashboards/show.html.erb_spec.rb[1:4]",
+      "description": "provides date and time range filters",
+      "full_description": "dashboards/show provides date and time range filters",
+      "status": "passed",
+      "file_path": "./spec/views/dashboards/show.html.erb_spec.rb",
+      "line_number": 58,
+      "run_time": 0.096085236,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/dashboards/show.html.erb_spec.rb[1:5]",
+      "description": "T-3.4.2 does not link an event that has no event page",
+      "full_description": "dashboards/show T-3.4.2 does not link an event that has no event page",
+      "status": "passed",
+      "file_path": "./spec/views/dashboards/show.html.erb_spec.rb",
+      "line_number": 68,
+      "run_time": 0.16708619,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/dashboards/show.html.erb_spec.rb[1:6:1]",
+      "description": "shows an empty attendance message and a zero count",
+      "full_description": "dashboards/show when the member has no attendance shows an empty attendance message and a zero count",
+      "status": "passed",
+      "file_path": "./spec/views/dashboards/show.html.erb_spec.rb",
+      "line_number": 84,
+      "run_time": 0.112231803,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/dashboards/show.html.erb_spec.rb[1:6:2]",
+      "description": "shows a filter-specific message when a time range is active",
+      "full_description": "dashboards/show when the member has no attendance shows a filter-specific message when a time range is active",
+      "status": "passed",
+      "file_path": "./spec/views/dashboards/show.html.erb_spec.rb",
+      "line_number": 91,
+      "run_time": 0.065708573,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/events/index.html.erb_spec.rb[1:1]",
+      "description": "add some examples to (or delete) /rails/spec/views/events/index.html.erb_spec.rb",
+      "full_description": "events/index.html.erb add some examples to (or delete) /rails/spec/views/events/index.html.erb_spec.rb",
+      "status": "pending",
+      "file_path": "./spec/views/events/index.html.erb_spec.rb",
+      "line_number": 4,
+      "run_time": 0.000010401,
+      "pending_message": "Not yet implemented"
+    },
+    {
+      "id": "./spec/views/events/show.html.erb_spec.rb[1:1]",
+      "description": "displays the event name",
+      "full_description": "events/show displays the event name",
+      "status": "passed",
+      "file_path": "./spec/views/events/show.html.erb_spec.rb",
+      "line_number": 17,
+      "run_time": 0.017893927,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/events/show.html.erb_spec.rb[1:2]",
+      "description": "displays the date and time",
+      "full_description": "events/show displays the date and time",
+      "status": "passed",
+      "file_path": "./spec/views/events/show.html.erb_spec.rb",
+      "line_number": 22,
+      "run_time": 0.020098127,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/events/show.html.erb_spec.rb[1:3]",
+      "description": "displays the location",
+      "full_description": "events/show displays the location",
+      "status": "passed",
+      "file_path": "./spec/views/events/show.html.erb_spec.rb",
+      "line_number": 27,
+      "run_time": 0.026155178,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/events/show.html.erb_spec.rb[1:4]",
+      "description": "displays the event type",
+      "full_description": "events/show displays the event type",
+      "status": "passed",
+      "file_path": "./spec/views/events/show.html.erb_spec.rb",
+      "line_number": 32,
+      "run_time": 0.030664887,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/events/show.html.erb_spec.rb[1:5]",
+      "description": "displays the description",
+      "full_description": "events/show displays the description",
+      "status": "passed",
+      "file_path": "./spec/views/events/show.html.erb_spec.rb",
+      "line_number": 37,
+      "run_time": 0.039344977,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/events/show.html.erb_spec.rb[1:6:1]",
+      "description": "needs to merge with OAuth",
+      "full_description": "events/show when current_user is an admin needs to merge with OAuth",
+      "status": "pending",
+      "file_path": "./spec/views/events/show.html.erb_spec.rb",
+      "line_number": 43,
+      "run_time": 0.000010801,
+      "pending_message": "Not yet implemented"
+    },
+    {
+      "id": "./spec/views/events/show.html.erb_spec.rb[1:6:2]",
+      "description": "displays the attendance table",
+      "full_description": "events/show when current_user is an admin displays the attendance table",
+      "status": "pending",
+      "file_path": "./spec/views/events/show.html.erb_spec.rb",
+      "line_number": 56,
+      "run_time": 0.000009901,
+      "pending_message": "Temporarily skipped with xcontext"
+    },
+    {
+      "id": "./spec/views/events/show.html.erb_spec.rb[1:7:1]",
+      "description": "needs to merge with OAuth",
+      "full_description": "events/show when current_user is not an admin needs to merge with OAuth",
+      "status": "pending",
+      "file_path": "./spec/views/events/show.html.erb_spec.rb",
+      "line_number": 66,
+      "run_time": 0.000006901,
+      "pending_message": "Not yet implemented"
+    },
+    {
+      "id": "./spec/views/events/show.html.erb_spec.rb[1:7:2]",
+      "description": "does not display the attendance table",
+      "full_description": "events/show when current_user is not an admin does not display the attendance table",
+      "status": "pending",
+      "file_path": "./spec/views/events/show.html.erb_spec.rb",
+      "line_number": 73,
+      "run_time": 0.000006201,
+      "pending_message": "Temporarily skipped with xcontext"
+    }
+  ],
+  "summary": {
+    "duration": 17.096799254,
+    "example_count": 122,
+    "failure_count": 0,
+    "pending_count": 9,
+    "errors_outside_of_examples_count": 1
+  },
+  "summary_line": "122 examples, 0 failures, 9 pending, 1 error occurred outside of examples"
+}
