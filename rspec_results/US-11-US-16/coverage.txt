@@ -1,0 +1,65 @@
+
+events/show
+[32m  T-20.1: displays the event name[0m
+[32m  T-20.1: displays the date and time label[0m
+[32m  T-20.1: displays the location[0m
+[32m  T-20.1: displays the event type[0m
+[32m  T-20.1: displays the description[0m
+  when current_member is an admin
+[32m    T-20.1: displays the attendance table[0m
+[32m    T-20.1: displays attendance count[0m
+[32m    T-16.1: displays remove button for each attendee[0m
+[32m    T-16.1: displays add attendee form[0m
+  when current_member is not an admin
+[32m    T-20.1: does not display the attendance table[0m
+
+Admin::Members
+  GET /new
+[32m    T-16.1: allows an admin to access the new member form[0m
+[32m    T-16.1: redirects a non-admin away from the new member form[0m
+  GET /edit
+[32m    T-16.1: allows an admin to access a member edit form[0m
+[32m    T-16.1: redirects a non-admin away from a member edit form[0m
+  POST /admin/members
+[32m    creates a member and assigns the Member role[0m
+[32m    renders the new form when member data is invalid[0m
+[32m    rejects a non-admin creating a member[0m
+  PATCH /admin/members/:id
+[32m    updates permitted member attributes without changing the role[0m
+[32m    renders the edit form when member data is invalid[0m
+[32m    rejects a non-admin updating a member[0m
+  DELETE /admin/members/:id
+[32m    deletes a member[0m
+[32m    rejects a non-admin deleting a member[0m
+
+Api::Attendance
+  POST /api/attendance
+[32m    T-10.1: accepts a form submission and returns 200[0m
+[32m    T-10.2/10.3: creates an attendance record for an existing member[0m
+[32m    T-11.1/11.2: creates a new member profile when no match is found[0m
+[32m    T-11.3: new member profile is accurately reflected in the database[0m
+[32m    T-11.4: auto-created profiles are flagged for officer review[0m
+[32m    returns 404 for a nonexistent event[0m
+[32m    returns 401 for a missing API key[0m
+[32m    returns 401 for an incorrect API key[0m
+[32m    returns 422 for invalid member data[0m
+
+Attendances
+  POST /events/:event_id/attendances
+[32m    T-16.1: adds existing member to attendance[0m
+[32m    T-16.1: does not add duplicate attendance for same member and event[0m
+[32m    T-16.2: attendance immediately updates after being added[0m
+[32m    T-16.3/T-11.2: creates a new member profile when no match found[0m
+  DELETE /attendances/:id
+[32m    T-16.1: allows an admin to remove an attendee for an event[0m
+[32m    T-16.1: does not allow a non-admin to remove an attendee[0m
+
+Finished in 3.97 seconds (files took 4.01 seconds to load)
+[32m37 examples, 0 failures[0m
+
+
+SimpleCov (2026-10-13T03:27:48.334+00:00)
+Line coverage: 62 / 63 (98.41%)
+  app/controllers/admin/members_controller.rb     23 / 23   (100.0%)
+  app/controllers/api/attendance_controller.rb    19 / 19   (100.0%)
+  app/controllers/attendances_controller.rb       20 / 21   (95.23%)  missed lines: 33
