@@ -2,6 +2,7 @@ module Admin
      # Lets admins grant or revoke admin status when new officers are elected.
      # Admin::BaseController already blocks anyone who isn't an admin (AC-12.4).
      class PrivilegesController < BaseController
+          before_action :require_president
           GRANTED_ROLE = "Admin".freeze
           REVOKED_ROLE = "Member".freeze
 

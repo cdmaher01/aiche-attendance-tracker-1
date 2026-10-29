@@ -46,4 +46,11 @@ module Authentication
 
             redirect_to dashboard_path, alert: "That page is only available to administrators."
        end
+
+       def require_president
+            return require_login unless member_signed_in?
+            return if current_member.role == President
+
+            redirect_to dashboard_path, alert: "That page is only available to the President."
+       end
 end
