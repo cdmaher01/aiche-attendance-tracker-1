@@ -3,7 +3,7 @@ require "rails_helper"
 RSpec.describe "dashboards/show", type: :view do
   let(:member) { Member.create!(first_name: "Ada", last_name: "Lovelace",
                                 email: "ada@example.com", role: "Member") }
-  let(:event_type) { EventType.create!(event_type: "General Meeting") }
+  let(:event_type) { EventType.find_or_create_by!(event_type: "General Meeting") }
   let(:older_event) do
     Event.create!(event_name: "Older Event",
                   event_time: Time.zone.parse("2025-03-10 18:00"),
@@ -55,11 +55,16 @@ RSpec.describe "dashboards/show", type: :view do
     expect(rendered).to have_link("Older Event", href: event_path(older_event))
   end
 
-  it "provides date and time range filters" do
+  it "provides date-only range filters and help text" do
     render
 
-    expect(rendered).to have_field("start_at", type: "datetime-local")
-    expect(rendered).to have_field("end_at", type: "datetime-local")
+    expect(rendered).to include("Filter Events:", "Occurring After", "Occurring Before")
+    expect(rendered).to have_field("start_at", type: "date")
+    expect(rendered).to have_field("end_at", type: "date")
+    expect(rendered).not_to have_css('input[type="datetime-local"]')
+    expect(rendered).to have_css('[role="tooltip"]',
+                                 text: "Set an after date to find events occurring " \
+                                       "on or after that date")
     expect(rendered).to have_button("Apply", class: "button button--small")
     expect(rendered).to have_link("Clear", href: dashboard_path)
   end
@@ -88,8 +93,8 @@ RSpec.describe "dashboards/show", type: :view do
       expect(rendered).to include("No attendance recorded yet. Check in at your next event!")
     end
 
-    it "shows a filter-specific message when a time range is active" do
-      assign(:start_at, "2025-05-01T00:00")
+    it "shows a filter-specific message when a date range is active" do
+      assign(:start_at, "2025-05-01")
 
       render
 

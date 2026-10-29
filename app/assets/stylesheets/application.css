@@ -23,6 +23,16 @@ body { font-family: system-ui, sans-serif; margin: 0; color: #222; }
 .button--small { padding: .3rem .6rem; }
 .button:disabled { opacity: .5; cursor: not-allowed; }
 .muted { color: var(--muted); }
+.attendance-filters { display: grid; gap: .5rem; margin-bottom: 1rem; }
+.attendance-filters__heading { display: flex; align-items: center; gap: .35rem; font-weight: 600; }
+.attendance-filters__controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .75rem; }
+.attendance-filters__controls label { display: flex; flex-direction: column; gap: .25rem; font-size: .875rem; }
+.attendance-filters__controls input { font: inherit; padding: .3rem; }
+.tooltip { position: relative; }
+.tooltip__trigger { display: inline-flex; align-items: center; justify-content: center; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: var(--brand); color: #fff; cursor: help; font-size: .75rem; }
+.tooltip__trigger:focus-visible { outline: 2px solid #222; outline-offset: 2px; }
+.tooltip__content { position: absolute; z-index: 2; top: calc(100% + .35rem); left: 0; display: none; width: 18rem; padding: .5rem; border-radius: 4px; background: #222; color: #fff; font-size: .8rem; font-weight: 400; line-height: 1.35; }
+.tooltip:hover .tooltip__content, .tooltip:focus-within .tooltip__content { display: block; }
 .flash { padding: .6rem 1rem; border-radius: 6px; margin-bottom: 1rem; }
 .flash--notice { background: #e8f5e9; }
 .flash--alert { background: #fdecea; }

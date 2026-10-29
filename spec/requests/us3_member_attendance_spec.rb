@@ -94,21 +94,23 @@ RSpec.describe "US-3 Member attendance history", type: :request do
     end
   end
 
-  describe "AC-3.3: I can filter past events by Date & Time" do
-    # T-3.3.1 (sunny): Only events inside the date & time range (inclusive) are listed.
-    it "T-3.3.1 filters attended events inclusively by date and time" do
-      before_range = create_event("Before Range", time: Time.zone.local(2025, 3, 10, 17, 59))
-      in_range = create_event("In Range", time: Time.zone.local(2025, 3, 10, 18))
-      after_range = create_event("After Range", time: Time.zone.local(2025, 3, 10, 18, 1))
-      [ before_range, in_range, after_range ].each do |event|
-        record_attendance(member, event, time: Time.zone.local(2025, 3, 10, 17, 30))
+  describe "AC-3.3: I can filter past events by date" do
+    # T-3.3.1 (sunny): Only events inside the inclusive whole-day range are listed.
+    it "T-3.3.1 filters attended events inclusively by date" do
+      before_range = create_event("Before Range", time: Time.zone.local(2025, 3, 9, 23, 59))
+      start_of_range = create_event("Start of Range", time: Time.zone.local(2025, 3, 10, 0, 0))
+      end_of_range = create_event("End of Range", time: Time.zone.local(2025, 3, 10, 23, 59, 59))
+      after_range = create_event("After Range", time: Time.zone.local(2025, 3, 11, 0, 0))
+      [ before_range, start_of_range, end_of_range, after_range ].each do |event|
+        record_attendance(member, event, time: event.event_time - 15.minutes)
       end
       sign_in_as(member)
 
-      get dashboard_path, params: { start_at: "2025-03-10T18:00", end_at: "2025-03-10T18:00" }
+      get dashboard_path, params: { start_at: "2025-03-10", end_at: "2025-03-10" }
 
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include("Showing 1 attendance record", "In Range")
+      expect(response.body).to include("Showing 2 attendance records",
+                                       "Start of Range", "End of Range")
       expect(response.body).not_to include("Before Range", "After Range")
     end
 
@@ -118,7 +120,7 @@ RSpec.describe "US-3 Member attendance history", type: :request do
       record_attendance(member, event, time: Time.zone.local(2025, 3, 10, 17, 30))
       sign_in_as(member)
 
-      get dashboard_path, params: { start_at: "2099-01-01T00:00", end_at: "2099-12-31T23:59" }
+      get dashboard_path, params: { start_at: "2099-01-01", end_at: "2099-12-31" }
 
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("Showing 0 attendance records",
@@ -128,7 +130,7 @@ RSpec.describe "US-3 Member attendance history", type: :request do
     end
 
     # T-3.3.3 (sunny, extra edge case): A start-only filter and an end-only filter each apply on their own.
-    it "T-3.3.3 applies start-only and end-only time filters" do
+    it "T-3.3.3 applies start-only and end-only date filters" do
       earlier_event = create_event("Earlier Meeting", time: Time.zone.local(2025, 3, 10, 18))
       later_event = create_event("Later Meeting", time: Time.zone.local(2025, 4, 10, 18))
       [ earlier_event, later_event ].each do |event|
@@ -136,22 +138,22 @@ RSpec.describe "US-3 Member attendance history", type: :request do
       end
       sign_in_as(member)
 
-      get dashboard_path, params: { start_at: "2025-04-01T00:00" }
+      get dashboard_path, params: { start_at: "2025-04-01" }
       expect(response.body).to include("Later Meeting")
       expect(response.body).not_to include("Earlier Meeting")
 
-      get dashboard_path, params: { end_at: "2025-03-31T23:59" }
+      get dashboard_path, params: { end_at: "2025-03-31" }
       expect(response.body).to include("Earlier Meeting")
       expect(response.body).not_to include("Later Meeting")
     end
 
-    # T-3.3.4 (rainy, extra edge case): A start time after the end time matches nothing.
+    # T-3.3.4 (rainy, extra edge case): A start date after the end date matches nothing.
     it "T-3.3.4 shows no events when the start is after the end" do
       event = create_event("Past Meeting", time: Time.zone.local(2025, 3, 10, 18))
       record_attendance(member, event, time: Time.zone.local(2025, 3, 10, 17, 30))
       sign_in_as(member)
 
-      get dashboard_path, params: { start_at: "2025-04-01T00:00", end_at: "2025-03-01T00:00" }
+      get dashboard_path, params: { start_at: "2025-04-01", end_at: "2025-03-01" }
 
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("Showing 0 attendance records",
