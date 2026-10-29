@@ -8,7 +8,7 @@
                          "status":  "pending",
                          "file_path":  "./spec/helpers/admin/members_helper_spec.rb",
                          "line_number":  14,
-                         "run_time":  0.000023401,
+                         "run_time":  0.000015901,
                          "pending_message":  "Not yet implemented"
                      },
                      {
@@ -18,7 +18,7 @@
                          "status":  "pending",
                          "file_path":  "./spec/helpers/admin/roster_helper_spec.rb",
                          "line_number":  14,
-                         "run_time":  0.000007601,
+                         "run_time":  0.0000052,
                          "pending_message":  "Not yet implemented"
                      },
                      {
@@ -28,7 +28,7 @@
                          "status":  "pending",
                          "file_path":  "./spec/helpers/api/attendance_helper_spec.rb",
                          "line_number":  14,
-                         "run_time":  0.0000037,
+                         "run_time":  0.0000026,
                          "pending_message":  "Not yet implemented"
                      },
                      {
@@ -38,7 +38,7 @@
                          "status":  "pending",
                          "file_path":  "./spec/helpers/attendances_helper_spec.rb",
                          "line_number":  14,
-                         "run_time":  0.0000045,
+                         "run_time":  0.0000053,
                          "pending_message":  "Not yet implemented"
                      },
                      {
@@ -48,7 +48,7 @@
                          "status":  "pending",
                          "file_path":  "./spec/helpers/events_helper_spec.rb",
                          "line_number":  14,
-                         "run_time":  0.0000041,
+                         "run_time":  0.000010601,
                          "pending_message":  "Not yet implemented"
                      },
                      {
@@ -58,7 +58,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/models/core_models_spec.rb",
                          "line_number":  13,
-                         "run_time":  0.061311784,
+                         "run_time":  0.032464608,
                          "pending_message":  null
                      },
                      {
@@ -68,7 +68,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/models/core_models_spec.rb",
                          "line_number":  19,
-                         "run_time":  0.252311971,
+                         "run_time":  0.130656249,
                          "pending_message":  null
                      },
                      {
@@ -78,7 +78,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/models/core_models_spec.rb",
                          "line_number":  29,
-                         "run_time":  0.115027999,
+                         "run_time":  0.069507258,
                          "pending_message":  null
                      },
                      {
@@ -88,7 +88,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/models/core_models_spec.rb",
                          "line_number":  39,
-                         "run_time":  0.064097155,
+                         "run_time":  0.034848734,
                          "pending_message":  null
                      },
                      {
@@ -98,7 +98,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/models/core_models_spec.rb",
                          "line_number":  47,
-                         "run_time":  0.073854758,
+                         "run_time":  0.037687183,
                          "pending_message":  null
                      },
                      {
@@ -108,7 +108,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/models/core_models_spec.rb",
                          "line_number":  58,
-                         "run_time":  0.085638485,
+                         "run_time":  0.039669388,
                          "pending_message":  null
                      },
                      {
@@ -118,7 +118,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/models/core_models_spec.rb",
                          "line_number":  65,
-                         "run_time":  0.087420395,
+                         "run_time":  0.041701395,
                          "pending_message":  null
                      },
                      {
@@ -128,7 +128,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/models/event_spec.rb",
                          "line_number":  11,
-                         "run_time":  0.06708404,
+                         "run_time":  0.062691199,
                          "pending_message":  null
                      },
                      {
@@ -138,7 +138,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/models/event_spec.rb",
                          "line_number":  19,
-                         "run_time":  0.05152918,
+                         "run_time":  0.021232518,
                          "pending_message":  null
                      },
                      {
@@ -148,7 +148,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/models/member_auth_spec.rb",
                          "line_number":  8,
-                         "run_time":  0.045977238,
+                         "run_time":  0.043071767,
                          "pending_message":  null
                      },
                      {
@@ -158,7 +158,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/models/member_auth_spec.rb",
                          "line_number":  13,
-                         "run_time":  0.066086778,
+                         "run_time":  0.031983683,
                          "pending_message":  null
                      },
                      {
@@ -168,7 +168,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/models/member_auth_spec.rb",
                          "line_number":  21,
-                         "run_time":  0.046689982,
+                         "run_time":  0.024627796,
                          "pending_message":  null
                      },
                      {
@@ -178,7 +178,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/models/member_auth_spec.rb",
                          "line_number":  28,
-                         "run_time":  0.057321537,
+                         "run_time":  0.026534497,
                          "pending_message":  null
                      },
                      {
@@ -188,7 +188,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/models/member_auth_spec.rb",
                          "line_number":  43,
-                         "run_time":  0.053124179,
+                         "run_time":  0.023146818,
                          "pending_message":  null
                      },
                      {
@@ -198,7 +198,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/models/member_auth_spec.rb",
                          "line_number":  48,
-                         "run_time":  0.056795405,
+                         "run_time":  0.025871462,
                          "pending_message":  null
                      },
                      {
@@ -208,7 +208,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/models/member_auth_spec.rb",
                          "line_number":  53,
-                         "run_time":  0.057020219,
+                         "run_time":  0.023710948,
                          "pending_message":  null
                      },
                      {
@@ -218,7 +218,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/models/member_auth_spec.rb",
                          "line_number":  58,
-                         "run_time":  0.057395242,
+                         "run_time":  0.019885146,
                          "pending_message":  null
                      },
                      {
@@ -228,7 +228,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/models/member_auth_spec.rb",
                          "line_number":  66,
-                         "run_time":  0.014004465,
+                         "run_time":  0.004485136,
                          "pending_message":  null
                      },
                      {
@@ -238,7 +238,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/models/seeds_spec.rb",
                          "line_number":  4,
-                         "run_time":  0.895081239,
+                         "run_time":  0.38326967,
                          "pending_message":  null
                      },
                      {
@@ -248,7 +248,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/events_spec.rb",
                          "line_number":  24,
-                         "run_time":  0.379801239,
+                         "run_time":  0.205597621,
                          "pending_message":  null
                      },
                      {
@@ -258,7 +258,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/events_spec.rb",
                          "line_number":  38,
-                         "run_time":  0.484255285,
+                         "run_time":  0.228928048,
                          "pending_message":  null
                      },
                      {
@@ -268,7 +268,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/events_spec.rb",
                          "line_number":  49,
-                         "run_time":  0.355631047,
+                         "run_time":  0.141432543,
                          "pending_message":  null
                      },
                      {
@@ -278,7 +278,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/events_spec.rb",
                          "line_number":  60,
-                         "run_time":  0.311838145,
+                         "run_time":  0.122775362,
                          "pending_message":  null
                      },
                      {
@@ -288,7 +288,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/events_spec.rb",
                          "line_number":  70,
-                         "run_time":  0.215111375,
+                         "run_time":  0.089967435,
                          "pending_message":  null
                      },
                      {
@@ -298,7 +298,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/events_spec.rb",
                          "line_number":  79,
-                         "run_time":  0.171293771,
+                         "run_time":  0.081496089,
                          "pending_message":  null
                      },
                      {
@@ -308,7 +308,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/events_spec.rb",
                          "line_number":  89,
-                         "run_time":  0.218842906,
+                         "run_time":  0.100383083,
                          "pending_message":  null
                      },
                      {
@@ -318,7 +318,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/events_spec.rb",
                          "line_number":  103,
-                         "run_time":  0.268991201,
+                         "run_time":  0.136338075,
                          "pending_message":  null
                      },
                      {
@@ -328,7 +328,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/events_spec.rb",
                          "line_number":  116,
-                         "run_time":  0.305599059,
+                         "run_time":  0.1368172,
                          "pending_message":  null
                      },
                      {
@@ -338,7 +338,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/events_spec.rb",
                          "line_number":  128,
-                         "run_time":  0.299365175,
+                         "run_time":  0.123261687,
                          "pending_message":  null
                      },
                      {
@@ -348,7 +348,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/events_spec.rb",
                          "line_number":  139,
-                         "run_time":  0.190601363,
+                         "run_time":  0.084580151,
                          "pending_message":  null
                      },
                      {
@@ -358,7 +358,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/events_spec.rb",
                          "line_number":  148,
-                         "run_time":  0.164226735,
+                         "run_time":  0.071596868,
                          "pending_message":  null
                      },
                      {
@@ -368,7 +368,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/events_spec.rb",
                          "line_number":  159,
-                         "run_time":  0.186523411,
+                         "run_time":  0.0760049,
                          "pending_message":  null
                      },
                      {
@@ -378,7 +378,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/events_spec.rb",
                          "line_number":  169,
-                         "run_time":  0.719906534,
+                         "run_time":  0.377460865,
                          "pending_message":  null
                      },
                      {
@@ -388,7 +388,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/events_spec.rb",
                          "line_number":  179,
-                         "run_time":  0.18024748299999999,
+                         "run_time":  0.084153529,
                          "pending_message":  null
                      },
                      {
@@ -398,7 +398,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/events_spec.rb",
                          "line_number":  188,
-                         "run_time":  0.168926924,
+                         "run_time":  0.068726417,
                          "pending_message":  null
                      },
                      {
@@ -408,7 +408,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/events_spec.rb",
                          "line_number":  198,
-                         "run_time":  0.244883715,
+                         "run_time":  0.088941781,
                          "pending_message":  null
                      },
                      {
@@ -418,7 +418,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/events_spec.rb",
                          "line_number":  207,
-                         "run_time":  0.230660362,
+                         "run_time":  0.090429659,
                          "pending_message":  null
                      },
                      {
@@ -428,7 +428,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/members_spec.rb",
                          "line_number":  20,
-                         "run_time":  0.207165287,
+                         "run_time":  0.082333133,
                          "pending_message":  null
                      },
                      {
@@ -438,7 +438,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/members_spec.rb",
                          "line_number":  28,
-                         "run_time":  0.137948947,
+                         "run_time":  0.054384262,
                          "pending_message":  null
                      },
                      {
@@ -448,7 +448,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/members_spec.rb",
                          "line_number":  39,
-                         "run_time":  0.189237486,
+                         "run_time":  0.072625522,
                          "pending_message":  null
                      },
                      {
@@ -458,7 +458,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/members_spec.rb",
                          "line_number":  47,
-                         "run_time":  0.141103259,
+                         "run_time":  0.053183799,
                          "pending_message":  null
                      },
                      {
@@ -468,7 +468,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/members_spec.rb",
                          "line_number":  58,
-                         "run_time":  0.174016164,
+                         "run_time":  0.081237175,
                          "pending_message":  null
                      },
                      {
@@ -478,7 +478,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/members_spec.rb",
                          "line_number":  71,
-                         "run_time":  0.173670942,
+                         "run_time":  0.066352492,
                          "pending_message":  null
                      },
                      {
@@ -488,7 +488,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/members_spec.rb",
                          "line_number":  82,
-                         "run_time":  0.152842445,
+                         "run_time":  0.060976409,
                          "pending_message":  null
                      },
                      {
@@ -498,7 +498,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/members_spec.rb",
                          "line_number":  94,
-                         "run_time":  0.174754015,
+                         "run_time":  0.065070524,
                          "pending_message":  null
                      },
                      {
@@ -508,7 +508,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/members_spec.rb",
                          "line_number":  109,
-                         "run_time":  0.183155078,
+                         "run_time":  0.071123943,
                          "pending_message":  null
                      },
                      {
@@ -518,7 +518,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/members_spec.rb",
                          "line_number":  120,
-                         "run_time":  0.13680647,
+                         "run_time":  0.05947143,
                          "pending_message":  null
                      },
                      {
@@ -528,7 +528,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/members_spec.rb",
                          "line_number":  132,
-                         "run_time":  0.155359514,
+                         "run_time":  0.061221622,
                          "pending_message":  null
                      },
                      {
@@ -538,7 +538,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/members_spec.rb",
                          "line_number":  143,
-                         "run_time":  0.14395295,
+                         "run_time":  0.058791294,
                          "pending_message":  null
                      },
                      {
@@ -548,7 +548,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/roster_spec.rb",
                          "line_number":  22,
-                         "run_time":  0.389216491,
+                         "run_time":  0.141576251,
                          "pending_message":  null
                      },
                      {
@@ -558,7 +558,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/roster_spec.rb",
                          "line_number":  27,
-                         "run_time":  0.27031242,
+                         "run_time":  0.109523364,
                          "pending_message":  null
                      },
                      {
@@ -568,7 +568,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/roster_spec.rb",
                          "line_number":  33,
-                         "run_time":  0.25046609,
+                         "run_time":  0.097271219,
                          "pending_message":  null
                      },
                      {
@@ -578,7 +578,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/roster_spec.rb",
                          "line_number":  41,
-                         "run_time":  0.255858751,
+                         "run_time":  0.101385436,
                          "pending_message":  null
                      },
                      {
@@ -588,7 +588,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/roster_spec.rb",
                          "line_number":  47,
-                         "run_time":  0.275568472,
+                         "run_time":  0.102711805,
                          "pending_message":  null
                      },
                      {
@@ -598,7 +598,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/roster_spec.rb",
                          "line_number":  53,
-                         "run_time":  0.259617903,
+                         "run_time":  0.108991036,
                          "pending_message":  null
                      },
                      {
@@ -608,7 +608,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/roster_spec.rb",
                          "line_number":  59,
-                         "run_time":  0.396334368,
+                         "run_time":  0.134750592,
                          "pending_message":  null
                      },
                      {
@@ -618,7 +618,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/roster_spec.rb",
                          "line_number":  65,
-                         "run_time":  0.412691565,
+                         "run_time":  0.134379172,
                          "pending_message":  null
                      },
                      {
@@ -628,7 +628,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/roster_spec.rb",
                          "line_number":  70,
-                         "run_time":  0.345093132,
+                         "run_time":  0.130619674,
                          "pending_message":  null
                      },
                      {
@@ -638,7 +638,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/roster_spec.rb",
                          "line_number":  75,
-                         "run_time":  0.301167588,
+                         "run_time":  0.120232134,
                          "pending_message":  null
                      },
                      {
@@ -648,7 +648,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/roster_spec.rb",
                          "line_number":  81,
-                         "run_time":  0.307404106,
+                         "run_time":  0.122895705,
                          "pending_message":  null
                      },
                      {
@@ -658,7 +658,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/roster_spec.rb",
                          "line_number":  94,
-                         "run_time":  0.276653345,
+                         "run_time":  0.106630531,
                          "pending_message":  null
                      },
                      {
@@ -668,7 +668,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/admin/roster_spec.rb",
                          "line_number":  102,
-                         "run_time":  0.124424341,
+                         "run_time":  0.048469005,
                          "pending_message":  null
                      },
                      {
@@ -678,7 +678,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/api/attendance_spec.rb",
                          "line_number":  41,
-                         "run_time":  0.143344708,
+                         "run_time":  0.055961608,
                          "pending_message":  null
                      },
                      {
@@ -688,7 +688,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/api/attendance_spec.rb",
                          "line_number":  47,
-                         "run_time":  0.126994413,
+                         "run_time":  0.050196198,
                          "pending_message":  null
                      },
                      {
@@ -698,7 +698,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/api/attendance_spec.rb",
                          "line_number":  54,
-                         "run_time":  0.147854411,
+                         "run_time":  0.049375254,
                          "pending_message":  null
                      },
                      {
@@ -708,7 +708,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/api/attendance_spec.rb",
                          "line_number":  64,
-                         "run_time":  0.140932147,
+                         "run_time":  0.04817659,
                          "pending_message":  null
                      },
                      {
@@ -718,7 +718,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/api/attendance_spec.rb",
                          "line_number":  78,
-                         "run_time":  0.132408375,
+                         "run_time":  0.04670261,
                          "pending_message":  null
                      },
                      {
@@ -728,7 +728,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/api/attendance_spec.rb",
                          "line_number":  86,
-                         "run_time":  0.087812511,
+                         "run_time":  0.035826226,
                          "pending_message":  null
                      },
                      {
@@ -738,7 +738,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/api/attendance_spec.rb",
                          "line_number":  93,
-                         "run_time":  0.082127483,
+                         "run_time":  0.030584243,
                          "pending_message":  null
                      },
                      {
@@ -748,7 +748,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/api/attendance_spec.rb",
                          "line_number":  100,
-                         "run_time":  0.083101049,
+                         "run_time":  0.028576236,
                          "pending_message":  null
                      },
                      {
@@ -758,7 +758,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/api/attendance_spec.rb",
                          "line_number":  107,
-                         "run_time":  0.110058282,
+                         "run_time":  0.042692995,
                          "pending_message":  null
                      },
                      {
@@ -768,7 +768,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/attendances_spec.rb",
                          "line_number":  23,
-                         "run_time":  0.212199826,
+                         "run_time":  0.078392014,
                          "pending_message":  null
                      },
                      {
@@ -778,7 +778,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/attendances_spec.rb",
                          "line_number":  31,
-                         "run_time":  0.189288068,
+                         "run_time":  0.075971884,
                          "pending_message":  null
                      },
                      {
@@ -788,7 +788,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/attendances_spec.rb",
                          "line_number":  41,
-                         "run_time":  0.19152982,
+                         "run_time":  0.078710931,
                          "pending_message":  null
                      },
                      {
@@ -798,7 +798,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/attendances_spec.rb",
                          "line_number":  47,
-                         "run_time":  0.194918351,
+                         "run_time":  0.069158617,
                          "pending_message":  null
                      },
                      {
@@ -808,7 +808,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/attendances_spec.rb",
                          "line_number":  61,
-                         "run_time":  0.196756575,
+                         "run_time":  0.070519291,
                          "pending_message":  null
                      },
                      {
@@ -818,7 +818,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/attendances_spec.rb",
                          "line_number":  72,
-                         "run_time":  0.206795258,
+                         "run_time":  0.083192472,
                          "pending_message":  null
                      },
                      {
@@ -828,7 +828,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/events_spec.rb",
                          "line_number":  24,
-                         "run_time":  0.240174228,
+                         "run_time":  0.086099928,
                          "pending_message":  null
                      },
                      {
@@ -838,7 +838,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/events_spec.rb",
                          "line_number":  29,
-                         "run_time":  0.219000987,
+                         "run_time":  0.090713276,
                          "pending_message":  null
                      },
                      {
@@ -848,7 +848,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/events_spec.rb",
                          "line_number":  34,
-                         "run_time":  0.220475088,
+                         "run_time":  0.080564631,
                          "pending_message":  null
                      },
                      {
@@ -858,7 +858,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/events_spec.rb",
                          "line_number":  39,
-                         "run_time":  0.222882151,
+                         "run_time":  0.093428622,
                          "pending_message":  null
                      },
                      {
@@ -868,7 +868,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/events_spec.rb",
                          "line_number":  44,
-                         "run_time":  0.223255377,
+                         "run_time":  0.088906478,
                          "pending_message":  null
                      },
                      {
@@ -878,7 +878,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/events_spec.rb",
                          "line_number":  49,
-                         "run_time":  0.25022401,
+                         "run_time":  0.088573461,
                          "pending_message":  null
                      },
                      {
@@ -888,7 +888,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/events_spec.rb",
                          "line_number":  54,
-                         "run_time":  0.161432274,
+                         "run_time":  0.06064816,
                          "pending_message":  null
                      },
                      {
@@ -898,7 +898,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/events_spec.rb",
                          "line_number":  59,
-                         "run_time":  0.227217246,
+                         "run_time":  0.08874137,
                          "pending_message":  null
                      },
                      {
@@ -908,7 +908,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/events_spec.rb",
                          "line_number":  72,
-                         "run_time":  0.295447385,
+                         "run_time":  0.10435241,
                          "pending_message":  null
                      },
                      {
@@ -918,7 +918,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/pages_spec.rb",
                          "line_number":  5,
-                         "run_time":  0.073663308,
+                         "run_time":  0.029980312,
                          "pending_message":  null
                      },
                      {
@@ -928,7 +928,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/sessions_spec.rb",
                          "line_number":  8,
-                         "run_time":  0.107920737,
+                         "run_time":  0.04500692,
                          "pending_message":  null
                      },
                      {
@@ -938,7 +938,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/sessions_spec.rb",
                          "line_number":  19,
-                         "run_time":  0.059307231,
+                         "run_time":  0.017904163,
                          "pending_message":  null
                      },
                      {
@@ -948,7 +948,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/sessions_spec.rb",
                          "line_number":  26,
-                         "run_time":  0.144133698,
+                         "run_time":  0.057826809,
                          "pending_message":  null
                      },
                      {
@@ -958,7 +958,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/sessions_spec.rb",
                          "line_number":  36,
-                         "run_time":  0.324448657,
+                         "run_time":  0.15144884,
                          "pending_message":  null
                      },
                      {
@@ -968,7 +968,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/sessions_spec.rb",
                          "line_number":  43,
-                         "run_time":  0.160509011,
+                         "run_time":  0.058370538,
                          "pending_message":  null
                      },
                      {
@@ -978,7 +978,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us12_admin_privileges_spec.rb",
                          "line_number":  35,
-                         "run_time":  0.345952618,
+                         "run_time":  0.137217275,
                          "pending_message":  null
                      },
                      {
@@ -988,7 +988,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us12_admin_privileges_spec.rb",
                          "line_number":  48,
-                         "run_time":  0.260337898,
+                         "run_time":  0.107193162,
                          "pending_message":  null
                      },
                      {
@@ -998,7 +998,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us12_admin_privileges_spec.rb",
                          "line_number":  58,
-                         "run_time":  0.413394903,
+                         "run_time":  0.147890149,
                          "pending_message":  null
                      },
                      {
@@ -1008,7 +1008,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us12_admin_privileges_spec.rb",
                          "line_number":  70,
-                         "run_time":  0.28125202,
+                         "run_time":  0.097314631,
                          "pending_message":  null
                      },
                      {
@@ -1018,7 +1018,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us12_admin_privileges_spec.rb",
                          "line_number":  81,
-                         "run_time":  0.351468893,
+                         "run_time":  0.129464859,
                          "pending_message":  null
                      },
                      {
@@ -1028,7 +1028,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us12_admin_privileges_spec.rb",
                          "line_number":  94,
-                         "run_time":  0.293670664,
+                         "run_time":  0.103742876,
                          "pending_message":  null
                      },
                      {
@@ -1038,7 +1038,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us12_admin_privileges_spec.rb",
                          "line_number":  109,
-                         "run_time":  0.357790723,
+                         "run_time":  0.129835778,
                          "pending_message":  null
                      },
                      {
@@ -1048,7 +1048,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us12_admin_privileges_spec.rb",
                          "line_number":  122,
-                         "run_time":  0.238042382,
+                         "run_time":  0.086103428,
                          "pending_message":  null
                      },
                      {
@@ -1058,7 +1058,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  65,
-                         "run_time":  0.287571249,
+                         "run_time":  0.098544597,
                          "pending_message":  null
                      },
                      {
@@ -1068,7 +1068,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  71,
-                         "run_time":  0.469030885,
+                         "run_time":  0.109314276,
                          "pending_message":  null
                      },
                      {
@@ -1078,7 +1078,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  79,
-                         "run_time":  0.396034492,
+                         "run_time":  0.098720606,
                          "pending_message":  null
                      },
                      {
@@ -1088,7 +1088,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  86,
-                         "run_time":  0.390742104,
+                         "run_time":  0.110710451,
                          "pending_message":  null
                      },
                      {
@@ -1098,7 +1098,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  92,
-                         "run_time":  0.347304836,
+                         "run_time":  0.099738961,
                          "pending_message":  null
                      },
                      {
@@ -1108,7 +1108,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  98,
-                         "run_time":  0.371912761,
+                         "run_time":  0.107414974,
                          "pending_message":  null
                      },
                      {
@@ -1118,7 +1118,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  106,
-                         "run_time":  0.392085994,
+                         "run_time":  0.114493755,
                          "pending_message":  null
                      },
                      {
@@ -1128,7 +1128,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  116,
-                         "run_time":  0.370805088,
+                         "run_time":  0.11107647,
                          "pending_message":  null
                      },
                      {
@@ -1138,7 +1138,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  122,
-                         "run_time":  0.336574828,
+                         "run_time":  0.109500685,
                          "pending_message":  null
                      },
                      {
@@ -1148,7 +1148,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  127,
-                         "run_time":  0.303773661,
+                         "run_time":  0.107868098,
                          "pending_message":  null
                      },
                      {
@@ -1158,7 +1158,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  132,
-                         "run_time":  0.312962568,
+                         "run_time":  0.105938294,
                          "pending_message":  null
                      },
                      {
@@ -1168,7 +1168,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  137,
-                         "run_time":  0.305856799,
+                         "run_time":  0.106764639,
                          "pending_message":  null
                      },
                      {
@@ -1178,7 +1178,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  142,
-                         "run_time":  0.297261031,
+                         "run_time":  0.103400558,
                          "pending_message":  null
                      },
                      {
@@ -1188,7 +1188,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  147,
-                         "run_time":  0.327053499,
+                         "run_time":  0.102386403,
                          "pending_message":  null
                      },
                      {
@@ -1198,7 +1198,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  152,
-                         "run_time":  0.333527326,
+                         "run_time":  0.105818188,
                          "pending_message":  null
                      },
                      {
@@ -1208,7 +1208,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  157,
-                         "run_time":  0.316675513,
+                         "run_time":  0.107251065,
                          "pending_message":  null
                      },
                      {
@@ -1218,7 +1218,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  166,
-                         "run_time":  0.322965729,
+                         "run_time":  0.107267165,
                          "pending_message":  null
                      },
                      {
@@ -1228,7 +1228,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  171,
-                         "run_time":  0.373291952,
+                         "run_time":  0.126201683,
                          "pending_message":  null
                      },
                      {
@@ -1238,7 +1238,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  179,
-                         "run_time":  0.319050671,
+                         "run_time":  0.112117527,
                          "pending_message":  null
                      },
                      {
@@ -1248,7 +1248,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  187,
-                         "run_time":  0.344802071,
+                         "run_time":  0.113543903,
                          "pending_message":  null
                      },
                      {
@@ -1258,7 +1258,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  196,
-                         "run_time":  0.328562598,
+                         "run_time":  0.111992619,
                          "pending_message":  null
                      },
                      {
@@ -1268,7 +1268,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  202,
-                         "run_time":  0.34040018,
+                         "run_time":  0.115343,
                          "pending_message":  null
                      },
                      {
@@ -1278,7 +1278,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  207,
-                         "run_time":  0.35477523,
+                         "run_time":  0.113985527,
                          "pending_message":  null
                      },
                      {
@@ -1288,7 +1288,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  212,
-                         "run_time":  0.34175667,
+                         "run_time":  0.105983197,
                          "pending_message":  null
                      },
                      {
@@ -1298,7 +1298,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  217,
-                         "run_time":  0.329972685,
+                         "run_time":  0.10286743,
                          "pending_message":  null
                      },
                      {
@@ -1308,7 +1308,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  222,
-                         "run_time":  0.501131149,
+                         "run_time":  0.106194908,
                          "pending_message":  null
                      },
                      {
@@ -1318,7 +1318,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  227,
-                         "run_time":  0.454198198,
+                         "run_time":  0.102071286,
                          "pending_message":  null
                      },
                      {
@@ -1328,7 +1328,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  234,
-                         "run_time":  0.384018855,
+                         "run_time":  0.108901853,
                          "pending_message":  null
                      },
                      {
@@ -1338,7 +1338,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  241,
-                         "run_time":  0.472271782,
+                         "run_time":  0.108139213,
                          "pending_message":  null
                      },
                      {
@@ -1348,7 +1348,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  246,
-                         "run_time":  0.613683015,
+                         "run_time":  0.116233648,
                          "pending_message":  null
                      },
                      {
@@ -1358,7 +1358,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  251,
-                         "run_time":  0.39152248,
+                         "run_time":  0.11795434,
                          "pending_message":  null
                      },
                      {
@@ -1368,7 +1368,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  256,
-                         "run_time":  0.360743946,
+                         "run_time":  0.125091524,
                          "pending_message":  null
                      },
                      {
@@ -1378,7 +1378,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  261,
-                         "run_time":  0.323969151,
+                         "run_time":  0.159092351,
                          "pending_message":  null
                      },
                      {
@@ -1388,7 +1388,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  266,
-                         "run_time":  0.306920311,
+                         "run_time":  0.105973397,
                          "pending_message":  null
                      },
                      {
@@ -1398,7 +1398,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  271,
-                         "run_time":  0.303409559,
+                         "run_time":  0.113032676,
                          "pending_message":  null
                      },
                      {
@@ -1408,7 +1408,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  279,
-                         "run_time":  0.317092152,
+                         "run_time":  0.10808141,
                          "pending_message":  null
                      },
                      {
@@ -1418,7 +1418,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  284,
-                         "run_time":  0.308195366,
+                         "run_time":  0.108379125,
                          "pending_message":  null
                      },
                      {
@@ -1428,7 +1428,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  289,
-                         "run_time":  0.326229249,
+                         "run_time":  0.131274956,
                          "pending_message":  null
                      },
                      {
@@ -1438,7 +1438,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  299,
-                         "run_time":  0.29697868,
+                         "run_time":  0.11238664,
                          "pending_message":  null
                      },
                      {
@@ -1448,7 +1448,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  308,
-                         "run_time":  0.28959106,
+                         "run_time":  0.115915731,
                          "pending_message":  null
                      },
                      {
@@ -1458,7 +1458,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  314,
-                         "run_time":  0.284366033,
+                         "run_time":  0.112013921,
                          "pending_message":  null
                      },
                      {
@@ -1468,7 +1468,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  319,
-                         "run_time":  0.281855724,
+                         "run_time":  0.109646894,
                          "pending_message":  null
                      },
                      {
@@ -1478,7 +1478,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  324,
-                         "run_time":  0.293296721,
+                         "run_time":  0.115357984,
                          "pending_message":  null
                      },
                      {
@@ -1488,7 +1488,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  329,
-                         "run_time":  0.276124675,
+                         "run_time":  0.103870183,
                          "pending_message":  null
                      },
                      {
@@ -1498,7 +1498,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  334,
-                         "run_time":  0.245883064,
+                         "run_time":  0.105001345,
                          "pending_message":  null
                      },
                      {
@@ -1508,7 +1508,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  339,
-                         "run_time":  0.280512366,
+                         "run_time":  0.106530428,
                          "pending_message":  null
                      },
                      {
@@ -1518,7 +1518,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  344,
-                         "run_time":  0.27552315,
+                         "run_time":  0.097390328,
                          "pending_message":  null
                      },
                      {
@@ -1528,7 +1528,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  349,
-                         "run_time":  0.304667213,
+                         "run_time":  0.113852729,
                          "pending_message":  null
                      },
                      {
@@ -1538,7 +1538,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  354,
-                         "run_time":  0.3145009,
+                         "run_time":  0.104345309,
                          "pending_message":  null
                      },
                      {
@@ -1548,7 +1548,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  359,
-                         "run_time":  0.374908752,
+                         "run_time":  0.149050554,
                          "pending_message":  null
                      },
                      {
@@ -1558,7 +1558,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  369,
-                         "run_time":  0.321696217,
+                         "run_time":  0.115756934,
                          "pending_message":  null
                      },
                      {
@@ -1568,7 +1568,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  374,
-                         "run_time":  0.291590223,
+                         "run_time":  0.117954153,
                          "pending_message":  null
                      },
                      {
@@ -1578,7 +1578,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  380,
-                         "run_time":  0.270654515,
+                         "run_time":  0.114698976,
                          "pending_message":  null
                      },
                      {
@@ -1588,7 +1588,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  387,
-                         "run_time":  0.298539121,
+                         "run_time":  0.117916052,
                          "pending_message":  null
                      },
                      {
@@ -1598,7 +1598,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  395,
-                         "run_time":  0.26884308,
+                         "run_time":  0.111357293,
                          "pending_message":  null
                      },
                      {
@@ -1608,7 +1608,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  400,
-                         "run_time":  0.292900992,
+                         "run_time":  0.128800647,
                          "pending_message":  null
                      },
                      {
@@ -1618,7 +1618,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  408,
-                         "run_time":  0.197971011,
+                         "run_time":  0.084582628,
                          "pending_message":  null
                      },
                      {
@@ -1628,7 +1628,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  413,
-                         "run_time":  0.207857391,
+                         "run_time":  0.095900447,
                          "pending_message":  null
                      },
                      {
@@ -1638,7 +1638,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  418,
-                         "run_time":  0.186091674,
+                         "run_time":  0.081557462,
                          "pending_message":  null
                      },
                      {
@@ -1648,7 +1648,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  426,
-                         "run_time":  0.219343776,
+                         "run_time":  0.088164424,
                          "pending_message":  null
                      },
                      {
@@ -1658,7 +1658,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  433,
-                         "run_time":  0.204091703,
+                         "run_time":  0.094057746,
                          "pending_message":  null
                      },
                      {
@@ -1668,7 +1668,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  438,
-                         "run_time":  0.786795787,
+                         "run_time":  0.276718839,
                          "pending_message":  null
                      },
                      {
@@ -1678,7 +1678,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  456,
-                         "run_time":  0.358885929,
+                         "run_time":  0.147190653,
                          "pending_message":  null
                      },
                      {
@@ -1688,7 +1688,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  463,
-                         "run_time":  0.374329326,
+                         "run_time":  0.146691026,
                          "pending_message":  null
                      },
                      {
@@ -1698,7 +1698,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  472,
-                         "run_time":  0.338140545,
+                         "run_time":  0.136939392,
                          "pending_message":  null
                      },
                      {
@@ -1708,7 +1708,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  480,
-                         "run_time":  0.340916075,
+                         "run_time":  0.141568745,
                          "pending_message":  null
                      },
                      {
@@ -1718,7 +1718,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  486,
-                         "run_time":  0.357918234,
+                         "run_time":  0.136612774,
                          "pending_message":  null
                      },
                      {
@@ -1728,7 +1728,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  492,
-                         "run_time":  0.335366926,
+                         "run_time":  0.144521107,
                          "pending_message":  null
                      },
                      {
@@ -1738,7 +1738,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  500,
-                         "run_time":  0.33245463,
+                         "run_time":  0.161056911,
                          "pending_message":  null
                      },
                      {
@@ -1748,7 +1748,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  507,
-                         "run_time":  0.329056703,
+                         "run_time":  0.151363881,
                          "pending_message":  null
                      },
                      {
@@ -1758,7 +1758,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  514,
-                         "run_time":  0.295788879,
+                         "run_time":  0.13764333,
                          "pending_message":  null
                      },
                      {
@@ -1768,7 +1768,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  520,
-                         "run_time":  0.335956064,
+                         "run_time":  0.150909957,
                          "pending_message":  null
                      },
                      {
@@ -1778,7 +1778,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  531,
-                         "run_time":  0.20876786,
+                         "run_time":  0.093350707,
                          "pending_message":  null
                      },
                      {
@@ -1788,7 +1788,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  538,
-                         "run_time":  0.225392671,
+                         "run_time":  0.101373147,
                          "pending_message":  null
                      },
                      {
@@ -1798,7 +1798,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  545,
-                         "run_time":  0.213020744,
+                         "run_time":  0.09065466,
                          "pending_message":  null
                      },
                      {
@@ -1808,7 +1808,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us13_admin_roster_spec.rb",
                          "line_number":  552,
-                         "run_time":  0.175690348,
+                         "run_time":  0.078943119,
                          "pending_message":  null
                      },
                      {
@@ -1818,7 +1818,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  135,
-                         "run_time":  0.536854807,
+                         "run_time":  0.249482349,
                          "pending_message":  null
                      },
                      {
@@ -1828,7 +1828,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  143,
-                         "run_time":  0.649221343,
+                         "run_time":  0.291871469,
                          "pending_message":  null
                      },
                      {
@@ -1838,7 +1838,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  152,
-                         "run_time":  0.587277029,
+                         "run_time":  0.26741283,
                          "pending_message":  null
                      },
                      {
@@ -1848,7 +1848,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  170,
-                         "run_time":  0.625315531,
+                         "run_time":  0.269480843,
                          "pending_message":  null
                      },
                      {
@@ -1858,7 +1858,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  177,
-                         "run_time":  0.595151293,
+                         "run_time":  0.265629733,
                          "pending_message":  null
                      },
                      {
@@ -1868,7 +1868,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  186,
-                         "run_time":  0.564487111,
+                         "run_time":  0.291649856,
                          "pending_message":  null
                      },
                      {
@@ -1878,7 +1878,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  196,
-                         "run_time":  0.583633222,
+                         "run_time":  0.283775425,
                          "pending_message":  null
                      },
                      {
@@ -1888,7 +1888,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  203,
-                         "run_time":  0.567349652,
+                         "run_time":  0.284022739,
                          "pending_message":  null
                      },
                      {
@@ -1898,7 +1898,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  210,
-                         "run_time":  0.618343544,
+                         "run_time":  0.310154469,
                          "pending_message":  null
                      },
                      {
@@ -1908,7 +1908,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  221,
-                         "run_time":  0.775261852,
+                         "run_time":  0.343193076,
                          "pending_message":  null
                      },
                      {
@@ -1918,7 +1918,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  233,
-                         "run_time":  0.600780166,
+                         "run_time":  0.283227995,
                          "pending_message":  null
                      },
                      {
@@ -1928,7 +1928,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  241,
-                         "run_time":  0.635668102,
+                         "run_time":  0.282744069,
                          "pending_message":  null
                      },
                      {
@@ -1938,7 +1938,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  252,
-                         "run_time":  0.55888344,
+                         "run_time":  0.25167937,
                          "pending_message":  null
                      },
                      {
@@ -1948,7 +1948,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  264,
-                         "run_time":  0.573624512,
+                         "run_time":  0.274253503,
                          "pending_message":  null
                      },
                      {
@@ -1958,7 +1958,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  275,
-                         "run_time":  0.813512066,
+                         "run_time":  0.437815744,
                          "pending_message":  null
                      },
                      {
@@ -1968,7 +1968,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  290,
-                         "run_time":  0.559960172,
+                         "run_time":  0.318681128,
                          "pending_message":  null
                      },
                      {
@@ -1978,7 +1978,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  299,
-                         "run_time":  0.575373317,
+                         "run_time":  0.332683994,
                          "pending_message":  null
                      },
                      {
@@ -1988,7 +1988,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  309,
-                         "run_time":  0.558372965,
+                         "run_time":  0.292045271,
                          "pending_message":  null
                      },
                      {
@@ -1998,7 +1998,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  324,
-                         "run_time":  0.540672664,
+                         "run_time":  0.295893882,
                          "pending_message":  null
                      },
                      {
@@ -2008,7 +2008,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  335,
-                         "run_time":  0.534761363,
+                         "run_time":  0.264120145,
                          "pending_message":  null
                      },
                      {
@@ -2018,7 +2018,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  349,
-                         "run_time":  0.551098471,
+                         "run_time":  0.245512927,
                          "pending_message":  null
                      },
                      {
@@ -2028,7 +2028,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  360,
-                         "run_time":  0.623860406,
+                         "run_time":  0.319903895,
                          "pending_message":  null
                      },
                      {
@@ -2038,7 +2038,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  376,
-                         "run_time":  0.543917338,
+                         "run_time":  0.311702246,
                          "pending_message":  null
                      },
                      {
@@ -2048,7 +2048,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  384,
-                         "run_time":  0.518856585,
+                         "run_time":  0.26569163,
                          "pending_message":  null
                      },
                      {
@@ -2058,7 +2058,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  392,
-                         "run_time":  0.570356478,
+                         "run_time":  0.335992275,
                          "pending_message":  null
                      },
                      {
@@ -2068,7 +2068,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  404,
-                         "run_time":  0.654342672,
+                         "run_time":  0.279623392,
                          "pending_message":  null
                      },
                      {
@@ -2078,7 +2078,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  412,
-                         "run_time":  0.812597384,
+                         "run_time":  0.281744508,
                          "pending_message":  null
                      },
                      {
@@ -2088,7 +2088,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  422,
-                         "run_time":  0.57986727,
+                         "run_time":  0.2395397,
                          "pending_message":  null
                      },
                      {
@@ -2098,7 +2098,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  434,
-                         "run_time":  0.597081736,
+                         "run_time":  0.264312655,
                          "pending_message":  null
                      },
                      {
@@ -2108,7 +2108,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  448,
-                         "run_time":  0.540473602,
+                         "run_time":  0.300628141,
                          "pending_message":  null
                      },
                      {
@@ -2118,7 +2118,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  456,
-                         "run_time":  0.535661077,
+                         "run_time":  0.282134129,
                          "pending_message":  null
                      },
                      {
@@ -2128,7 +2128,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  464,
-                         "run_time":  0.644351137,
+                         "run_time":  0.273280046,
                          "pending_message":  null
                      },
                      {
@@ -2138,7 +2138,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  475,
-                         "run_time":  0.581950611,
+                         "run_time":  0.27593279,
                          "pending_message":  null
                      },
                      {
@@ -2148,7 +2148,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  482,
-                         "run_time":  0.487514116,
+                         "run_time":  0.285464211,
                          "pending_message":  null
                      },
                      {
@@ -2158,7 +2158,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  490,
-                         "run_time":  0.523344842,
+                         "run_time":  0.270767808,
                          "pending_message":  null
                      },
                      {
@@ -2168,7 +2168,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  501,
-                         "run_time":  0.551868874,
+                         "run_time":  0.276628528,
                          "pending_message":  null
                      },
                      {
@@ -2178,7 +2178,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  507,
-                         "run_time":  0.512649618,
+                         "run_time":  0.258970963,
                          "pending_message":  null
                      },
                      {
@@ -2188,7 +2188,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  516,
-                         "run_time":  0.136198824,
+                         "run_time":  0.06876196,
                          "pending_message":  null
                      },
                      {
@@ -2198,7 +2198,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  523,
-                         "run_time":  0.124782851,
+                         "run_time":  0.060025483,
                          "pending_message":  null
                      },
                      {
@@ -2208,7 +2208,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  529,
-                         "run_time":  0.113017054,
+                         "run_time":  0.058395294,
                          "pending_message":  null
                      },
                      {
@@ -2218,7 +2218,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  537,
-                         "run_time":  0.132073444,
+                         "run_time":  0.065943506,
                          "pending_message":  null
                      },
                      {
@@ -2228,7 +2228,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  544,
-                         "run_time":  0.113285472,
+                         "run_time":  0.050952287,
                          "pending_message":  null
                      },
                      {
@@ -2238,7 +2238,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  549,
-                         "run_time":  0.134772727,
+                         "run_time":  0.059125533,
                          "pending_message":  null
                      },
                      {
@@ -2248,7 +2248,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  556,
-                         "run_time":  0.164188519,
+                         "run_time":  0.077856158,
                          "pending_message":  null
                      },
                      {
@@ -2258,7 +2258,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  562,
-                         "run_time":  0.151779679,
+                         "run_time":  0.06178978,
                          "pending_message":  null
                      },
                      {
@@ -2268,7 +2268,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  567,
-                         "run_time":  0.203631191,
+                         "run_time":  0.071638218,
                          "pending_message":  null
                      },
                      {
@@ -2278,7 +2278,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  576,
-                         "run_time":  0.149631033,
+                         "run_time":  0.074038049,
                          "pending_message":  null
                      },
                      {
@@ -2288,7 +2288,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  583,
-                         "run_time":  0.125310886,
+                         "run_time":  0.063755487,
                          "pending_message":  null
                      },
                      {
@@ -2298,7 +2298,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  588,
-                         "run_time":  0.130402531,
+                         "run_time":  0.068266033,
                          "pending_message":  null
                      },
                      {
@@ -2308,7 +2308,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  592,
-                         "run_time":  0.485505779,
+                         "run_time":  0.280570644,
                          "pending_message":  null
                      },
                      {
@@ -2318,7 +2318,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  603,
-                         "run_time":  0.189532636,
+                         "run_time":  0.090957974,
                          "pending_message":  null
                      },
                      {
@@ -2328,7 +2328,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  611,
-                         "run_time":  0.15264035,
+                         "run_time":  0.080414697,
                          "pending_message":  null
                      },
                      {
@@ -2338,7 +2338,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us15_event_summary_spec.rb",
                          "line_number":  618,
-                         "run_time":  0.123937485,
+                         "run_time":  0.067367966,
                          "pending_message":  null
                      },
                      {
@@ -2348,7 +2348,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us1_events_gui_spec.rb",
                          "line_number":  15,
-                         "run_time":  0.104065924,
+                         "run_time":  0.053780359,
                          "pending_message":  null
                      },
                      {
@@ -2358,7 +2358,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us1_events_gui_spec.rb",
                          "line_number":  24,
-                         "run_time":  0.048804641,
+                         "run_time":  0.024713968,
                          "pending_message":  null
                      },
                      {
@@ -2368,7 +2368,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us1_events_gui_spec.rb",
                          "line_number":  35,
-                         "run_time":  0.124958655,
+                         "run_time":  0.077344468,
                          "pending_message":  null
                      },
                      {
@@ -2378,7 +2378,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us1_events_gui_spec.rb",
                          "line_number":  46,
-                         "run_time":  0.118769131,
+                         "run_time":  0.071640576,
                          "pending_message":  null
                      },
                      {
@@ -2388,7 +2388,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us1_events_gui_spec.rb",
                          "line_number":  61,
-                         "run_time":  0.442274079,
+                         "run_time":  0.247648808,
                          "pending_message":  null
                      },
                      {
@@ -2398,7 +2398,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us1_events_gui_spec.rb",
                          "line_number":  71,
-                         "run_time":  0.523124514,
+                         "run_time":  0.243412548,
                          "pending_message":  null
                      },
                      {
@@ -2408,7 +2408,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us1_events_gui_spec.rb",
                          "line_number":  95,
-                         "run_time":  0.173767496,
+                         "run_time":  0.108090446,
                          "pending_message":  null
                      },
                      {
@@ -2418,7 +2418,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us1_events_gui_spec.rb",
                          "line_number":  102,
-                         "run_time":  0.191752427,
+                         "run_time":  0.100421353,
                          "pending_message":  null
                      },
                      {
@@ -2428,7 +2428,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us1_events_gui_spec.rb",
                          "line_number":  109,
-                         "run_time":  0.258924127,
+                         "run_time":  0.133470549,
                          "pending_message":  null
                      },
                      {
@@ -2438,7 +2438,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us1_events_gui_spec.rb",
                          "line_number":  120,
-                         "run_time":  0.168384628,
+                         "run_time":  0.085794403,
                          "pending_message":  null
                      },
                      {
@@ -2448,7 +2448,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us23_admin_login_spec.rb",
                          "line_number":  16,
-                         "run_time":  0.068963122,
+                         "run_time":  0.037870243,
                          "pending_message":  null
                      },
                      {
@@ -2458,7 +2458,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us23_admin_login_spec.rb",
                          "line_number":  24,
-                         "run_time":  0.08238334,
+                         "run_time":  0.05106062,
                          "pending_message":  null
                      },
                      {
@@ -2468,7 +2468,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us23_admin_login_spec.rb",
                          "line_number":  33,
-                         "run_time":  0.09071331,
+                         "run_time":  0.049416036,
                          "pending_message":  null
                      },
                      {
@@ -2478,7 +2478,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us23_admin_login_spec.rb",
                          "line_number":  43,
-                         "run_time":  0.118497613,
+                         "run_time":  0.063647566,
                          "pending_message":  null
                      },
                      {
@@ -2488,7 +2488,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us23_admin_login_spec.rb",
                          "line_number":  54,
-                         "run_time":  0.108875454,
+                         "run_time":  0.066614018,
                          "pending_message":  null
                      },
                      {
@@ -2498,7 +2498,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us23_admin_login_spec.rb",
                          "line_number":  64,
-                         "run_time":  0.113461867,
+                         "run_time":  0.060338796,
                          "pending_message":  null
                      },
                      {
@@ -2508,7 +2508,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us23_admin_login_spec.rb",
                          "line_number":  75,
-                         "run_time":  0.149651445,
+                         "run_time":  0.078568932,
                          "pending_message":  null
                      },
                      {
@@ -2518,7 +2518,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us23_admin_login_spec.rb",
                          "line_number":  87,
-                         "run_time":  0.100914809,
+                         "run_time":  0.052160377,
                          "pending_message":  null
                      },
                      {
@@ -2528,7 +2528,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us23_admin_login_spec.rb",
                          "line_number":  96,
-                         "run_time":  0.072616572,
+                         "run_time":  0.033544322,
                          "pending_message":  null
                      },
                      {
@@ -2538,7 +2538,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us23_admin_login_spec.rb",
                          "line_number":  105,
-                         "run_time":  0.100251563,
+                         "run_time":  0.051323633,
                          "pending_message":  null
                      },
                      {
@@ -2548,7 +2548,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us23_admin_login_spec.rb",
                          "line_number":  113,
-                         "run_time":  0.119989415,
+                         "run_time":  0.070049294,
                          "pending_message":  null
                      },
                      {
@@ -2558,7 +2558,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us23_admin_login_spec.rb",
                          "line_number":  128,
-                         "run_time":  0.110065635,
+                         "run_time":  0.061159338,
                          "pending_message":  null
                      },
                      {
@@ -2568,7 +2568,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us23_admin_login_spec.rb",
                          "line_number":  137,
-                         "run_time":  0.119289966,
+                         "run_time":  0.068202099,
                          "pending_message":  null
                      },
                      {
@@ -2578,7 +2578,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us23_admin_login_spec.rb",
                          "line_number":  145,
-                         "run_time":  0.101700863,
+                         "run_time":  0.061826772,
                          "pending_message":  null
                      },
                      {
@@ -2588,7 +2588,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us27_admin_member_profiles_spec.rb",
                          "line_number":  24,
-                         "run_time":  0.132318458,
+                         "run_time":  0.067887984,
                          "pending_message":  null
                      },
                      {
@@ -2598,7 +2598,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us27_admin_member_profiles_spec.rb",
                          "line_number":  38,
-                         "run_time":  0.171172019,
+                         "run_time":  0.091823811,
                          "pending_message":  null
                      },
                      {
@@ -2608,7 +2608,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us27_admin_member_profiles_spec.rb",
                          "line_number":  47,
-                         "run_time":  0.09362561,
+                         "run_time":  0.05184586,
                          "pending_message":  null
                      },
                      {
@@ -2618,7 +2618,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us27_admin_member_profiles_spec.rb",
                          "line_number":  55,
-                         "run_time":  0.093271085,
+                         "run_time":  0.050876011,
                          "pending_message":  null
                      },
                      {
@@ -2628,7 +2628,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us27_admin_member_profiles_spec.rb",
                          "line_number":  63,
-                         "run_time":  0.067367412,
+                         "run_time":  0.03917271,
                          "pending_message":  null
                      },
                      {
@@ -2638,7 +2638,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us27_admin_member_profiles_spec.rb",
                          "line_number":  73,
-                         "run_time":  0.140236301,
+                         "run_time":  0.080897952,
                          "pending_message":  null
                      },
                      {
@@ -2648,7 +2648,27 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us27_admin_member_profiles_spec.rb",
                          "line_number":  99,
-                         "run_time":  0.119966213,
+                         "run_time":  0.071221354,
+                         "pending_message":  null
+                     },
+                     {
+                         "id":  "./spec/requests/us27_admin_member_profiles_spec.rb[1:3:1]",
+                         "description":  "T-US27-8 (sunny): filters attendances inclusively by event date",
+                         "full_description":  "US-27 Admin member profiles AC-27.3: filter a member\u0027s attendances T-US27-8 (sunny): filters attendances inclusively by event date",
+                         "status":  "passed",
+                         "file_path":  "./spec/requests/us27_admin_member_profiles_spec.rb",
+                         "line_number":  144,
+                         "run_time":  0.097978728,
+                         "pending_message":  null
+                     },
+                     {
+                         "id":  "./spec/requests/us27_admin_member_profiles_spec.rb[1:3:2]",
+                         "description":  "T-US27-9 (rainy): shows a filtered empty state when no attendances match",
+                         "full_description":  "US-27 Admin member profiles AC-27.3: filter a member\u0027s attendances T-US27-9 (rainy): shows a filtered empty state when no attendances match",
+                         "status":  "passed",
+                         "file_path":  "./spec/requests/us27_admin_member_profiles_spec.rb",
+                         "line_number":  153,
+                         "run_time":  0.113065702,
                          "pending_message":  null
                      },
                      {
@@ -2658,7 +2678,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us2_events_table_spec.rb",
                          "line_number":  17,
-                         "run_time":  0.120048519,
+                         "run_time":  0.083238872,
                          "pending_message":  null
                      },
                      {
@@ -2668,7 +2688,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us2_events_table_spec.rb",
                          "line_number":  26,
-                         "run_time":  0.603453613,
+                         "run_time":  0.399153983,
                          "pending_message":  null
                      },
                      {
@@ -2678,7 +2698,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us2_events_table_spec.rb",
                          "line_number":  41,
-                         "run_time":  0.137578519,
+                         "run_time":  0.078498328,
                          "pending_message":  null
                      },
                      {
@@ -2688,7 +2708,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us2_events_table_spec.rb",
                          "line_number":  48,
-                         "run_time":  0.132586577,
+                         "run_time":  0.075072152,
                          "pending_message":  null
                      },
                      {
@@ -2698,7 +2718,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us2_events_table_spec.rb",
                          "line_number":  58,
-                         "run_time":  0.423361684,
+                         "run_time":  0.236501236,
                          "pending_message":  null
                      },
                      {
@@ -2708,7 +2728,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us2_events_table_spec.rb",
                          "line_number":  71,
-                         "run_time":  0.121222499,
+                         "run_time":  0.070709028,
                          "pending_message":  null
                      },
                      {
@@ -2718,7 +2738,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us2_events_table_spec.rb",
                          "line_number":  81,
-                         "run_time":  0.120189828,
+                         "run_time":  0.067551966,
                          "pending_message":  null
                      },
                      {
@@ -2728,7 +2748,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us2_events_table_spec.rb",
                          "line_number":  91,
-                         "run_time":  0.125407985,
+                         "run_time":  0.073905093,
                          "pending_message":  null
                      },
                      {
@@ -2738,7 +2758,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us3_member_attendance_spec.rb",
                          "line_number":  24,
-                         "run_time":  0.173639587,
+                         "run_time":  0.091820712,
                          "pending_message":  null
                      },
                      {
@@ -2748,7 +2768,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us3_member_attendance_spec.rb",
                          "line_number":  39,
-                         "run_time":  0.157730398,
+                         "run_time":  0.085874307,
                          "pending_message":  null
                      },
                      {
@@ -2758,7 +2778,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us3_member_attendance_spec.rb",
                          "line_number":  51,
-                         "run_time":  0.142252439,
+                         "run_time":  0.113892744,
                          "pending_message":  null
                      },
                      {
@@ -2768,7 +2788,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us3_member_attendance_spec.rb",
                          "line_number":  64,
-                         "run_time":  0.157088355,
+                         "run_time":  0.12511372,
                          "pending_message":  null
                      },
                      {
@@ -2778,7 +2798,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us3_member_attendance_spec.rb",
                          "line_number":  78,
-                         "run_time":  0.245822929,
+                         "run_time":  0.150565626,
                          "pending_message":  null
                      },
                      {
@@ -2788,7 +2808,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us3_member_attendance_spec.rb",
                          "line_number":  99,
-                         "run_time":  0.208945704,
+                         "run_time":  0.125114821,
                          "pending_message":  null
                      },
                      {
@@ -2798,7 +2818,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us3_member_attendance_spec.rb",
                          "line_number":  118,
-                         "run_time":  0.135846801,
+                         "run_time":  0.077619983,
                          "pending_message":  null
                      },
                      {
@@ -2808,7 +2828,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us3_member_attendance_spec.rb",
                          "line_number":  133,
-                         "run_time":  0.213783273,
+                         "run_time":  0.120704994,
                          "pending_message":  null
                      },
                      {
@@ -2818,7 +2838,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us3_member_attendance_spec.rb",
                          "line_number":  151,
-                         "run_time":  0.138104323,
+                         "run_time":  0.105123095,
                          "pending_message":  null
                      },
                      {
@@ -2828,7 +2848,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us3_member_attendance_spec.rb",
                          "line_number":  167,
-                         "run_time":  0.193759179,
+                         "run_time":  0.118216266,
                          "pending_message":  null
                      },
                      {
@@ -2838,7 +2858,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us4_member_login_spec.rb",
                          "line_number":  11,
-                         "run_time":  0.069992925,
+                         "run_time":  0.037680734,
                          "pending_message":  null
                      },
                      {
@@ -2848,7 +2868,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us4_member_login_spec.rb",
                          "line_number":  20,
-                         "run_time":  0.080642344,
+                         "run_time":  0.042592686,
                          "pending_message":  null
                      },
                      {
@@ -2858,7 +2878,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us4_member_login_spec.rb",
                          "line_number":  30,
-                         "run_time":  0.265216203,
+                         "run_time":  0.18045916,
                          "pending_message":  null
                      },
                      {
@@ -2868,7 +2888,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us4_member_login_spec.rb",
                          "line_number":  37,
-                         "run_time":  0.064752471,
+                         "run_time":  0.049927862,
                          "pending_message":  null
                      },
                      {
@@ -2878,7 +2898,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us4_member_login_spec.rb",
                          "line_number":  48,
-                         "run_time":  0.059814838,
+                         "run_time":  0.040705189,
                          "pending_message":  null
                      },
                      {
@@ -2888,7 +2908,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us4_member_login_spec.rb",
                          "line_number":  62,
-                         "run_time":  0.119771885,
+                         "run_time":  0.085403882,
                          "pending_message":  null
                      },
                      {
@@ -2898,7 +2918,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us4_member_login_spec.rb",
                          "line_number":  72,
-                         "run_time":  0.173873438,
+                         "run_time":  0.099302695,
                          "pending_message":  null
                      },
                      {
@@ -2908,7 +2928,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us4_member_login_spec.rb",
                          "line_number":  86,
-                         "run_time":  0.060319872,
+                         "run_time":  0.033748032,
                          "pending_message":  null
                      },
                      {
@@ -2918,7 +2938,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us4_member_login_spec.rb",
                          "line_number":  93,
-                         "run_time":  0.10725714,
+                         "run_time":  0.066919034,
                          "pending_message":  null
                      },
                      {
@@ -2928,7 +2948,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us4_member_login_spec.rb",
                          "line_number":  101,
-                         "run_time":  0.057245464,
+                         "run_time":  0.030337057,
                          "pending_message":  null
                      },
                      {
@@ -2938,7 +2958,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us4_member_login_spec.rb",
                          "line_number":  109,
-                         "run_time":  0.082009936,
+                         "run_time":  0.050029368,
                          "pending_message":  null
                      },
                      {
@@ -2948,7 +2968,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us4_member_login_spec.rb",
                          "line_number":  118,
-                         "run_time":  0.121426997,
+                         "run_time":  0.060337696,
                          "pending_message":  null
                      },
                      {
@@ -2958,7 +2978,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us4_member_login_spec.rb",
                          "line_number":  129,
-                         "run_time":  0.17451048,
+                         "run_time":  0.091946518,
                          "pending_message":  null
                      },
                      {
@@ -2968,7 +2988,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us4_member_login_spec.rb",
                          "line_number":  143,
-                         "run_time":  0.131042846,
+                         "run_time":  0.071633576,
                          "pending_message":  null
                      },
                      {
@@ -2978,7 +2998,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us4_member_login_spec.rb",
                          "line_number":  157,
-                         "run_time":  0.081780021,
+                         "run_time":  0.043718544,
                          "pending_message":  null
                      },
                      {
@@ -2988,7 +3008,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us4_member_login_spec.rb",
                          "line_number":  166,
-                         "run_time":  0.103349777,
+                         "run_time":  0.056406494,
                          "pending_message":  null
                      },
                      {
@@ -2998,7 +3018,7 @@
                          "status":  "pending",
                          "file_path":  "./spec/views/admin/members/edit.html.erb_spec.rb",
                          "line_number":  4,
-                         "run_time":  0.000015001,
+                         "run_time":  0.000015401,
                          "pending_message":  "Not yet implemented"
                      },
                      {
@@ -3008,7 +3028,7 @@
                          "status":  "pending",
                          "file_path":  "./spec/views/admin/members/new.html.erb_spec.rb",
                          "line_number":  4,
-                         "run_time":  0.0000039,
+                         "run_time":  0.0000069,
                          "pending_message":  "Not yet implemented"
                      },
                      {
@@ -3018,7 +3038,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/views/admin/roster/index.html.erb_spec.rb",
                          "line_number":  20,
-                         "run_time":  0.070280444,
+                         "run_time":  0.039960551,
                          "pending_message":  null
                      },
                      {
@@ -3028,7 +3048,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/views/admin/roster/index.html.erb_spec.rb",
                          "line_number":  25,
-                         "run_time":  0.074816651,
+                         "run_time":  0.035237708,
                          "pending_message":  null
                      },
                      {
@@ -3038,7 +3058,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/views/admin/roster/index.html.erb_spec.rb",
                          "line_number":  31,
-                         "run_time":  0.068969256,
+                         "run_time":  0.040371471,
                          "pending_message":  null
                      },
                      {
@@ -3048,7 +3068,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/views/admin/roster/index.html.erb_spec.rb",
                          "line_number":  37,
-                         "run_time":  0.069953422,
+                         "run_time":  0.038043052,
                          "pending_message":  null
                      },
                      {
@@ -3058,7 +3078,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/views/admin/roster/index.html.erb_spec.rb",
                          "line_number":  43,
-                         "run_time":  0.064793774,
+                         "run_time":  0.035926544,
                          "pending_message":  null
                      },
                      {
@@ -3068,7 +3088,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/views/admin/roster/index.html.erb_spec.rb",
                          "line_number":  49,
-                         "run_time":  0.069434487,
+                         "run_time":  0.037504824,
                          "pending_message":  null
                      },
                      {
@@ -3078,7 +3098,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/views/admin/roster/index.html.erb_spec.rb",
                          "line_number":  56,
-                         "run_time":  0.074038398,
+                         "run_time":  0.038753389,
                          "pending_message":  null
                      },
                      {
@@ -3088,7 +3108,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/views/admin/roster/index.html.erb_spec.rb",
                          "line_number":  62,
-                         "run_time":  0.069149368,
+                         "run_time":  0.038438872,
                          "pending_message":  null
                      },
                      {
@@ -3098,7 +3118,7 @@
                          "status":  "pending",
                          "file_path":  "./spec/views/api/attendance/create.html.erb_spec.rb",
                          "line_number":  4,
-                         "run_time":  0.000008201,
+                         "run_time":  0.000005901,
                          "pending_message":  "Not yet implemented"
                      },
                      {
@@ -3108,7 +3128,7 @@
                          "status":  "pending",
                          "file_path":  "./spec/views/attendances/create.html.erb_spec.rb",
                          "line_number":  4,
-                         "run_time":  0.0000045,
+                         "run_time":  0.0000031,
                          "pending_message":  "Not yet implemented"
                      },
                      {
@@ -3118,7 +3138,7 @@
                          "status":  "pending",
                          "file_path":  "./spec/views/attendances/destroy.html.erb_spec.rb",
                          "line_number":  4,
-                         "run_time":  0.000006601,
+                         "run_time":  0.0000042,
                          "pending_message":  "Not yet implemented"
                      },
                      {
@@ -3128,7 +3148,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/views/dashboards/show.html.erb_spec.rb",
                          "line_number":  34,
-                         "run_time":  0.089726057,
+                         "run_time":  0.048347481,
                          "pending_message":  null
                      },
                      {
@@ -3138,7 +3158,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/views/dashboards/show.html.erb_spec.rb",
                          "line_number":  45,
-                         "run_time":  0.083993769,
+                         "run_time":  0.049751553,
                          "pending_message":  null
                      },
                      {
@@ -3148,7 +3168,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/views/dashboards/show.html.erb_spec.rb",
                          "line_number":  51,
-                         "run_time":  0.089333931,
+                         "run_time":  0.048872608,
                          "pending_message":  null
                      },
                      {
@@ -3158,7 +3178,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/views/dashboards/show.html.erb_spec.rb",
                          "line_number":  58,
-                         "run_time":  0.096495314,
+                         "run_time":  0.051108423,
                          "pending_message":  null
                      },
                      {
@@ -3168,7 +3188,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/views/dashboards/show.html.erb_spec.rb",
                          "line_number":  73,
-                         "run_time":  0.101369043,
+                         "run_time":  0.050561294,
                          "pending_message":  null
                      },
                      {
@@ -3178,7 +3198,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/views/dashboards/show.html.erb_spec.rb",
                          "line_number":  89,
-                         "run_time":  0.104480953,
+                         "run_time":  0.048296178,
                          "pending_message":  null
                      },
                      {
@@ -3188,7 +3208,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/views/dashboards/show.html.erb_spec.rb",
                          "line_number":  96,
-                         "run_time":  0.107894984,
+                         "run_time":  0.050108472,
                          "pending_message":  null
                      },
                      {
@@ -3198,7 +3218,7 @@
                          "status":  "pending",
                          "file_path":  "./spec/views/events/index.html.erb_spec.rb",
                          "line_number":  4,
-                         "run_time":  0.000015101,
+                         "run_time":  0.000009701,
                          "pending_message":  "Not yet implemented"
                      },
                      {
@@ -3208,7 +3228,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/views/events/show.html.erb_spec.rb",
                          "line_number":  27,
-                         "run_time":  0.038629208,
+                         "run_time":  0.018229836,
                          "pending_message":  null
                      },
                      {
@@ -3218,7 +3238,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/views/events/show.html.erb_spec.rb",
                          "line_number":  33,
-                         "run_time":  0.034274814,
+                         "run_time":  0.016884566,
                          "pending_message":  null
                      },
                      {
@@ -3228,7 +3248,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/views/events/show.html.erb_spec.rb",
                          "line_number":  39,
-                         "run_time":  0.03081978,
+                         "run_time":  0.01676436,
                          "pending_message":  null
                      },
                      {
@@ -3238,7 +3258,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/views/events/show.html.erb_spec.rb",
                          "line_number":  45,
-                         "run_time":  0.033549064,
+                         "run_time":  0.016671355,
                          "pending_message":  null
                      },
                      {
@@ -3248,7 +3268,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/views/events/show.html.erb_spec.rb",
                          "line_number":  51,
-                         "run_time":  0.034244511,
+                         "run_time":  0.017517199,
                          "pending_message":  null
                      },
                      {
@@ -3258,7 +3278,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/views/events/show.html.erb_spec.rb",
                          "line_number":  73,
-                         "run_time":  0.082570374,
+                         "run_time":  0.045326926,
                          "pending_message":  null
                      },
                      {
@@ -3268,7 +3288,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/views/events/show.html.erb_spec.rb",
                          "line_number":  81,
-                         "run_time":  0.068695537,
+                         "run_time":  0.039144709,
                          "pending_message":  null
                      },
                      {
@@ -3278,7 +3298,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/views/events/show.html.erb_spec.rb",
                          "line_number":  87,
-                         "run_time":  0.067662968,
+                         "run_time":  0.038674884,
                          "pending_message":  null
                      },
                      {
@@ -3288,7 +3308,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/views/events/show.html.erb_spec.rb",
                          "line_number":  93,
-                         "run_time":  0.066208769,
+                         "run_time":  0.036566076,
                          "pending_message":  null
                      },
                      {
@@ -3298,16 +3318,16 @@
                          "status":  "passed",
                          "file_path":  "./spec/views/events/show.html.erb_spec.rb",
                          "line_number":  109,
-                         "run_time":  0.030414453,
+                         "run_time":  0.01869436,
                          "pending_message":  null
                      }
                  ],
     "summary":  {
-                    "duration":  81.939266037,
-                    "example_count":  330,
+                    "duration":  36.179945189,
+                    "example_count":  332,
                     "failure_count":  0,
                     "pending_count":  11,
                     "errors_outside_of_examples_count":  0
                 },
-    "summary_line":  "330 examples, 0 failures, 11 pending"
+    "summary_line":  "332 examples, 0 failures, 11 pending"
 }

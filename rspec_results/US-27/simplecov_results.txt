@@ -1,5 +1,5 @@
 SimpleCov (2026-10-29)
-Line coverage: 451 / 453 (99.55%)
+Line coverage: 462 / 464 (99.57%)
 
 Uncovered lines:
   app/controllers/admin/events_controller.rb:11

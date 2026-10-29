@@ -12,6 +12,24 @@
     <dt>Classification</dt><dd><%= roster_value(@member.classification) %></dd>
   </dl>
 
+  <%= form_with url: admin_roster_path(@member), method: :get do %>
+    <div class="attendance-filters">
+      <div class="attendance-filters__heading">Filter events</div>
+      <div class="attendance-filters__controls">
+        <%= label_tag :start_at, "Occurring After" do %>
+          <span>Occurring After</span>
+          <%= date_field_tag :start_at, @start_at, id: "start_at" %>
+        <% end %>
+        <%= label_tag :end_at, "Occurring Before" do %>
+          <span>Occurring Before</span>
+          <%= date_field_tag :end_at, @end_at, id: "end_at" %>
+        <% end %>
+        <%= submit_tag "Apply", name: nil, class: "button button--small" %>
+        <%= link_to "Clear", admin_roster_path(@member) %>
+      </div>
+    </div>
+  <% end %>
+
   <h2>Events attended: <span id="attendance-count"><%= @attendances.size %></span></h2>
 
   <% if @attendances.any? %>
@@ -38,6 +56,10 @@
       </table>
     </div>
   <% else %>
-    <p id="no-attendance" class="muted">No attendance recorded yet.</p>
+    <% if @start_at.present? || @end_at.present? %>
+      <p id="no-attendance" class="muted">No attendance records within this time frame.</p>
+    <% else %>
+      <p id="no-attendance" class="muted">No attendance recorded yet.</p>
+    <% end %>
   <% end %>
 </section>

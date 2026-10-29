@@ -8,7 +8,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us27_admin_member_profiles_spec.rb",
                          "line_number":  24,
-                         "run_time":  1.004798479,
+                         "run_time":  0.393114089,
                          "pending_message":  null
                      },
                      {
@@ -18,7 +18,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us27_admin_member_profiles_spec.rb",
                          "line_number":  38,
-                         "run_time":  0.279501849,
+                         "run_time":  0.129008362,
                          "pending_message":  null
                      },
                      {
@@ -28,7 +28,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us27_admin_member_profiles_spec.rb",
                          "line_number":  47,
-                         "run_time":  0.112950998,
+                         "run_time":  0.075469372,
                          "pending_message":  null
                      },
                      {
@@ -38,7 +38,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us27_admin_member_profiles_spec.rb",
                          "line_number":  55,
-                         "run_time":  0.132444726,
+                         "run_time":  0.071009037,
                          "pending_message":  null
                      },
                      {
@@ -48,7 +48,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us27_admin_member_profiles_spec.rb",
                          "line_number":  63,
-                         "run_time":  0.07995825,
+                         "run_time":  0.041777399,
                          "pending_message":  null
                      },
                      {
@@ -58,7 +58,7 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us27_admin_member_profiles_spec.rb",
                          "line_number":  73,
-                         "run_time":  0.215044056,
+                         "run_time":  0.105764766,
                          "pending_message":  null
                      },
                      {
@@ -68,16 +68,36 @@
                          "status":  "passed",
                          "file_path":  "./spec/requests/us27_admin_member_profiles_spec.rb",
                          "line_number":  99,
-                         "run_time":  0.139939537,
+                         "run_time":  0.077477077,
+                         "pending_message":  null
+                     },
+                     {
+                         "id":  "./spec/requests/us27_admin_member_profiles_spec.rb[1:3:1]",
+                         "description":  "T-US27-8 (sunny): filters attendances inclusively by event date",
+                         "full_description":  "US-27 Admin member profiles AC-27.3: filter a member\u0027s attendances T-US27-8 (sunny): filters attendances inclusively by event date",
+                         "status":  "passed",
+                         "file_path":  "./spec/requests/us27_admin_member_profiles_spec.rb",
+                         "line_number":  144,
+                         "run_time":  0.133725238,
+                         "pending_message":  null
+                     },
+                     {
+                         "id":  "./spec/requests/us27_admin_member_profiles_spec.rb[1:3:2]",
+                         "description":  "T-US27-9 (rainy): shows a filtered empty state when no attendances match",
+                         "full_description":  "US-27 Admin member profiles AC-27.3: filter a member\u0027s attendances T-US27-9 (rainy): shows a filtered empty state when no attendances match",
+                         "status":  "passed",
+                         "file_path":  "./spec/requests/us27_admin_member_profiles_spec.rb",
+                         "line_number":  153,
+                         "run_time":  0.109001636,
                          "pending_message":  null
                      }
                  ],
     "summary":  {
-                    "duration":  1.970094266,
-                    "example_count":  7,
+                    "duration":  1.140684205,
+                    "example_count":  9,
                     "failure_count":  0,
                     "pending_count":  0,
                     "errors_outside_of_examples_count":  0
                 },
-    "summary_line":  "7 examples, 0 failures"
+    "summary_line":  "9 examples, 0 failures"
 }

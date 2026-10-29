@@ -77,6 +77,8 @@ Choose a member's first or last name to open their profile. It includes their na
 
 Records are ordered by event date, newest first. If no attendance is recorded, the page displays an empty-state message. Use **Back to roster** to return.
 
+Use **Occurring After** and **Occurring Before** to limit the attendance table by event date. Each selected date is inclusive. Choose **Apply** to filter or **Clear** to restore the complete attendance record.
+
 Member identity and attendance are sensitive information. Access and share them only for authorized chapter work. The roster and profile are read-only: they do not record check-ins or correct attendance.
 
 ## Managing events

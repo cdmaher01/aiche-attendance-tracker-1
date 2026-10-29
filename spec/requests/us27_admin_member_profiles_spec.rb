@@ -108,4 +108,54 @@ RSpec.describe "US-27 Admin member profiles", type: :request do
                expect(empty_state).to include("No attendance recorded yet")
           end
      end
+
+     describe "AC-27.3: filter a member's attendances" do
+          let!(:fall_meeting) do
+               Event.create!(
+                 event_name: "Fall General Meeting",
+                 event_time: Time.zone.local(2026, 9, 10, 18, 0),
+                 event_type: "General Meeting"
+               )
+          end
+          let!(:resume_workshop) do
+               Event.create!(
+                 event_name: "Resume Workshop",
+                 event_time: Time.zone.local(2026, 9, 24, 17, 30),
+                 event_type: "Professional Development"
+               )
+          end
+
+          before do
+               Attendance.create!(
+                 member:,
+                 event: fall_meeting,
+                 role_at_check_in: member.role,
+                 time_of_check_in: fall_meeting.event_time + 5.minutes
+               )
+               Attendance.create!(
+                 member:,
+                 event: resume_workshop,
+                 role_at_check_in: member.role,
+                 time_of_check_in: resume_workshop.event_time + 5.minutes
+               )
+               sign_in_as(admin)
+          end
+
+          it "T-US27-8 (sunny): filters attendances inclusively by event date" do
+               get admin_roster_path(member), params: { start_at: "2026-09-24", end_at: "2026-09-24" }
+
+               expect(response).to have_http_status(:ok)
+               names = html.css("table.attendance-table tbody tr td:first-child").map(&:text)
+               expect(names).to eq([ "Resume Workshop" ])
+               expect(html.at_css("#attendance-count").text.strip).to eq("1")
+          end
+
+          it "T-US27-9 (rainy): shows a filtered empty state when no attendances match" do
+               get admin_roster_path(member), params: { start_at: "2026-10-01", end_at: "2026-10-31" }
+
+               expect(response).to have_http_status(:ok)
+               expect(html.css("table.attendance-table tbody tr")).to be_empty
+               expect(html.at_css("#no-attendance").text).to include("No attendance records within this time frame")
+          end
+     end
 end
