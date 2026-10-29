@@ -1,5 +1,5 @@
 Inspecting 75 files
-C..C.CCRCCCC..R.C.C........C....CC..C.CC.CCC..CCCCCC.CCC.CCCCC..CCCCCCC.C..
+C....C.RCRCR..R.C..........C.............CCC..C......CCC.CCCCC........C....
 
 Offenses:
 
@@ -9,132 +9,24 @@ Gemfile:25:101: C: Layout/LineLength: Line is too long. [111/100]
 Gemfile:45:101: C: Layout/LineLength: Line is too long. [111/100]
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
                                                                                                     ^^^^^^^^^^^
-app/controllers/admin/dashboards_controller.rb:2:1: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-  class DashboardsController < BaseController
-^^
-app/controllers/admin/dashboards_controller.rb:4:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    def show; end
-  ^^
 app/controllers/admin/events_controller.rb:53:101: C: Layout/LineLength: Line is too long. [118/100]
                  params.require(:event).permit(:event_name, :event_time, :event_location, :event_info, :event_type_id,
                                                                                                     ^^^^^^^^^^^^^^^^^^
-app/controllers/admin/members_controller.rb:2:1: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-  before_action :set_member, only: [ :edit, :update, :destroy ]
-^^
-app/controllers/admin/members_controller.rb:5:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    @member = Member.new
-  ^^
-app/controllers/admin/members_controller.rb:9:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    @member = Member.new(member_params)
-  ^^
-app/controllers/admin/members_controller.rb:12:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      redirect_to admin_roster_index_path, notice: "Member created successfully."
-    ^^
-app/controllers/admin/members_controller.rb:14:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      render :new, status: :unprocessable_entity
-    ^^
-app/controllers/admin/members_controller.rb:22:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    if @member.update(member_params)
-  ^^
-app/controllers/admin/members_controller.rb:23:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      redirect_to admin_roster_index_path, notice: "Member updated successfully."
-    ^^
-app/controllers/admin/members_controller.rb:25:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      render :edit, status: :unprocessable_entity
-    ^^
-app/controllers/admin/members_controller.rb:30:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    @member.destroy
-  ^^
-app/controllers/admin/members_controller.rb:36:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 0) spaces for indented_internal_methods indentation.
-  def set_member
-  
-app/controllers/admin/members_controller.rb:37:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    @member = Member.find(params[:id])
-  ^^
-app/controllers/admin/members_controller.rb:41:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    params.require(:member).permit(
-  ^^
 app/controllers/admin/privileges_controller.rb:29:11: R: Metrics/MethodLength: Method has too many lines. [11/10]
           def revoke ...
           ^^^^^^^^^^
-app/controllers/admin/roster_controller.rb:4:1: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-  class RosterController < BaseController
-^^
-app/controllers/admin/roster_controller.rb:5:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    FILTER_KEYS = %i[name classification role major sort direction].freeze
-  ^^
-app/controllers/admin/roster_controller.rb:9:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      @filters = roster_filters
-    ^^
-app/controllers/admin/roster_controller.rb:24:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      @member = Member.includes(:role).find(params[:id])
-    ^^
-app/controllers/admin/roster_controller.rb:28:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      head :not_found
-    ^^
-app/controllers/admin/roster_controller.rb:34:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 0) spaces for indented_internal_methods indentation.
-    def roster_filters
-    
-app/controllers/admin/roster_controller.rb:35:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      FILTER_KEYS.index_with { |key| params[key].is_a?(String) ? params[key] : nil }.with_indifferent_access
-    ^^
-app/controllers/admin/roster_controller.rb:35:101: C: [Correctable] Layout/LineLength: Line is too long. [108/100]
-      FILTER_KEYS.index_with { |key| params[key].is_a?(String) ? params[key] : nil }.with_indifferent_access
-                                                                                                    ^^^^^^^^
-app/controllers/admin/roster_controller.rb:38:4: C: [Correctable] Layout/TrailingEmptyLines: Final newline missing.
-end
-   
-app/controllers/api/attendance_controller.rb:2:1: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-  skip_before_action :verify_authenticity_token
-^^
-app/controllers/api/attendance_controller.rb:5:3: R: Metrics/MethodLength: Method has too many lines. [22/10]
-  def create ...
-  ^^^^^^^^^^
-app/controllers/api/attendance_controller.rb:6:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    event = Event.find(params[:id])
-  ^^
-app/controllers/api/attendance_controller.rb:32:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    head :not_found
-  ^^
-app/controllers/api/attendance_controller.rb:34:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    render json: { error: e.message }, status: :unprocessable_entity
-  ^^
-app/controllers/api/attendance_controller.rb:39:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 0) spaces for indented_internal_methods indentation.
-  def verify_api_key
-  
-app/controllers/api/attendance_controller.rb:40:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    api_key = ENV["ATTENDANCE_API_KEY"]
-  ^^
+app/controllers/admin/roster_controller.rb:33:101: C: Layout/LineLength: Line is too long. [101/100]
+            # Read-only filter values; anything that isn't a plain string (e.g. name[]=x) is ignored.
+                                                                                                    ^
+app/controllers/api/attendance_controller.rb:5:6: R: Metrics/MethodLength: Method has too many lines. [22/10]
+     def create ...
+     ^^^^^^^^^^
 app/controllers/application_controller.rb:3:101: C: Layout/LineLength: Line is too long. [112/100]
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
                                                                                                     ^^^^^^^^^^^^
-app/controllers/attendances_controller.rb:2:1: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-  before_action :require_admin
-^^
-app/controllers/attendances_controller.rb:4:3: R: Metrics/MethodLength: Method has too many lines. [24/10]
-  def create ...
-  ^^^^^^^^^^
-app/controllers/attendances_controller.rb:5:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    @event = Event.find(params[:event_id])
-  ^^
-app/controllers/attendances_controller.rb:10:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      member.assign_attributes(
-    ^^
-app/controllers/attendances_controller.rb:24:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      attendance.time_of_check_in         = Time.current
-    ^^
-app/controllers/attendances_controller.rb:29:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      redirect_to event_path(@event), alert: "#{member.full_name} is already recorded for this event."
-    ^^
-app/controllers/attendances_controller.rb:29:101: C: [Correctable] Layout/LineLength: Line is too long. [102/100]
-      redirect_to event_path(@event), alert: "#{member.full_name} is already recorded for this event."
-                                                                                                    ^^
-app/controllers/attendances_controller.rb:33:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    redirect_to event_path(Event.find(params[:event_id])), alert: "Error: #{e.message}"
-  ^^
-app/controllers/attendances_controller.rb:37:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    @attendance = Attendance.find(params[:id])
-  ^^
+app/controllers/attendances_controller.rb:4:6: R: Metrics/MethodLength: Method has too many lines. [25/10]
+     def create ...
+     ^^^^^^^^^^
 app/controllers/events_controller.rb:10:6: R: Metrics/MethodLength: Method has too many lines. [27/10]
      def index ...
      ^^^^^^^^^
@@ -147,51 +39,9 @@ app/controllers/sessions_controller.rb:24:101: C: Layout/LineLength: Line is too
 app/controllers/sessions_controller.rb:27:101: C: Layout/LineLength: Line is too long. [120/100]
                            alert: "That account doesn't have administrator access. Please use the member login instead."
                                                                                                     ^^^^^^^^^^^^^^^^^^^^
-app/helpers/admin/roster_helper.rb:3:1: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-  ROSTER_COLUMNS = [
-^^
-app/helpers/admin/roster_helper.rb:9:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    Member::ROSTER_SORTS.include?(filters[:sort]) ? filters[:sort] : "last_name"
-  ^^
-app/helpers/admin/roster_helper.rb:13:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    filters[:direction] == "desc"
-  ^^
-app/helpers/admin/roster_helper.rb:19:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    active    = roster_sort_column(filters) == column
-  ^^
-app/helpers/admin/roster_helper.rb:22:101: C: [Correctable] Layout/LineLength: Line is too long. [104/100]
-    arrow     = tag.span(roster_sort_descending?(filters) ? "▼" : "▲", aria: { hidden: true }) if active
-                                                                                                    ^^^^
-app/helpers/admin/roster_helper.rb:26:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      safe_join([ label, arrow ].compact, " ")
-    ^^
-app/helpers/admin/roster_helper.rb:31:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    return "none" unless roster_sort_column(filters) == column
-  ^^
-app/helpers/admin/roster_helper.rb:37:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    value.presence || "—"
-  ^^
 app/models/attendance.rb:15:101: C: Layout/LineLength: Line is too long. [105/100]
           self.role_at_check_in = value.is_a?(String) ? Role.find_or_create_by!(role_name: value) : value
                                                                                                     ^^^^^
-app/models/member.rb:122:4: C: [Correctable] Layout/TrailingEmptyLines: Final newline missing.
-end
-   
-app/models/role.rb:5:3: C: [Correctable] Layout/IndentationConsistency: Inconsistent indentation detected.
-  validates :role_name, presence: true, uniqueness: true
-  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-app/models/role.rb:8:3: C: [Correctable] Layout/IndentationConsistency: Inconsistent indentation detected.
-  scope :in_roster_order, -> { order(Arel.sql(Member::ROLE_RANK_SQL).asc.nulls_last, :role_name) }
-  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-spec/helpers/admin/members_helper_spec.rb:14:1: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-  pending "add some examples to (or delete) #{__FILE__}"
-^^
-spec/helpers/api/attendance_helper_spec.rb:14:1: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-  pending "add some examples to (or delete) #{__FILE__}"
-^^
-spec/helpers/attendances_helper_spec.rb:14:1: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-  pending "add some examples to (or delete) #{__FILE__}"
-^^
 spec/models/core_models_spec.rb:12:101: C: Layout/LineLength: Line is too long. [123/100]
      # T-database_setup-1: Empty member and event records should fail validation because their required fields are missing.
                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^
@@ -249,273 +99,6 @@ spec/requests/admin/events_spec.rb:109:101: C: Layout/LineLength: Line is too lo
 spec/requests/admin/events_spec.rb:110:101: C: Layout/LineLength: Line is too long. [114/100]
                                                    event_location: "ZACH 102", event_info: "Original description",
                                                                                                     ^^^^^^^^^^^^^^
-spec/requests/admin/members_spec.rb:4:1: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-  before { host! "localhost" }
-^^
-spec/requests/admin/members_spec.rb:10:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    {
-  ^^
-spec/requests/admin/members_spec.rb:20:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    it "T-16.1: allows an admin to access the new member form" do
-  ^^
-spec/requests/admin/members_spec.rb:21:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      sign_in_as(admin)
-    ^^
-spec/requests/admin/members_spec.rb:29:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      sign_in_as(member)
-    ^^
-spec/requests/admin/members_spec.rb:39:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    it "T-16.1: allows an admin to access a member edit form" do
-  ^^
-spec/requests/admin/members_spec.rb:40:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      sign_in_as(admin)
-    ^^
-spec/requests/admin/members_spec.rb:48:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      sign_in_as(member)
-    ^^
-spec/requests/admin/members_spec.rb:58:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    it "creates a member and assigns the Member role" do
-  ^^
-spec/requests/admin/members_spec.rb:59:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      sign_in_as(admin)
-    ^^
-spec/requests/admin/members_spec.rb:62:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        post admin_members_path, params: { member: member_attributes.merge(role: "Admin") }
-      ^^
-spec/requests/admin/members_spec.rb:72:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      sign_in_as(admin)
-    ^^
-spec/requests/admin/members_spec.rb:75:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        post admin_members_path, params: { member: member_attributes.merge(email: "") }
-      ^^
-spec/requests/admin/members_spec.rb:83:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      sign_in_as(member)
-    ^^
-spec/requests/admin/members_spec.rb:86:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        post admin_members_path, params: { member: member_attributes }
-      ^^
-spec/requests/admin/members_spec.rb:94:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    it "updates permitted member attributes without changing the role" do
-  ^^
-spec/requests/admin/members_spec.rb:95:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      sign_in_as(admin)
-    ^^
-spec/requests/admin/members_spec.rb:98:101: C: [Correctable] Layout/LineLength: Line is too long. [102/100]
-            params: { member: { first_name: "Updated", email: "updated@example.com", role: "Admin" } }
-                                                                                                    ^^
-spec/requests/admin/members_spec.rb:110:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      sign_in_as(admin)
-    ^^
-spec/requests/admin/members_spec.rb:121:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      sign_in_as(member)
-    ^^
-spec/requests/admin/members_spec.rb:132:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    it "deletes a member" do
-  ^^
-spec/requests/admin/members_spec.rb:133:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      sign_in_as(admin)
-    ^^
-spec/requests/admin/members_spec.rb:136:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        delete admin_member_path(managed_member)
-      ^^
-spec/requests/admin/members_spec.rb:144:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      sign_in_as(member)
-    ^^
-spec/requests/admin/members_spec.rb:147:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        delete admin_member_path(managed_member)
-      ^^
-spec/requests/admin/roster_spec.rb:4:1: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-  before { host! "localhost" }
-^^
-spec/requests/admin/roster_spec.rb:15:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    before do
-  ^^
-spec/requests/admin/roster_spec.rb:16:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      get admin_login_path
-    ^^
-spec/requests/admin/roster_spec.rb:23:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      get admin_roster_index_path
-    ^^
-spec/requests/admin/roster_spec.rb:28:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      get admin_roster_index_path
-    ^^
-spec/requests/admin/roster_spec.rb:34:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      get admin_roster_index_path
-    ^^
-spec/requests/admin/roster_spec.rb:42:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      get admin_roster_index_path, params: { name: "Jane" }
-    ^^
-spec/requests/admin/roster_spec.rb:48:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      get admin_roster_index_path, params: { major: "CHEN" }
-    ^^
-spec/requests/admin/roster_spec.rb:54:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      get admin_roster_index_path, params: { classification: "Senior" }
-    ^^
-spec/requests/admin/roster_spec.rb:60:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      get admin_roster_index_path, params: { role: "Officer" }
-    ^^
-spec/requests/admin/roster_spec.rb:66:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      get admin_roster_index_path, params: { sort: "last_name" }
-    ^^
-spec/requests/admin/roster_spec.rb:71:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      get admin_roster_index_path, params: { sort: "major" }
-    ^^
-spec/requests/admin/roster_spec.rb:76:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      get admin_roster_index_path, params: { major: "ZZZZ" }
-    ^^
-spec/requests/admin/roster_spec.rb:82:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      get admin_roster_index_path, params: { sort: "invalid_column" }
-    ^^
-spec/requests/admin/roster_spec.rb:88:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    before do
-  ^^
-spec/requests/admin/roster_spec.rb:89:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      sign_in_as(member1)
-    ^^
-spec/requests/admin/roster_spec.rb:95:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      get admin_roster_index_path
-    ^^
-spec/requests/admin/roster_spec.rb:102:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    it "T-26.1: redirects guest away from roster" do
-  ^^
-spec/requests/admin/roster_spec.rb:103:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      get admin_roster_index_path
-    ^^
-spec/requests/admin/roster_spec.rb:107:4: C: [Correctable] Layout/TrailingEmptyLines: Final newline missing.
-end
-   
-spec/requests/api/attendance_spec.rb:4:1: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-  before { host! "localhost" }
-^^
-spec/requests/api/attendance_spec.rb:35:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    before do
-  ^^
-spec/requests/api/attendance_spec.rb:36:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      allow(ENV).to receive(:[]).and_call_original
-    ^^
-spec/requests/api/attendance_spec.rb:42:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      post "/api/attendance", params: valid_params.to_json, headers: valid_headers
-    ^^
-spec/requests/api/attendance_spec.rb:48:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      expect {
-    ^^
-spec/requests/api/attendance_spec.rb:49:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        post "/api/attendance", params: valid_params.to_json, headers: valid_headers
-      ^^
-spec/requests/api/attendance_spec.rb:55:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      new_params = valid_params.merge(email: "new@tamu.edu",
-    ^^
-spec/requests/api/attendance_spec.rb:59:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        post "/api/attendance", params: new_params.to_json, headers: valid_headers
-      ^^
-spec/requests/api/attendance_spec.rb:65:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      new_params = valid_params.merge(email: "new2@tamu.edu",
-    ^^
-spec/requests/api/attendance_spec.rb:79:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      new_params = valid_params.merge(email: "new3@tamu.edu",
-    ^^
-spec/requests/api/attendance_spec.rb:87:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      post "/api/attendance",
-    ^^
-spec/requests/api/attendance_spec.rb:94:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      post "/api/attendance",
-    ^^
-spec/requests/api/attendance_spec.rb:101:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      post "/api/attendance",
-    ^^
-spec/requests/api/attendance_spec.rb:108:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      post "/api/attendance",
-    ^^
-spec/requests/attendances_spec.rb:4:1: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-  before { host! "localhost" }
-^^
-spec/requests/attendances_spec.rb:14:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    Attendance.create!(event: event, member: member,
-  ^^
-spec/requests/attendances_spec.rb:23:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    it "T-16.1: adds existing member to attendance" do
-  ^^
-spec/requests/attendances_spec.rb:24:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      expect {
-    ^^
-spec/requests/attendances_spec.rb:25:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        post event_attendances_path(event), params: { email: member.email }
-      ^^
-spec/requests/attendances_spec.rb:32:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      Attendance.create!(event: event, member: member,
-    ^^
-spec/requests/attendances_spec.rb:36:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        post event_attendances_path(event), params: { email: member.email }
-      ^^
-spec/requests/attendances_spec.rb:42:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      post event_attendances_path(event), params: { email: member.email }
-    ^^
-spec/requests/attendances_spec.rb:48:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      expect {
-    ^^
-spec/requests/attendances_spec.rb:49:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        post event_attendances_path(event), params: {
-      ^^
-spec/requests/attendances_spec.rb:61:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    it "T-16.1: allows an admin to remove an attendee for an event" do
-  ^^
-spec/requests/attendances_spec.rb:62:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      attendance
-    ^^
-spec/requests/attendances_spec.rb:65:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        delete attendance_path(attendance)
-      ^^
-spec/requests/attendances_spec.rb:73:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      attendance
-    ^^
-spec/requests/attendances_spec.rb:77:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        delete attendance_path(attendance)
-      ^^
-spec/requests/events_spec.rb:4:1: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-  before { host! "localhost" }
-^^
-spec/requests/events_spec.rb:6:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    let(:member) { Member.create!(first_name: "Test", last_name: "User",
-  ^^
-spec/requests/events_spec.rb:19:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      before do
-    ^^
-spec/requests/events_spec.rb:20:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        sign_in_as(member)
-      ^^
-spec/requests/events_spec.rb:25:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        get "/events/#{event.id}"
-      ^^
-spec/requests/events_spec.rb:30:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        get "/events/#{event.id}"
-      ^^
-spec/requests/events_spec.rb:35:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        get "/events/#{event.id}"
-      ^^
-spec/requests/events_spec.rb:40:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        get "/events/#{event.id}"
-      ^^
-spec/requests/events_spec.rb:45:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        get "/events/#{event.id}"
-      ^^
-spec/requests/events_spec.rb:50:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        get "/events/#{event.id}"
-      ^^
-spec/requests/events_spec.rb:55:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        get "/events/-1"
-      ^^
-spec/requests/events_spec.rb:60:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        get "/events/#{event.id}"
-      ^^
-spec/requests/events_spec.rb:66:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      before do
-    ^^
-spec/requests/events_spec.rb:67:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        get admin_login_path
-      ^^
-spec/requests/events_spec.rb:73:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        get "/events/#{event.id}"
-      ^^
 spec/requests/sessions_spec.rb:25:101: C: Layout/LineLength: Line is too long. [133/100]
      # T-SESS-3 (rainy): A signed-in member who opens either login page again is sent to their dashboard instead of logging in twice.
                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -555,432 +138,162 @@ spec/requests/us12_admin_privileges_spec.rb:93:101: C: Layout/LineLength: Line i
 spec/requests/us12_admin_privileges_spec.rb:108:101: C: Layout/LineLength: Line is too long. [101/100]
           # T-US12-4-1 (sunny): Any admin, not just the President, can grant and revoke admin status.
                                                                                                     ^
-spec/requests/us13_admin_roster_spec.rb:16:1: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-  let!(:admin) { add_member("Avery", "Adams", role: "President", classification: "Senior", major: "CHEN") }
-^^
-spec/requests/us13_admin_roster_spec.rb:16:101: C: [Correctable] Layout/LineLength: Line is too long. [107/100]
-  let!(:admin) { add_member("Avery", "Adams", role: "President", classification: "Senior", major: "CHEN") }
-                                                                                                    ^^^^^^^
-spec/requests/us13_admin_roster_spec.rb:17:101: C: [Correctable] Layout/LineLength: Line is too long. [111/100]
-  let!(:maya)  { add_member("Maya",  "Patel",    role: "Officer", classification: "Junior",    major: "CHEN") }
-                                                                                                    ^^^^^^^^^^^
-spec/requests/us13_admin_roster_spec.rb:18:101: C: [Correctable] Layout/LineLength: Line is too long. [111/100]
-  let!(:ethan) { add_member("Ethan", "Nguyen",   role: "Officer", classification: "Sophomore", major: "BMEN") }
-                                                                                                    ^^^^^^^^^^^
-spec/requests/us13_admin_roster_spec.rb:19:101: C: [Correctable] Layout/LineLength: Line is too long. [111/100]
-  let!(:sofia) { add_member("Sofia", "Martinez", role: "Member",  classification: "Freshman",  major: "CHEN") }
-                                                                                                    ^^^^^^^^^^^
-spec/requests/us13_admin_roster_spec.rb:20:101: C: [Correctable] Layout/LineLength: Line is too long. [111/100]
-  let!(:liam)  { add_member("Liam",  "Okafor",   role: "Member",  classification: "Senior",    major: "CHEM") }
-                                                                                                    ^^^^^^^^^^^
-spec/requests/us13_admin_roster_spec.rb:21:101: C: [Correctable] Layout/LineLength: Line is too long. [103/100]
-  let!(:zoe)   { add_member("Zoe",   "Brooks",   role: "Member") } # no classification or major on file
-                                                                                                    ^^^
-spec/requests/us13_admin_roster_spec.rb:22:101: C: [Correctable] Layout/LineLength: Line is too long. [111/100]
-  let!(:riley) { add_member("Riley", "Ito",      role: "Admin",   classification: "Graduate",  major: "MEEN") }
-                                                                                                    ^^^^^^^^^^^
-spec/requests/us13_admin_roster_spec.rb:28:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    Member.create!(first_name: first, last_name: last, email: "#{first}.#{last}@tamu.edu".downcase,
-  ^^
-spec/requests/us13_admin_roster_spec.rb:33:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    Event.create!(event_name: name, event_time: time, event_type: type)
-  ^^
-spec/requests/us13_admin_roster_spec.rb:37:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    Attendance.create!(member:, event:, role_at_check_in: role, time_of_check_in: event.event_time + 5.minutes)
-  ^^
-spec/requests/us13_admin_roster_spec.rb:37:101: C: [Correctable] Layout/LineLength: Line is too long. [111/100]
-    Attendance.create!(member:, event:, role_at_check_in: role, time_of_check_in: event.event_time + 5.minutes)
-                                                                                                    ^^^^^^^^^^^
-spec/requests/us13_admin_roster_spec.rb:41:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    get admin_roster_index_path, params: query
-  ^^
-spec/requests/us13_admin_roster_spec.rb:47:77: C: Naming/BlockParameterName: Block parameter must be at least 2 characters long.
-  def option_texts(name) = html.css("select[name='#{name}'] option").map { |o| o.text.strip }
-                                                                            ^
-spec/requests/us13_admin_roster_spec.rb:57:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    row = table_rows.find { |r| r.at_css("td").text.strip == last_name }
-  ^^
-spec/requests/us13_admin_roster_spec.rb:57:30: C: Naming/BlockParameterName: Block parameter must be at least 2 characters long.
-    row = table_rows.find { |r| r.at_css("td").text.strip == last_name }
-                             ^
-spec/requests/us13_admin_roster_spec.rb:62:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    before { sign_in_as(admin) }
-  ^^
-spec/requests/us13_admin_roster_spec.rb:65:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      it "T-US13-1 (sunny): The admin dashboard links to the member roster" do
-    ^^
-spec/requests/us13_admin_roster_spec.rb:66:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        get admin_dashboard_path
-      ^^
-spec/requests/us13_admin_roster_spec.rb:68:101: C: Layout/LineLength: Line is too long. [101/100]
-        expect(html.at_css("a[href='#{admin_roster_index_path}']")&.text).to include("Member roster")
-                                                                                                    ^
-spec/requests/us13_admin_roster_spec.rb:71:101: C: Layout/LineLength: Line is too long. [106/100]
-      it "T-US13-2 (sunny): The roster shows a member/officer table with a sort button on every column" do
-                                                                                                    ^^^^^^
-spec/requests/us13_admin_roster_spec.rb:72:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster
-      ^^
-spec/requests/us13_admin_roster_spec.rb:73:101: C: [Correctable] Layout/LineLength: Line is too long. [110/100]
-        headers = html.css("table.roster-table thead th").first(6).map { |th| th.text.gsub(/[▲▼]/, "").strip }
-                                                                                                    ^^^^^^^^^^
-spec/requests/us13_admin_roster_spec.rb:75:101: C: [Correctable] Layout/LineLength: Line is too long. [104/100]
-        expect(headers).to eq([ "Last name", "First name", "Email", "Role", "Major", "Classification" ])
-                                                                                                    ^^^^
-spec/requests/us13_admin_roster_spec.rb:80:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster
-      ^^
-spec/requests/us13_admin_roster_spec.rb:86:101: C: Layout/LineLength: Line is too long. [104/100]
-      it "T-US13-4 (sunny): Each row shows the member's name, email, role, major, and classification" do
-                                                                                                    ^^^^
-spec/requests/us13_admin_roster_spec.rb:87:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster
-      ^^
-spec/requests/us13_admin_roster_spec.rb:89:101: C: [Correctable] Layout/LineLength: Line is too long. [122/100]
-        expect(row_cells("Patel").first(6)).to eq([ "Patel", "Maya", "maya.patel@tamu.edu", "Officer", "CHEN", "Junior" ])
-                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^
-spec/requests/us13_admin_roster_spec.rb:92:101: C: Layout/LineLength: Line is too long. [107/100]
-      it "T-US13-5 (rainy): A missing major or classification is shown as \"—\" instead of a blank cell" do
-                                                                                                    ^^^^^^^
-spec/requests/us13_admin_roster_spec.rb:93:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster
-      ^^
-spec/requests/us13_admin_roster_spec.rb:95:101: C: [Correctable] Layout/LineLength: Line is too long. [114/100]
-        expect(row_cells("Brooks").first(6)).to eq([ "Brooks", "Zoe", "zoe.brooks@tamu.edu", "Member", "—", "—" ])
-                                                                                                    ^^^^^^^^^^^^^^
-spec/requests/us13_admin_roster_spec.rb:98:101: C: Layout/LineLength: Line is too long. [103/100]
-      it "T-US13-6 (rainy): With only the admin in the system, the table still renders with one row" do
-                                                                                                    ^^^
-spec/requests/us13_admin_roster_spec.rb:99:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        Member.where.not(id: admin.id).delete_all
-      ^^
-spec/requests/us13_admin_roster_spec.rb:107:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        add_member("<b>Bold</b>", "Html", role: "Member")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:116:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      it "T-US13-8 (sunny): The roster has a search bar" do
-    ^^
-spec/requests/us13_admin_roster_spec.rb:117:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster
-      ^^
-spec/requests/us13_admin_roster_spec.rb:123:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(name: "maya")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:128:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(name: "PATEL")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:133:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(name: "pAt")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:138:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(name: "maya PATEL")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:143:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(name: "ETHAN.NGUYEN@")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:148:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(name: "   okafor   ")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:153:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(name: "Maya")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:157:101: C: Layout/LineLength: Line is too long. [103/100]
-      it "T-US13-16 (rainy): A search with no matches shows an empty-state message and a count of 0" do
-                                                                                                    ^^^
-spec/requests/us13_admin_roster_spec.rb:158:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(name: "Nobody Here")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:167:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(name: "    ")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:172:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(name: "%")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:179:101: C: Layout/LineLength: Line is too long. [110/100]
-      it "T-US13-19 (rainy): A SQL-injection search returns no rows and leaves the members table unchanged" do
-                                                                                                    ^^^^^^^^^^
-spec/requests/us13_admin_roster_spec.rb:180:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(name: "' OR '1'='1")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:187:101: C: Layout/LineLength: Line is too long. [106/100]
-      it "T-US13-20 (rainy): A malformed (array) search parameter is ignored and all members are shown" do
-                                                                                                    ^^^^^^
-spec/requests/us13_admin_roster_spec.rb:188:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        get admin_roster_index_path, params: { name: [ "Patel" ] }
-      ^^
-spec/requests/us13_admin_roster_spec.rb:196:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      it "T-US13-21 (sunny): The classification dropdown lists \"All classifications\" plus Freshman through Graduate" do
-    ^^
-spec/requests/us13_admin_roster_spec.rb:196:101: C: Layout/LineLength: Line is too long. [121/100]
-      it "T-US13-21 (sunny): The classification dropdown lists \"All classifications\" plus Freshman through Graduate" do
-                                                                                                    ^^^^^^^^^^^^^^^^^^^^^
-spec/requests/us13_admin_roster_spec.rb:197:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster
-      ^^
-spec/requests/us13_admin_roster_spec.rb:203:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(classification: "Junior")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:208:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(classification: "Senior")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:213:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(classification: "Senior", name: "liam")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:218:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(classification: "Junior")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:222:101: C: Layout/LineLength: Line is too long. [102/100]
-      it "T-US13-26 (rainy): A blank classification shows all members, including unclassified ones" do
-                                                                                                    ^^
-spec/requests/us13_admin_roster_spec.rb:223:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(classification: "")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:227:101: C: Layout/LineLength: Line is too long. [115/100]
-      it "T-US13-27 (rainy): An unknown classification in the URL returns HTTP 200 with the empty-state message" do
-                                                                                                    ^^^^^^^^^^^^^^^
-spec/requests/us13_admin_roster_spec.rb:228:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(classification: "Wizard")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:235:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(classification: "junior")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:241:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      it "T-US13-29 (sunny): The role dropdown lists roles in order Member, Admin, Officer, President" do
-    ^^
-spec/requests/us13_admin_roster_spec.rb:241:101: C: Layout/LineLength: Line is too long. [105/100]
-      it "T-US13-29 (sunny): The role dropdown lists roles in order Member, Admin, Officer, President" do
+spec/requests/us13_admin_roster_spec.rb:35:101: C: Layout/LineLength: Line is too long. [105/100]
+          Member.create!(first_name: first, last_name: last, email: "#{first}.#{last}@tamu.edu".downcase,
                                                                                                     ^^^^^
-spec/requests/us13_admin_roster_spec.rb:242:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster
-      ^^
-spec/requests/us13_admin_roster_spec.rb:243:101: C: [Correctable] Layout/LineLength: Line is too long. [102/100]
-        expect(option_texts("role")).to eq([ "All roles", "Member", "Admin", "Officer", "President" ])
-                                                                                                    ^^
-spec/requests/us13_admin_roster_spec.rb:247:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster
-      ^^
-spec/requests/us13_admin_roster_spec.rb:252:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(role: "Officer")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:257:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(role: "Admin")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:262:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(major: "CHEN")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:267:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(role: "Member", major: "CHEN", classification: "Freshman", name: "sofia")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:271:101: C: Layout/LineLength: Line is too long. [107/100]
-      it "T-US13-35 (sunny): The member count updates with the filter, and \"Clear\" resets all filters" do
-                                                                                                    ^^^^^^^
-spec/requests/us13_admin_roster_spec.rb:272:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(role: "Officer")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:280:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(major: "chen")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:285:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(role: "officer")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:289:101: C: Layout/LineLength: Line is too long. [103/100]
-      it "T-US13-38 (rainy): An unknown role or major returns HTTP 200 with the empty-state message" do
-                                                                                                    ^^^
-spec/requests/us13_admin_roster_spec.rb:290:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(role: "Wizard")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:300:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(role: "Officer", classification: "Freshman")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:308:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      it "T-US13-40 (sunny): The table is sorted by last name A→Z by default" do
-    ^^
-spec/requests/us13_admin_roster_spec.rb:309:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster
-      ^^
-spec/requests/us13_admin_roster_spec.rb:315:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(sort: "last_name", direction: "desc")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:320:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(sort: "first_name")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:325:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(sort: "email")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:330:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(sort: "role")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:334:101: C: Layout/LineLength: Line is too long. [103/100]
-      it "T-US13-45 (sunny): Sorting by role descending orders President → Officer → Admin → Member" do
-                                                                                                    ^^^
-spec/requests/us13_admin_roster_spec.rb:335:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(sort: "role", direction: "desc")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:339:101: C: Layout/LineLength: Line is too long. [115/100]
-      it "T-US13-46 (sunny): Sorting by classification orders Freshman → Sophomore → Junior → Senior → Graduate" do
-                                                                                                    ^^^^^^^^^^^^^^^
-spec/requests/us13_admin_roster_spec.rb:340:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(sort: "classification")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:344:101: C: Layout/LineLength: Line is too long. [115/100]
-      it "T-US13-47 (sunny): Sorting by classification descending orders Graduate → Freshman, blanks still last" do
-                                                                                                    ^^^^^^^^^^^^^^^
-spec/requests/us13_admin_roster_spec.rb:345:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(sort: "classification", direction: "desc")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:350:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(sort: "major")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:355:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(sort: "major", direction: "desc")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:359:101: C: Layout/LineLength: Line is too long. [106/100]
-      it "T-US13-50 (sunny): A sort button flips direction when clicked again and keeps active filters" do
-                                                                                                    ^^^^^^
-spec/requests/us13_admin_roster_spec.rb:360:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(classification: "Senior")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:361:101: C: [Correctable] Layout/LineLength: Line is too long. [118/100]
-        expect(sort_link("last_name")["href"]).to include("sort=last_name", "direction=desc", "classification=Senior")
-                                                                                                    ^^^^^^^^^^^^^^^^^^
-spec/requests/us13_admin_roster_spec.rb:362:101: C: [Correctable] Layout/LineLength: Line is too long. [107/100]
-        expect(sort_link("role")["href"]).to include("sort=role", "direction=asc", "classification=Senior")
-                                                                                                    ^^^^^^^
-spec/requests/us13_admin_roster_spec.rb:370:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(name: "I", role: "Member", sort: "classification")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:375:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        add_member("Dana", "adler", role: "Member")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:381:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(sort: "password")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:387:101: C: Layout/LineLength: Line is too long. [107/100]
-      it "T-US13-54 (rainy): SQL injected into the sort parameter is ignored and the table is unchanged" do
-                                                                                                    ^^^^^^^
-spec/requests/us13_admin_roster_spec.rb:388:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(sort: "last_name; DROP TABLE members;--")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:396:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster(sort: "last_name", direction: "sideways")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:400:101: C: Layout/LineLength: Line is too long. [101/100]
-      it "T-US13-56 (rainy): A member with a role outside the standard list sorts after President" do
-                                                                                                    ^
-spec/requests/us13_admin_roster_spec.rb:401:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        add_member("Tess", "Abbott", role: "Treasurer")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:408:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      it "T-US13-57 (sunny): A 4-letter major code matches the major format and is accepted" do
-    ^^
-spec/requests/us13_admin_roster_spec.rb:409:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        expect(Member::MAJOR_FORMAT).to match("CHEN")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:410:101: C: [Correctable] Layout/LineLength: Line is too long. [124/100]
-        expect(Member.new(first_name: "A", last_name: "B", email: "ab@tamu.edu", role: "Member", major: "CHEN")).to be_valid
-                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^
-spec/requests/us13_admin_roster_spec.rb:414:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        member = add_member("Case", "Test", role: "Member", major: "  chen ")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:419:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        member = Member.new(first_name: "A", last_name: "B", email: "ab@tamu.edu", role: "Member",
-      ^^
-spec/requests/us13_admin_roster_spec.rb:426:101: C: Layout/LineLength: Line is too long. [113/100]
-      it "T-US13-60 (rainy): A major shorter or longer than 4 letters, or with digits or symbols, is rejected" do
-                                                                                                    ^^^^^^^^^^^^^
-spec/requests/us13_admin_roster_spec.rb:427:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        %w[CHE CHENG CH3N CH-N].each do |code|
-      ^^
-spec/requests/us13_admin_roster_spec.rb:428:9: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-          member = Member.new(first_name: "A", last_name: "B", email: "ab@tamu.edu", role: "Member", major: code)
-        ^^
-spec/requests/us13_admin_roster_spec.rb:428:101: C: [Correctable] Layout/LineLength: Line is too long. [113/100]
-          member = Member.new(first_name: "A", last_name: "B", email: "ab@tamu.edu", role: "Member", major: code)
-                                                                                                    ^^^^^^^^^^^^^
-spec/requests/us13_admin_roster_spec.rb:434:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        member = add_member("Blank", "Major", role: "Member", major: "   ")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:439:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        Member.delete_all
-      ^^
-spec/requests/us13_admin_roster_spec.rb:447:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      let!(:meeting)  { add_event("Fall General Meeting", Time.zone.local(2026, 9, 10, 18, 0)) }
-    ^^
-spec/requests/us13_admin_roster_spec.rb:448:101: C: [Correctable] Layout/LineLength: Line is too long. [126/100]
-      let!(:workshop) { add_event("Resume Workshop", Time.zone.local(2026, 9, 24, 17, 30), type: "Professional Development") }
-                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
-spec/requests/us13_admin_roster_spec.rb:451:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        check_in(maya, meeting)
-      ^^
-spec/requests/us13_admin_roster_spec.rb:457:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        roster
-      ^^
-spec/requests/us13_admin_roster_spec.rb:458:36: C: Naming/BlockParameterName: Block parameter must be at least 2 characters long.
-        links = table_rows.find { |r| r.at_css("td").text.strip == "Patel" }.css("a").map { |a| a["href"] }
+spec/requests/us13_admin_roster_spec.rb:55:80: C: Naming/BlockParameterName: Block parameter must be at least 2 characters long.
+     def option_texts(name) = html.css("select[name='#{name}'] option").map { |o| o.text.strip }
+                                                                               ^
+spec/requests/us13_admin_roster_spec.rb:67:36: C: Naming/BlockParameterName: Block parameter must be at least 2 characters long.
+          row = table_rows.find { |r| r.at_css("td").text.strip == last_name }
                                    ^
-spec/requests/us13_admin_roster_spec.rb:458:94: C: Naming/BlockParameterName: Block parameter must be at least 2 characters long.
-        links = table_rows.find { |r| r.at_css("td").text.strip == "Patel" }.css("a").map { |a| a["href"] }
-                                                                                             ^
-spec/requests/us13_admin_roster_spec.rb:458:101: C: [Correctable] Layout/LineLength: Line is too long. [107/100]
-        links = table_rows.find { |r| r.at_css("td").text.strip == "Patel" }.css("a").map { |a| a["href"] }
-                                                                                                    ^^^^^^^
-spec/requests/us13_admin_roster_spec.rb:463:101: C: Layout/LineLength: Line is too long. [109/100]
-      it "T-US13-64 (sunny): The attendance page shows the member's details and number of events attended" do
-                                                                                                    ^^^^^^^^^
-spec/requests/us13_admin_roster_spec.rb:464:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        get admin_roster_path(maya)
-      ^^
-spec/requests/us13_admin_roster_spec.rb:472:101: C: Layout/LineLength: Line is too long. [140/100]
-      it "T-US13-65 (sunny): The attendance page lists each event attended, newest first, with date, role at check-in, and check-in time" do
-                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-spec/requests/us13_admin_roster_spec.rb:473:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        get admin_roster_path(maya)
-      ^^
-spec/requests/us13_admin_roster_spec.rb:477:101: C: [Correctable] Layout/LineLength: Line is too long. [103/100]
-        expect(cells).to eq([ "Resume Workshop", "Thu, Sep 24, 2026 · 5:30 PM", "Officer", "5:35 PM" ])
+spec/requests/us13_admin_roster_spec.rb:78:101: C: Layout/LineLength: Line is too long. [113/100]
+                    expect(html.at_css("a[href='#{admin_roster_index_path}']")&.text).to include("Member roster")
+                                                                                                    ^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:81:101: C: Layout/LineLength: Line is too long. [115/100]
+               it "T-US13-2 (sunny): The roster shows a member/officer table with a sort button on every column" do
+                                                                                                    ^^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:91:101: C: Layout/LineLength: Line is too long. [106/100]
+               it "T-US13-3 (sunny): All members and officers are listed, and the member count matches" do
+                                                                                                    ^^^^^^
+spec/requests/us13_admin_roster_spec.rb:98:101: C: Layout/LineLength: Line is too long. [113/100]
+               it "T-US13-4 (sunny): Each row shows the member's name, email, role, major, and classification" do
+                                                                                                    ^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:101:101: C: Layout/LineLength: Line is too long. [103/100]
+                    expect(row_cells("Patel").first(6)).to eq([ "Patel", "Maya", "maya.patel@tamu.edu",
                                                                                                     ^^^
-spec/requests/us13_admin_roster_spec.rb:481:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        get admin_roster_path(maya)
-      ^^
-spec/requests/us13_admin_roster_spec.rb:483:101: C: Layout/LineLength: Line is too long. [118/100]
-        expect(html.at_css("table.attendance-table a[href='#{event_path(workshop)}']")&.text).to eq("Resume Workshop")
-                                                                                                    ^^^^^^^^^^^^^^^^^^
-spec/requests/us13_admin_roster_spec.rb:487:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        get admin_roster_path(maya)
-      ^^
-spec/requests/us13_admin_roster_spec.rb:492:101: C: Layout/LineLength: Line is too long. [105/100]
-      it "T-US13-68 (rainy): A member with no attendance sees an empty-state message and a count of 0" do
+spec/requests/us13_admin_roster_spec.rb:105:101: C: Layout/LineLength: Line is too long. [116/100]
+               it "T-US13-5 (rainy): A missing major or classification is shown as \"—\" instead of a blank cell" do
+                                                                                                    ^^^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:108:101: C: Layout/LineLength: Line is too long. [104/100]
+                    expect(row_cells("Brooks").first(6)).to eq([ "Brooks", "Zoe", "zoe.brooks@tamu.edu",
+                                                                                                    ^^^^
+spec/requests/us13_admin_roster_spec.rb:112:101: C: Layout/LineLength: Line is too long. [112/100]
+               it "T-US13-6 (rainy): With only the admin in the system, the table still renders with one row" do
+                                                                                                    ^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:133:101: C: Layout/LineLength: Line is too long. [110/100]
+                    expect(html.at_css("form#roster-filters input[type='search'][name='name']")).not_to be_nil
+                                                                                                    ^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:171:101: C: Layout/LineLength: Line is too long. [112/100]
+               it "T-US13-16 (rainy): A search with no matches shows an empty-state message and a count of 0" do
+                                                                                                    ^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:193:101: C: Layout/LineLength: Line is too long. [119/100]
+               it "T-US13-19 (rainy): A SQL-injection search returns no rows and leaves the members table unchanged" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:201:101: C: Layout/LineLength: Line is too long. [115/100]
+               it "T-US13-20 (rainy): A malformed (array) search parameter is ignored and all members are shown" do
+                                                                                                    ^^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:210:101: C: Layout/LineLength: Line is too long. [130/100]
+               it "T-US13-21 (sunny): The classification dropdown lists \"All classifications\" plus Freshman through Graduate" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:217:101: C: Layout/LineLength: Line is too long. [103/100]
+               it "T-US13-22 (sunny): Filtering by one classification returns only matching members" do
+                                                                                                    ^^^
+spec/requests/us13_admin_roster_spec.rb:222:101: C: Layout/LineLength: Line is too long. [101/100]
+               it "T-US13-23 (sunny): Filtering by Senior returns every senior, officers included" do
+                                                                                                    ^
+spec/requests/us13_admin_roster_spec.rb:237:101: C: Layout/LineLength: Line is too long. [111/100]
+               it "T-US13-26 (rainy): A blank classification shows all members, including unclassified ones" do
+                                                                                                    ^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:242:101: C: Layout/LineLength: Line is too long. [124/100]
+               it "T-US13-27 (rainy): An unknown classification in the URL returns HTTP 200 with the empty-state message" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:256:101: C: Layout/LineLength: Line is too long. [114/100]
+               it "T-US13-29 (sunny): The role dropdown lists roles in order Member, Admin, Officer, President" do
+                                                                                                    ^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:262:101: C: Layout/LineLength: Line is too long. [104/100]
+               it "T-US13-30 (sunny): The major dropdown lists the 4-letter major codes on file, A→Z" do
+                                                                                                    ^^^^
+spec/requests/us13_admin_roster_spec.rb:273:101: C: Layout/LineLength: Line is too long. [101/100]
+               it "T-US13-32 (sunny): Filtering by Admin returns only members with the Admin role" do
+                                                                                                    ^
+spec/requests/us13_admin_roster_spec.rb:288:101: C: Layout/LineLength: Line is too long. [116/100]
+               it "T-US13-35 (sunny): The member count updates with the filter, and \"Clear\" resets all filters" do
+                                                                                                    ^^^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:306:101: C: Layout/LineLength: Line is too long. [112/100]
+               it "T-US13-38 (rainy): An unknown role or major returns HTTP 200 with the empty-state message" do
+                                                                                                    ^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:316:101: C: Layout/LineLength: Line is too long. [105/100]
+               it "T-US13-39 (rainy): Filters that match no one together show the empty-state message" do
                                                                                                     ^^^^^
-spec/requests/us13_admin_roster_spec.rb:493:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        get admin_roster_path(liam)
-      ^^
-spec/requests/us13_admin_roster_spec.rb:501:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        get admin_roster_path(sofia)
-      ^^
-spec/requests/us13_admin_roster_spec.rb:508:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        maya.update!(role: "Admin")
-      ^^
-spec/requests/us13_admin_roster_spec.rb:515:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        get admin_roster_path(id: 0)
-      ^^
-spec/requests/us13_admin_roster_spec.rb:521:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        check_in(liam, add_event("<script>alert(1)</script>", Time.zone.local(2026, 9, 30, 12, 0)))
-      ^^
-spec/requests/us13_admin_roster_spec.rb:531:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    it "T-US13-73 (rainy): A general member is redirected away from the roster" do
-  ^^
-spec/requests/us13_admin_roster_spec.rb:532:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      sign_in_as(sofia)
-    ^^
-spec/requests/us13_admin_roster_spec.rb:539:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      sign_in_as(maya)
-    ^^
-spec/requests/us13_admin_roster_spec.rb:546:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      sign_in_as(sofia)
-    ^^
-spec/requests/us13_admin_roster_spec.rb:553:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      roster
-    ^^
+spec/requests/us13_admin_roster_spec.rb:348:101: C: Layout/LineLength: Line is too long. [101/100]
+               it "T-US13-44 (sunny): Sorting by role orders Member → Admin → Officer → President" do
+                                                                                                    ^
+spec/requests/us13_admin_roster_spec.rb:354:101: C: Layout/LineLength: Line is too long. [112/100]
+               it "T-US13-45 (sunny): Sorting by role descending orders President → Officer → Admin → Member" do
+                                                                                                    ^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:360:101: C: Layout/LineLength: Line is too long. [124/100]
+               it "T-US13-46 (sunny): Sorting by classification orders Freshman → Sophomore → Junior → Senior → Graduate" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:366:101: C: Layout/LineLength: Line is too long. [124/100]
+               it "T-US13-47 (sunny): Sorting by classification descending orders Graduate → Freshman, blanks still last" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:378:101: C: Layout/LineLength: Line is too long. [105/100]
+               it "T-US13-49 (sunny): Sorting by major descending orders codes Z→A, blanks still last" do
+                                                                                                    ^^^^^
+spec/requests/us13_admin_roster_spec.rb:384:101: C: Layout/LineLength: Line is too long. [115/100]
+               it "T-US13-50 (sunny): A sort button flips direction when clicked again and keeps active filters" do
+                                                                                                    ^^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:386:101: C: Layout/LineLength: Line is too long. [105/100]
+                    expect(sort_link("last_name")["href"]).to include("sort=last_name", "direction=desc",
+                                                                                                    ^^^^^
+spec/requests/us13_admin_roster_spec.rb:407:101: C: Layout/LineLength: Line is too long. [108/100]
+               it "T-US13-53 (rainy): An invalid sort column falls back to the default sort by last name" do
+                                                                                                    ^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:414:101: C: Layout/LineLength: Line is too long. [116/100]
+               it "T-US13-54 (rainy): SQL injected into the sort parameter is ignored and the table is unchanged" do
+                                                                                                    ^^^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:427:101: C: Layout/LineLength: Line is too long. [110/100]
+               it "T-US13-56 (rainy): A member with a role outside the standard list sorts after President" do
+                                                                                                    ^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:435:101: C: Layout/LineLength: Line is too long. [104/100]
+               it "T-US13-57 (sunny): A 4-letter major code matches the major format and is accepted" do
+                                                                                                    ^^^^
+spec/requests/us13_admin_roster_spec.rb:437:101: C: Layout/LineLength: Line is too long. [108/100]
+                    expect(Member.new(first_name: "A", last_name: "B", email: "ab@tamu.edu", role: "Member",
+                                                                                                    ^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:441:101: C: Layout/LineLength: Line is too long. [108/100]
+               it "T-US13-58 (sunny): A major is saved in capitals, ignoring case and surrounding spaces" do
+                                                                                                    ^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:447:101: C: Layout/LineLength: Line is too long. [110/100]
+                    member = Member.new(first_name: "A", last_name: "B", email: "ab@tamu.edu", role: "Member",
+                                                                                                    ^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:454:101: C: Layout/LineLength: Line is too long. [122/100]
+               it "T-US13-60 (rainy): A major shorter or longer than 4 letters, or with digits or symbols, is rejected" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:488:101: C: Layout/LineLength: Line is too long. [105/100]
+               it "T-US13-63 (sunny): Each member's name in the roster links to their attendance page" do
+                                                                                                    ^^^^^
+spec/requests/us13_admin_roster_spec.rb:490:48: C: Naming/BlockParameterName: Block parameter must be at least 2 characters long.
+                    links = table_rows.find { |r|
+                                               ^
+spec/requests/us13_admin_roster_spec.rb:491:69: C: Naming/BlockParameterName: Block parameter must be at least 2 characters long.
+             r.at_css("td").text.strip == "Patel" }.css("a").map { |a| a["href"] }
+                                                                    ^
+spec/requests/us13_admin_roster_spec.rb:496:101: C: Layout/LineLength: Line is too long. [118/100]
+               it "T-US13-64 (sunny): The attendance page shows the member's details and number of events attended" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:506:101: C: Layout/LineLength: Line is too long. [149/100]
+               it "T-US13-65 (sunny): The attendance page lists each event attended, newest first, with date, role at check-in, and check-in time" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:512:101: C: Layout/LineLength: Line is too long. [102/100]
+                    expect(cells).to eq([ "Resume Workshop", "Thu, Sep 24, 2026 · 5:30 PM", "Officer",
+                                                                                                    ^^
+spec/requests/us13_admin_roster_spec.rb:516:101: C: Layout/LineLength: Line is too long. [102/100]
+               it "T-US13-66 (sunny): Each event on the attendance page links to that event's page" do
+                                                                                                    ^^
+spec/requests/us13_admin_roster_spec.rb:519:101: C: Layout/LineLength: Line is too long. [130/100]
+                    expect(html.at_css("table.attendance-table a[href='#{event_path(workshop)}']")&.text).to eq("Resume Workshop")
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:528:101: C: Layout/LineLength: Line is too long. [114/100]
+               it "T-US13-68 (rainy): A member with no attendance sees an empty-state message and a count of 0" do
+                                                                                                    ^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:543:101: C: Layout/LineLength: Line is too long. [107/100]
+               it "T-US13-70 (rainy): The role at check-in is kept even after the member's role changes" do
+                                                                                                    ^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:576:101: C: Layout/LineLength: Line is too long. [103/100]
+          it "T-US13-74 (rainy): An officer without admin status is redirected away from the roster" do
+                                                                                                    ^^^
 spec/requests/us1_events_gui_spec.rb:9:101: C: Layout/LineLength: Line is too long. [101/100]
           Event.create!(event_name: name, event_time: 1.week.from_now, event_type: "General Meeting",
                                                                                                     ^
@@ -1047,10 +360,7 @@ spec/requests/us23_admin_login_spec.rb:118:101: C: Layout/LineLength: Line is to
 spec/requests/us23_admin_login_spec.rb:127:101: C: Layout/LineLength: Line is too long. [106/100]
           # T-US23-12 (sunny): The admin dashboard provides entry points for events and member management.
                                                                                                     ^^^^^^
-spec/requests/us23_admin_login_spec.rb:141:101: C: [Correctable] Layout/LineLength: Line is too long. [101/100]
-               expect(response.body).to include(%(href="#{new_admin_member_path}"), "Add New Member")
-                                                                                                    ^
-spec/requests/us23_admin_login_spec.rb:144:101: C: Layout/LineLength: Line is too long. [118/100]
+spec/requests/us23_admin_login_spec.rb:145:101: C: Layout/LineLength: Line is too long. [118/100]
           # T-US23-14 (sunny): The admin's navigation links to both the admin dashboard and their own attendance page.
                                                                                                     ^^^^^^^^^^^^^^^^^^
 spec/requests/us2_events_table_spec.rb:11:101: C: Layout/LineLength: Line is too long. [101/100]
@@ -1080,332 +390,83 @@ spec/requests/us2_events_table_spec.rb:80:101: C: Layout/LineLength: Line is too
 spec/requests/us2_events_table_spec.rb:83:101: C: Layout/LineLength: Line is too long. [112/100]
                                                 event_location: "Rudder Theatre", event_info: "Meet employers.")
                                                                                                     ^^^^^^^^^^^^
-spec/requests/us3_member_attendance_spec.rb:6:1: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-  let!(:member) { create_member(email: "ada@example.com", first_name: "Ada") }
-^^
-spec/requests/us3_member_attendance_spec.rb:10:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    Event.create!(event_name: name, event_time: time, event_location: "ZACH 102",
-  ^^
-spec/requests/us3_member_attendance_spec.rb:15:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    Attendance.create!(member:, event:, time_of_check_in: time,
-  ^^
-spec/requests/us3_member_attendance_spec.rb:20:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    let!(:older_event) { create_event("Older Meeting", time: Time.zone.local(2025, 3, 10, 18)) }
-  ^^
-spec/requests/us3_member_attendance_spec.rb:23:101: C: Layout/LineLength: Line is too long. [116/100]
-    # T-3.1.1 (sunny): Two historical events show the count and accurate Event, Location, Date & Time, newest first.
-                                                                                                    ^^^^^^^^^^^^^^^^
-spec/requests/us3_member_attendance_spec.rb:25:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      record_attendance(member, older_event, time: Time.zone.local(2025, 3, 10, 17, 45))
-    ^^
-spec/requests/us3_member_attendance_spec.rb:40:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      record_attendance(member, older_event, time: Time.zone.local(2025, 3, 10, 17, 40))
-    ^^
-spec/requests/us3_member_attendance_spec.rb:52:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      record_attendance(other_member, newer_event, time: Time.zone.local(2025, 4, 10, 17, 45))
-    ^^
-spec/requests/us3_member_attendance_spec.rb:64:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    it "T-3.2.1 shows only the signed-in member's attendance" do
-  ^^
-spec/requests/us3_member_attendance_spec.rb:65:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      own_event = create_event("Ada Meeting", time: Time.zone.local(2025, 3, 10, 18))
-    ^^
-spec/requests/us3_member_attendance_spec.rb:79:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      ada_event = create_event("Ada Meeting", time: Time.zone.local(2025, 3, 10, 18))
-    ^^
-spec/requests/us3_member_attendance_spec.rb:99:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    it "T-3.3.1 filters attended events inclusively by date" do
-  ^^
-spec/requests/us3_member_attendance_spec.rb:100:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      before_range = create_event("Before Range", time: Time.zone.local(2025, 3, 9, 23, 59))
-    ^^
-spec/requests/us3_member_attendance_spec.rb:105:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        record_attendance(member, event, time: event.event_time - 15.minutes)
-      ^^
-spec/requests/us3_member_attendance_spec.rb:119:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      event = create_event("Past Meeting", time: Time.zone.local(2025, 3, 10, 18))
-    ^^
-spec/requests/us3_member_attendance_spec.rb:128:101: C: Layout/LineLength: Line is too long. [102/100]
-      expect(response.body).not_to include("No attendance recorded yet. Check in at your next event!")
-                                                                                                    ^^
-spec/requests/us3_member_attendance_spec.rb:132:101: C: Layout/LineLength: Line is too long. [107/100]
-    # T-3.3.3 (sunny, extra edge case): A start-only filter and an end-only filter each apply on their own.
+spec/requests/us3_member_attendance_spec.rb:25:101: C: Layout/LineLength: Line is too long. [122/100]
+          # T-3.1.1 (sunny): Two historical events show the count and accurate Event, Location, Date & Time, newest first.
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us3_member_attendance_spec.rb:38:101: C: Layout/LineLength: Line is too long. [104/100]
+               expect(response.body.index("Newer Meeting")).to be < response.body.index("Older Meeting")
+                                                                                                    ^^^^
+spec/requests/us3_member_attendance_spec.rb:54:101: C: Layout/LineLength: Line is too long. [103/100]
+          # T-3.1.3 (rainy): A member with no attendance sees a zero count and the encouraging message.
+                                                                                                    ^^^
+spec/requests/us3_member_attendance_spec.rb:63:101: C: Layout/LineLength: Line is too long. [107/100]
+                                                "No attendance recorded yet. Check in at your next event!")
                                                                                                     ^^^^^^^
-spec/requests/us3_member_attendance_spec.rb:134:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      earlier_event = create_event("Earlier Meeting", time: Time.zone.local(2025, 3, 10, 18))
-    ^^
-spec/requests/us3_member_attendance_spec.rb:137:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        record_attendance(member, event, time: event.event_time - 15.minutes)
-      ^^
-spec/requests/us3_member_attendance_spec.rb:152:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      event = create_event("Past Meeting", time: Time.zone.local(2025, 3, 10, 18))
-    ^^
-spec/requests/us3_member_attendance_spec.rb:167:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    it "T-3.4.1 links to a page that displays the event's information" do
-  ^^
-spec/requests/us3_member_attendance_spec.rb:168:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      event = create_event("Linked Meeting", time: Time.zone.local(2025, 3, 10, 18))
-    ^^
-spec/requests/us4_member_login_spec.rb:6:1: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-  let!(:member)       { create_member(email: "sofia@example.com", first_name: "Sofia") }
-^^
-spec/requests/us4_member_login_spec.rb:11:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    it "links to the member login page from the homepage" do
-  ^^
-spec/requests/us4_member_login_spec.rb:12:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      get root_path
-    ^^
-spec/requests/us4_member_login_spec.rb:21:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      get login_path
-    ^^
-spec/requests/us4_member_login_spec.rb:25:101: C: Layout/LineLength: Line is too long. [109/100]
-                                       'action="/auth/google_oauth2"', 'method="post"', 'data-turbo="false"')
-                                                                                                    ^^^^^^^^^
-spec/requests/us4_member_login_spec.rb:31:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      get "/auth/google_oauth2"
-    ^^
-spec/requests/us4_member_login_spec.rb:38:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      sign_in_with_google("stranger@gmail.com")
-    ^^
-spec/requests/us4_member_login_spec.rb:47:101: C: Layout/LineLength: Line is too long. [119/100]
-    # T-US4-5 (rainy): Cancelling on Google's screen (or any OAuth error) shows a friendly message instead of crashing.
-                                                                                                    ^^^^^^^^^^^^^^^^^^^
-spec/requests/us4_member_login_spec.rb:49:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      OmniAuth.config.mock_auth[:google_oauth2] = :access_denied
-    ^^
-spec/requests/us4_member_login_spec.rb:60:101: C: Layout/LineLength: Line is too long. [113/100]
-  describe "AC-4.2: after logging in I'm redirected to my member page with my attendance and a list of events" do
+spec/requests/us3_member_attendance_spec.rb:138:101: C: Layout/LineLength: Line is too long. [111/100]
+               expect(response.body).not_to include("No attendance recorded yet. Check in at your next event!")
+                                                                                                    ^^^^^^^^^^^
+spec/requests/us3_member_attendance_spec.rb:142:101: C: Layout/LineLength: Line is too long. [113/100]
+          # T-3.3.3 (sunny, extra edge case): A start-only filter and an end-only filter each apply on their own.
                                                                                                     ^^^^^^^^^^^^^
-spec/requests/us4_member_login_spec.rb:61:101: C: Layout/LineLength: Line is too long. [102/100]
-    # T-US4-6 (sunny): A member who signs in lands on their personal dashboard with a welcome message.
-                                                                                                    ^^
-spec/requests/us4_member_login_spec.rb:62:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    it "redirects a member to their dashboard after Google sign-in" do
-  ^^
-spec/requests/us4_member_login_spec.rb:63:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      get login_path
-    ^^
-spec/requests/us4_member_login_spec.rb:73:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      attended = Event.create!(event_name: "Resume Workshop", event_time: 3.days.ago,
-    ^^
-spec/requests/us4_member_login_spec.rb:75:101: C: [Correctable] Layout/LineLength: Line is too long. [118/100]
-      Attendance.create!(member: member, event: attended, role_at_check_in: member.role, time_of_check_in: 3.days.ago)
+spec/requests/us3_member_attendance_spec.rb:184:101: C: Layout/LineLength: Line is too long. [101/100]
+               expect(response.body).to include(%(<a href="#{event_path(event)}">Linked Meeting</a>))
+                                                                                                    ^
+spec/requests/us4_member_login_spec.rb:18:101: C: Layout/LineLength: Line is too long. [101/100]
+          # T-US4-2 (sunny): The login page shows a "Sign in with Google" form that POSTs to OmniAuth
+                                                                                                    ^
+spec/requests/us4_member_login_spec.rb:25:101: C: Layout/LineLength: Line is too long. [118/100]
+                                                'action="/auth/google_oauth2"', 'method="post"', 'data-turbo="false"')
                                                                                                     ^^^^^^^^^^^^^^^^^^
-spec/requests/us4_member_login_spec.rb:76:101: C: [Correctable] Layout/LineLength: Line is too long. [106/100]
-      Event.create!(event_name: "Networking Night", event_time: 1.week.from_now, event_type: "Networking")
-                                                                                                    ^^^^^^
-spec/requests/us4_member_login_spec.rb:85:101: C: Layout/LineLength: Line is too long. [130/100]
-    # T-US4-8 (sunny): Login matches the email regardless of capitalization, since Google may use a different case than we stored.
-                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-spec/requests/us4_member_login_spec.rb:87:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      sign_in_with_google("SOFIA@Example.com")
-    ^^
-spec/requests/us4_member_login_spec.rb:92:101: C: Layout/LineLength: Line is too long. [118/100]
-    # T-US4-9 (rainy): A member with no attendance and no upcoming events sees empty-state messages, not a blank page.
-                                                                                                    ^^^^^^^^^^^^^^^^^^
-spec/requests/us4_member_login_spec.rb:94:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      sign_in_as(member)
-    ^^
-spec/requests/us4_member_login_spec.rb:97:101: C: [Correctable] Layout/LineLength: Line is too long. [107/100]
-      expect(response.body).to include("No attendance recorded yet", "No upcoming events have been posted")
-                                                                                                    ^^^^^^^
-spec/requests/us4_member_login_spec.rb:100:101: C: Layout/LineLength: Line is too long. [103/100]
-    # T-US4-10 (rainy): A signed-out visitor cannot open the member page and is sent to the login page.
-                                                                                                    ^^^
-spec/requests/us4_member_login_spec.rb:102:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      get dashboard_path
-    ^^
-spec/requests/us4_member_login_spec.rb:108:101: C: Layout/LineLength: Line is too long. [108/100]
-    # T-US4-11 (rainy): If a member's record is deleted after they sign in, their old session stops working.
+spec/requests/us4_member_login_spec.rb:47:101: C: Layout/LineLength: Line is too long. [125/100]
+          # T-US4-5 (rainy): Cancelling on Google's screen (or any OAuth error) shows a friendly message instead of crashing.
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us4_member_login_spec.rb:60:101: C: Layout/LineLength: Line is too long. [116/100]
+     describe "AC-4.2: after logging in I'm redirected to my member page with my attendance and a list of events" do
+                                                                                                    ^^^^^^^^^^^^^^^^
+spec/requests/us4_member_login_spec.rb:61:101: C: Layout/LineLength: Line is too long. [108/100]
+          # T-US4-6 (sunny): A member who signs in lands on their personal dashboard with a welcome message.
                                                                                                     ^^^^^^^^
-spec/requests/us4_member_login_spec.rb:110:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      sign_in_as(member)
-    ^^
-spec/requests/us4_member_login_spec.rb:117:101: C: Layout/LineLength: Line is too long. [134/100]
-    # T-US4-12 (rainy): A member who opens the admin portal by mistake, then switches to the member login, can still sign in normally.
-                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-spec/requests/us4_member_login_spec.rb:119:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      get admin_login_path
-    ^^
-spec/requests/us4_member_login_spec.rb:127:101: C: Layout/LineLength: Line is too long. [105/100]
-  describe "AC-4.3: my login has fewer privileges than an admin and cannot access other members' data" do
-                                                                                                    ^^^^^
-spec/requests/us4_member_login_spec.rb:128:101: C: Layout/LineLength: Line is too long. [107/100]
-    # T-US4-13 (sunny): The dashboard shows only the signed-in member's attendance, never another member's.
+spec/requests/us4_member_login_spec.rb:75:101: C: Layout/LineLength: Line is too long. [107/100]
+                                        event_location: "ZACH 102", event_type: "Professional Development")
                                                                                                     ^^^^^^^
-spec/requests/us4_member_login_spec.rb:129:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    it "shows only my own attendance" do
-  ^^
-spec/requests/us4_member_login_spec.rb:130:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      mine   = Event.create!(event_name: "My Workshop", event_time: 2.days.ago, event_type: "Workshop")
-    ^^
-spec/requests/us4_member_login_spec.rb:130:101: C: [Correctable] Layout/LineLength: Line is too long. [103/100]
-      mine   = Event.create!(event_name: "My Workshop", event_time: 2.days.ago, event_type: "Workshop")
-                                                                                                    ^^^
-spec/requests/us4_member_login_spec.rb:131:101: C: [Correctable] Layout/LineLength: Line is too long. [104/100]
-      theirs = Event.create!(event_name: "Their Meeting", event_time: 3.days.ago, event_type: "Meeting")
-                                                                                                    ^^^^
-spec/requests/us4_member_login_spec.rb:132:101: C: [Correctable] Layout/LineLength: Line is too long. [114/100]
-      Attendance.create!(member: member, event: mine, role_at_check_in: member.role, time_of_check_in: 2.days.ago)
+spec/requests/us4_member_login_spec.rb:88:101: C: Layout/LineLength: Line is too long. [136/100]
+          # T-US4-8 (sunny): Login matches the email regardless of capitalization, since Google may use a different case than we stored.
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us4_member_login_spec.rb:95:101: C: Layout/LineLength: Line is too long. [124/100]
+          # T-US4-9 (rainy): A member with no attendance and no upcoming events sees empty-state messages, not a blank page.
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us4_member_login_spec.rb:104:101: C: Layout/LineLength: Line is too long. [109/100]
+          # T-US4-10 (rainy): A signed-out visitor cannot open the member page and is sent to the login page.
+                                                                                                    ^^^^^^^^^
+spec/requests/us4_member_login_spec.rb:112:101: C: Layout/LineLength: Line is too long. [114/100]
+          # T-US4-11 (rainy): If a member's record is deleted after they sign in, their old session stops working.
                                                                                                     ^^^^^^^^^^^^^^
-spec/requests/us4_member_login_spec.rb:133:101: C: [Correctable] Layout/LineLength: Line is too long. [128/100]
-      Attendance.create!(member: other_member, event: theirs, role_at_check_in: other_member.role, time_of_check_in: 3.days.ago)
-                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-spec/requests/us4_member_login_spec.rb:144:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      theirs = Event.create!(event_name: "Their Meeting", event_time: 3.days.ago, event_type: "Meeting")
-    ^^
-spec/requests/us4_member_login_spec.rb:144:101: C: [Correctable] Layout/LineLength: Line is too long. [104/100]
-      theirs = Event.create!(event_name: "Their Meeting", event_time: 3.days.ago, event_type: "Meeting")
-                                                                                                    ^^^^
-spec/requests/us4_member_login_spec.rb:158:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      sign_in_as(member)
-    ^^
-spec/requests/us4_member_login_spec.rb:167:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      sign_in_as(member)
-    ^^
-spec/views/admin/members/edit.html.erb_spec.rb:4:1: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-  pending "add some examples to (or delete) #{__FILE__}"
-^^
-spec/views/admin/members/new.html.erb_spec.rb:4:1: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-  pending "add some examples to (or delete) #{__FILE__}"
-^^
-spec/views/admin/roster/index.html.erb_spec.rb:4:1: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-  let!(:member1) { Member.create!(first_name: "Jane", last_name: "Doe",
-^^
-spec/views/admin/roster/index.html.erb_spec.rb:13:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    assign(:members, Member.includes(:role).all)
-  ^^
-spec/views/admin/roster/index.html.erb_spec.rb:21:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    render
-  ^^
-spec/views/admin/roster/index.html.erb_spec.rb:26:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    render
-  ^^
-spec/views/admin/roster/index.html.erb_spec.rb:32:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    render
-  ^^
-spec/views/admin/roster/index.html.erb_spec.rb:38:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    render
-  ^^
-spec/views/admin/roster/index.html.erb_spec.rb:44:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    render
-  ^^
-spec/views/admin/roster/index.html.erb_spec.rb:50:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    render
-  ^^
-spec/views/admin/roster/index.html.erb_spec.rb:57:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    render
-  ^^
-spec/views/admin/roster/index.html.erb_spec.rb:63:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    render
-  ^^
-spec/views/admin/roster/index.html.erb_spec.rb:69:4: C: [Correctable] Layout/TrailingEmptyLines: Final newline missing.
-end
-   
-spec/views/api/attendance/create.html.erb_spec.rb:4:1: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-  pending "add some examples to (or delete) #{__FILE__}"
-^^
-spec/views/attendances/create.html.erb_spec.rb:4:1: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-  pending "add some examples to (or delete) #{__FILE__}"
-^^
-spec/views/attendances/destroy.html.erb_spec.rb:4:1: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-  pending "add some examples to (or delete) #{__FILE__}"
-^^
-spec/views/dashboards/show.html.erb_spec.rb:4:1: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-  let(:member) { Member.create!(first_name: "Ada", last_name: "Lovelace",
-^^
-spec/views/dashboards/show.html.erb_spec.rb:8:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    Event.create!(event_name: "Older Event",
-  ^^
-spec/views/dashboards/show.html.erb_spec.rb:15:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    Event.create!(event_name: "Newer Event",
-  ^^
-spec/views/dashboards/show.html.erb_spec.rb:24:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    Attendance.create!(event: older_event, member:, time_of_check_in: check_in_time - 1.month,
-  ^^
-spec/views/dashboards/show.html.erb_spec.rb:35:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    render
-  ^^
-spec/views/dashboards/show.html.erb_spec.rb:46:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    render
-  ^^
-spec/views/dashboards/show.html.erb_spec.rb:52:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    render
-  ^^
-spec/views/dashboards/show.html.erb_spec.rb:59:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    render
-  ^^
-spec/views/dashboards/show.html.erb_spec.rb:74:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    unsaved_event = Event.new(event_name: "Pageless Event", event_time: Time.zone.parse("2025-05-10 18:00"),
-  ^^
-spec/views/dashboards/show.html.erb_spec.rb:74:101: C: Layout/LineLength: Line is too long. [108/100]
-    unsaved_event = Event.new(event_name: "Pageless Event", event_time: Time.zone.parse("2025-05-10 18:00"),
+spec/requests/us4_member_login_spec.rb:121:101: C: Layout/LineLength: Line is too long. [140/100]
+          # T-US4-12 (rainy): A member who opens the admin portal by mistake, then switches to the member login, can still sign in normally.
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us4_member_login_spec.rb:131:101: C: Layout/LineLength: Line is too long. [108/100]
+     describe "AC-4.3: my login has fewer privileges than an admin and cannot access other members' data" do
                                                                                                     ^^^^^^^^
-spec/views/dashboards/show.html.erb_spec.rb:87:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    before { assign(:attended_events, Event.none) }
-  ^^
-spec/views/dashboards/show.html.erb_spec.rb:90:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      render
-    ^^
-spec/views/dashboards/show.html.erb_spec.rb:97:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      assign(:start_at, "2025-05-01")
-    ^^
-spec/views/events/show.html.erb_spec.rb:5:1: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-  let(:event) { Event.create!(
-^^
-spec/views/events/show.html.erb_spec.rb:19:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    assign(:event, event)
-  ^^
-spec/views/events/show.html.erb_spec.rb:22:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      allow(view).to receive(:current_member).and_return(nil)
-    ^^
-spec/views/events/show.html.erb_spec.rb:28:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    render
-  ^^
-spec/views/events/show.html.erb_spec.rb:34:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    render
-  ^^
-spec/views/events/show.html.erb_spec.rb:40:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    render
-  ^^
-spec/views/events/show.html.erb_spec.rb:46:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    render
-  ^^
-spec/views/events/show.html.erb_spec.rb:52:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    render
-  ^^
-spec/views/events/show.html.erb_spec.rb:57:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    let(:member) { Member.create!(first_name: "Jane", last_name: "Doe",
-  ^^
-spec/views/events/show.html.erb_spec.rb:64:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      assign(:event, event)
-    ^^
-spec/views/events/show.html.erb_spec.rb:68:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        allow(view).to receive(:current_member)
-      ^^
-spec/views/events/show.html.erb_spec.rb:74:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      render
-    ^^
-spec/views/events/show.html.erb_spec.rb:82:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      render
-    ^^
-spec/views/events/show.html.erb_spec.rb:88:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      render
-    ^^
-spec/views/events/show.html.erb_spec.rb:94:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      render
-    ^^
-spec/views/events/show.html.erb_spec.rb:100:3: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-    before do
-  ^^
-spec/views/events/show.html.erb_spec.rb:101:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      assign(:event, event)
-    ^^
-spec/views/events/show.html.erb_spec.rb:105:7: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-        allow(view).to receive(:current_member).and_return(nil)
-      ^^
-spec/views/events/show.html.erb_spec.rb:110:5: C: [Correctable] Layout/IndentationWidth: Use 5 (not 2) spaces for indentation.
-      render
-    ^^
+spec/requests/us4_member_login_spec.rb:132:101: C: Layout/LineLength: Line is too long. [113/100]
+          # T-US4-13 (sunny): The dashboard shows only the signed-in member's attendance, never another member's.
+                                                                                                    ^^^^^^^^^^^^^
+spec/requests/us4_member_login_spec.rb:140:101: C: Layout/LineLength: Line is too long. [107/100]
+               Attendance.create!(member: other_member, event: theirs, role_at_check_in: other_member.role,
+                                                                                                    ^^^^^^^
+spec/requests/us4_member_login_spec.rb:150:101: C: Layout/LineLength: Line is too long. [103/100]
+          # T-US4-14 (rainy): Adding another member's id to the URL does not reveal that member's data.
+                                                                                                    ^^^
+spec/requests/us4_member_login_spec.rb:165:101: C: Layout/LineLength: Line is too long. [106/100]
+          # T-US4-15 (rainy): A signed-in member who types the admin URL is redirected away with an error.
+                                                                                                    ^^^^^^
+spec/views/dashboards/show.html.erb_spec.rb:74:101: C: Layout/LineLength: Line is too long. [114/100]
+          unsaved_event = Event.new(event_name: "Pageless Event", event_time: Time.zone.parse("2025-05-10 18:00"),
+                                                                                                    ^^^^^^^^^^^^^^
+spec/views/dashboards/show.html.erb_spec.rb:93:101: C: Layout/LineLength: Line is too long. [102/100]
+               expect(rendered).to include("No attendance recorded yet. Check in at your next event!")
+                                                                                                    ^^
+spec/views/dashboards/show.html.erb_spec.rb:102:101: C: Layout/LineLength: Line is too long. [106/100]
+               expect(rendered).not_to include("No attendance recorded yet. Check in at your next event!")
+                                                                                                    ^^^^^^
 
-75 files inspected, 468 offenses detected, 348 offenses autocorrectable
+75 files inspected, 155 offenses detected
