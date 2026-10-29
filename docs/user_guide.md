@@ -39,6 +39,7 @@ There is no public sign-up form. If Google sign-in reports that your account is 
 When signed in, the header provides:
 
 - **AIChE Attendance** — returns to the home page.
+- **Help** — opens this guide.
 - **My attendance** — opens your own attendance dashboard.
 - **Events** — opens the chapter event list.
 - **Sign out** — ends the current session.
@@ -91,7 +92,7 @@ Choose an event name from either the event list or your attendance history. The 
 
 #### Check in or correct a missing attendance record
 
-The current member interface does not provide a button or form to record a check-in. **My attendance** shows records that already exist; it does not create them. If you attended an event but do not see it in your history, contact an AIChE officer to have the record checked. This guide does not prescribe an in-app check-in procedure because one is not currently available.
+The member interface does not provide a button or form to record a check-in. Check-ins are recorded by an AIChE administrator. **My attendance** shows records that already exist; it does not create them. If you attended an event but do not see it in your history, contact an AIChE officer to have the record checked.
 
 ## Step-by-step training path
 

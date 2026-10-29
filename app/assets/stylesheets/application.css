@@ -110,3 +110,11 @@ th[aria-sort="ascending"] .sort-link, th[aria-sort="descending"] .sort-link { bo
 .attendee-list ul { margin: 0; padding-left: 1.1rem; }
 .attendee-list p { margin: .25rem 0; }
 @media (max-width: 40rem) { .bar-chart__row { grid-template-columns: 1fr; gap: .25rem; } }
+
+.site-header__left { display: flex; gap: .75rem; align-items: center; }
+.help-switch { margin-bottom: 1rem; }
+.help-guide { max-width: 60rem; line-height: 1.55; }
+.help-guide table { border-collapse: collapse; margin: 1rem 0; display: block; overflow-x: auto; }
+.help-guide th, .help-guide td { border: 1px solid var(--border); padding: .35rem .6rem; text-align: left; vertical-align: top; }
+.help-guide blockquote { border-left: 4px solid var(--brand); margin: 1rem 0; padding: .1rem 1rem; }
+.help-guide code { background: rgba(127,127,127,.15); padding: 0 .25rem; border-radius: 3px; }
