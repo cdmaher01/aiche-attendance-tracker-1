@@ -68,7 +68,7 @@ Choose a column heading to sort by last name, first name, email, role, major, or
 
 ### Review an individual's attendance
 
-Choose a member's first or last name to open their detail page. It includes their name, email, role, major, classification, the number of recorded events attended, and an attendance table with:
+Choose a member's first or last name to open their profile. It includes their name, email, role, major, classification, the number of recorded events attended, and an attendance table with:
 
 - Event name (linked to the event details)
 - Event date and time
@@ -77,7 +77,7 @@ Choose a member's first or last name to open their detail page. It includes thei
 
 Records are ordered by event date, newest first. If no attendance is recorded, the page displays an empty-state message. Use **Back to roster** to return.
 
-Member identity and attendance are sensitive information. Access and share them only for authorized chapter work. The roster is read-only: it does not create members, change their profile information, record check-ins, or correct attendance.
+Member identity and attendance are sensitive information. Access and share them only for authorized chapter work. The roster and profile are read-only: they do not record check-ins or correct attendance.
 
 ## Managing events
 

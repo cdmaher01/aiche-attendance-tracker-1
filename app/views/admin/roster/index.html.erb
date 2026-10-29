@@ -56,8 +56,8 @@
         <tbody>
           <% @members.each do |member| %>
             <tr id="<%= dom_id(member) %>">
-              <td><%= link_to member.last_name, admin_roster_path(member), title: "View #{member.full_name}'s attendance" %></td>
-              <td><%= link_to member.first_name, admin_roster_path(member), title: "View #{member.full_name}'s attendance" %></td>
+              <td><%= link_to member.last_name, admin_roster_path(member), title: "View #{member.full_name}'s profile" %></td>
+              <td><%= link_to member.first_name, admin_roster_path(member), title: "View #{member.full_name}'s profile" %></td>
               <td><%= member.email %></td>
               <td><%= member.role.role_name %></td>
               <td><%= roster_value(member.major) %></td>
