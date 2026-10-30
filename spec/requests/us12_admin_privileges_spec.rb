@@ -9,9 +9,9 @@ RSpec.describe "US-12 Grant and revoke admin status", type: :request do
      let!(:president)    {
  create_member(email: "jordan@example.com", first_name: "Jordan", last_name: "Kim",
 role: "President") }
-    let!(:other_officer) {
-    create_member(email: "casey@example.com",  first_name: "Casey",  last_name: "Lee",
-role: "Officer") }
+     let!(:other_officer) {
+     create_member(email: "casey@example.com",  first_name: "Casey",  last_name: "Lee",
+ role: "Officer") }
      let!(:officer)      {
     create_member(email: "maya@example.com",   first_name: "Maya",   last_name: "Patel",
 role: "Officer") }

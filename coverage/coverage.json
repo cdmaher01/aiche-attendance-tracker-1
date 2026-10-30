@@ -8,9 +8,9 @@
       "RSpec"
     ],
     "project_name": "Rails",
-    "timestamp": "2026-10-30T08:32:32.222+00:00",
+    "timestamp": "2026-10-30T08:48:23.648+00:00",
     "root": "/rails",
-    "commit": "ec3f61d2085e345f24f18a2107e7551de5ae8c58",
+    "commit": "19e02450ddd371042107f857e2686a593a4d0f9b",
     "primary_coverage": "line",
     "line_coverage": true,
     "branch_coverage": false,
@@ -18,12 +18,12 @@
   },
   "total": {
     "lines": {
-      "covered": 456,
+      "covered": 457,
       "missed": 5,
-      "omitted": 452,
-      "total": 461,
-      "percent": 98.91540130151844,
-      "strength": 67.40780911062907
+      "omitted": 456,
+      "total": 462,
+      "percent": 98.91774891774892,
+      "strength": 67.26190476190476
     }
   },
   "coverage": {
@@ -53,10 +53,10 @@
     "app/controllers/admin/dashboards_controller.rb": {
       "source": [
         "module Admin",
-        "  class DashboardsController < BaseController",
-        "    # GET /admin/dashboard",
-        "    def show; end",
-        "  end",
+        "     class DashboardsController < BaseController",
+        "          # GET /admin/dashboard",
+        "          def show; end",
+        "     end",
         "end"
       ],
       "lines": [
@@ -248,60 +248,60 @@
     "app/controllers/admin/members_controller.rb": {
       "source": [
         "class Admin::MembersController < Admin::BaseController",
-        "  before_action :set_member, only: [ :edit, :update, :destroy ]",
-        "  before_action :require_president_for_officer, only: [ :edit, :update, :destroy ]",
+        "     before_action :set_member, only: [ :edit, :update, :destroy ]",
+        "     before_action :require_president_for_officer, only: [ :edit, :update, :destroy ]",
         "",
-        "  def new",
-        "    @member = Member.new",
-        "  end",
+        "     def new",
+        "          @member = Member.new",
+        "     end",
         "",
-        "  def create",
-        "    @member = Member.new(member_params)",
-        "    @member.role = \"Member\"",
-        "    if @member.save",
-        "      redirect_to admin_roster_index_path, notice: \"Member created successfully.\"",
-        "    else",
-        "      render :new, status: :unprocessable_entity",
-        "    end",
-        "  end",
+        "     def create",
+        "          @member = Member.new(member_params)",
+        "          @member.role = \"Member\"",
+        "          if @member.save",
+        "               redirect_to admin_roster_index_path, notice: \"Member created successfully.\"",
+        "          else",
+        "               render :new, status: :unprocessable_entity",
+        "          end",
+        "     end",
         "",
-        "  def edit",
-        "  end",
+        "     def edit",
+        "     end",
         "",
-        "  def update",
-        "    if @member.update(member_params)",
-        "      redirect_to admin_roster_index_path, notice: \"Member updated successfully.\"",
-        "    else",
-        "      render :edit, status: :unprocessable_entity",
-        "    end",
-        "  end",
+        "     def update",
+        "          if @member.update(member_params)",
+        "               redirect_to admin_roster_index_path, notice: \"Member updated successfully.\"",
+        "          else",
+        "               render :edit, status: :unprocessable_entity",
+        "          end",
+        "     end",
         "",
-        "  def destroy",
-        "    @member.destroy",
-        "    redirect_to admin_roster_index_path, notice: \"Member deleted successfully.\"",
-        "  end",
+        "     def destroy",
+        "          @member.destroy",
+        "          redirect_to admin_roster_index_path, notice: \"Member deleted successfully.\"",
+        "     end",
         "",
         "  private",
         "",
-        "  def set_member",
-        "    @member = Member.find(params[:id])",
-        "  end",
+        "       def set_member",
+        "            @member = Member.find(params[:id])",
+        "       end",
         "",
-        "  def require_president_for_officer",
-        "    return if @member.role.role_name == \"Member\" || current_member.role.role_name == \"President\"",
+        "       def require_president_for_officer",
+        "            return if @member.role.role_name == \"Member\" || current_member.role.role_name == \"President\"",
         "",
-        "    redirect_to admin_roster_index_path, notice: \"Only the President can manage Officers.\"",
-        "  end",
+        "            redirect_to admin_roster_index_path, notice: \"Only the President can manage Officers.\"",
+        "       end",
         "",
-        "  def member_params",
-        "    params.require(:member).permit(",
-        "      :first_name,",
-        "      :last_name,",
-        "      :email,",
-        "      :classification,",
-        "      :major",
-        "    )",
-        "  end",
+        "       def member_params",
+        "            params.require(:member).permit(",
+        "              :first_name,",
+        "              :last_name,",
+        "              :email,",
+        "              :classification,",
+        "              :major",
+        "            )",
+        "       end",
         "end"
       ],
       "lines": [
@@ -429,8 +429,8 @@
         "               def set_member",
         "                    @member = Member.find(params[:id])",
         "               end",
-        "          end",
-        "     end"
+        "     end",
+        "end"
       ],
       "lines": [
         1,
@@ -504,42 +504,43 @@
     "app/controllers/admin/roster_controller.rb": {
       "source": [
         "module Admin",
-        "  # US-26 member roster, extended by US-13: case-insensitive search, filters, a sort button on",
-        "  # every column, and a per-member attendance page. Admin::BaseController limits it to admins.",
-        "  class RosterController < BaseController",
-        "    FILTER_KEYS = %i[name classification role major sort direction].freeze",
+        "     # US-26 member roster, extended by US-13: case-insensitive search, filters, a sort button on",
+        "     # every column, and a per-member attendance page. Admin::BaseController limits it to admins.",
+        "     class RosterController < BaseController",
+        "          FILTER_KEYS = %i[name classification role major sort direction].freeze",
         "",
-        "    # GET /admin/roster",
-        "    def index",
-        "      @filters = roster_filters",
-        "      @members = Member.includes(:role)",
-        "                       .roster_search(@filters[:name])",
-        "                       .with_classification(@filters[:classification])",
-        "                       .with_role(@filters[:role])",
-        "                       .with_major(@filters[:major])",
-        "                       .roster_sorted(@filters[:sort], @filters[:direction])",
-        "                       .load",
-        "      @roles  = Role.in_roster_order.pluck(:role_name)",
-        "      @majors = Member.where.not(major: nil).distinct.order(:major).pluck(:major)",
-        "    end",
+        "          # GET /admin/roster",
+        "          def index",
+        "               @filters = roster_filters",
+        "               @members = Member.includes(:role)",
+        "                                .roster_search(@filters[:name])",
+        "                                .with_classification(@filters[:classification])",
+        "                                .with_role(@filters[:role])",
+        "                                .with_major(@filters[:major])",
+        "                                .roster_sorted(@filters[:sort], @filters[:direction])",
+        "                                .load",
+        "               @roles  = Role.in_roster_order.pluck(:role_name)",
+        "               @majors = Member.where.not(major: nil).distinct.order(:major).pluck(:major)",
+        "          end",
         "",
-        "    # GET /admin/roster/:id",
-        "    # US-13: one member's attendance, newest event first.",
-        "    def show",
-        "      @member = Member.includes(:role).find(params[:id])",
-        "      @attendances = @member.attendances.joins(:event).includes(:event, :role_at_check_in)",
-        "                            .order(Event.arel_table[:event_time].desc).load",
-        "    rescue ActiveRecord::RecordNotFound",
-        "      head :not_found",
-        "    end",
+        "          # GET /admin/roster/:id",
+        "          # US-13: one member's attendance, newest event first.",
+        "          def show",
+        "               @member = Member.includes(:role).find(params[:id])",
+        "               @attendances = @member.attendances.joins(:event).includes(:event, :role_at_check_in)",
+        "                                     .order(Event.arel_table[:event_time].desc).load",
+        "             rescue ActiveRecord::RecordNotFound",
+        "                  head :not_found",
+        "          end",
         "",
-        "    private",
+        "       private",
         "",
-        "    # Read-only filter values; anything that isn't a plain string (e.g. name[]=x) is ignored.",
-        "    def roster_filters",
-        "      FILTER_KEYS.index_with { |key| params[key].is_a?(String) ? params[key] : nil }.with_indifferent_access",
-        "    end",
-        "  end",
+        "            # Read-only filter values; anything that isn't a plain string (e.g. name[]=x) is ignored.",
+        "            def roster_filters",
+        "                 FILTER_KEYS.index_with { |key|",
+        "         params[key].is_a?(String) ? params[key] : nil }.with_indifferent_access",
+        "            end",
+        "     end",
         "end"
       ],
       "lines": [
@@ -577,64 +578,65 @@
         null,
         null,
         1,
-        504,
+        72,
+        432,
         null,
         null,
         null
       ],
       "lines_covered_percent": 100.0,
-      "covered_lines": 15,
+      "covered_lines": 16,
       "missed_lines": 0,
       "omitted_lines": 23,
-      "total_lines": 15
+      "total_lines": 16
     },
     "app/controllers/api/attendance_controller.rb": {
       "source": [
         "class Api::AttendanceController < ApplicationController",
-        "  skip_before_action :verify_authenticity_token",
-        "  before_action :verify_api_key",
+        "     skip_before_action :verify_authenticity_token",
+        "     before_action :verify_api_key",
         "",
-        "  def create",
-        "    event = Event.find(params[:id])",
+        "     def create",
+        "          event = Event.find(params[:id])",
         "",
-        "    member = Member.find_or_initialize_by(email: params[:email])",
-        "    member.assign_attributes(",
-        "      first_name:     params[:first_name],",
-        "      last_name:      params[:last_name],",
-        "      classification: params[:classification],",
-        "      major:          params[:major]",
-        "    )",
+        "          member = Member.find_or_initialize_by(email: params[:email])",
+        "          member.assign_attributes(",
+        "            first_name:     params[:first_name],",
+        "            last_name:      params[:last_name],",
+        "            classification: params[:classification],",
+        "            major:          params[:major]",
+        "          )",
         "",
-        "    # role= setter handles string → Role lookup automatically",
-        "    # only set role if member is new — don't overwrite existing role",
-        "    member.role = \"Member\" if member.new_record?",
-        "    member.auto_created = true if member.new_record?",
-        "    member.save!",
+        "          # role= setter handles string → Role lookup automatically",
+        "          # only set role if member is new — don't overwrite existing role",
+        "          member.role = \"Member\" if member.new_record?",
+        "          member.auto_created = true if member.new_record?",
+        "          member.save!",
         "",
-        "    Attendance.create!(",
-        "      event:                    event,",
-        "      member:                   member,",
-        "      time_of_check_in:         params[:timestamp],",
-        "      role_at_time_of_check_in: member.role&.role_name",
-        "    )",
+        "          Attendance.create!(",
+        "            event:                    event,",
+        "            member:                   member,",
+        "            time_of_check_in:         params[:timestamp],",
+        "            role_at_time_of_check_in: member.role&.role_name",
+        "          )",
         "",
-        "    head :ok",
+        "          head :ok",
         "",
-        "  rescue ActiveRecord::RecordNotFound",
-        "    head :not_found",
-        "  rescue ActiveRecord::RecordInvalid => e",
-        "    render json: { error: e.message }, status: :unprocessable_entity",
-        "  end",
+        "        rescue ActiveRecord::RecordNotFound",
+        "             head :not_found",
+        "        rescue ActiveRecord::RecordInvalid => e",
+        "             render json: { error: e.message }, status: :unprocessable_entity",
+        "     end",
         "",
         "  private",
         "",
-        "  def verify_api_key",
-        "    api_key = ENV[\"ATTENDANCE_API_KEY\"]",
-        "    provided_key = request.headers[\"X-Api-Key\"]",
+        "       def verify_api_key",
+        "            api_key = ENV[\"ATTENDANCE_API_KEY\"]",
+        "            provided_key = request.headers[\"X-Api-Key\"]",
         "",
-        "    head :unauthorized unless api_key.present? && provided_key.present? &&",
-        "      ActiveSupport::SecurityUtils.secure_compare(provided_key, api_key)",
-        "  end",
+        "            head :unauthorized unless api_key.present? && provided_key.present? &&",
+        "              ActiveSupport::SecurityUtils.secure_compare(provided_key, api_key)",
+        "       end",
         "end"
       ],
       "lines": [
@@ -715,46 +717,47 @@
     "app/controllers/attendances_controller.rb": {
       "source": [
         "class AttendancesController < ApplicationController",
-        "  before_action :require_admin",
+        "     before_action :require_admin",
         "",
-        "  def create",
-        "    @event = Event.find(params[:event_id])",
+        "     def create",
+        "          @event = Event.find(params[:event_id])",
         "",
-        "    member = Member.find_or_initialize_by(email: params[:email].strip.downcase)",
+        "          member = Member.find_or_initialize_by(email: params[:email].strip.downcase)",
         "",
-        "    if member.new_record?",
-        "      member.assign_attributes(",
-        "        first_name:     params[:first_name],",
-        "        last_name:      params[:last_name],",
-        "        classification: params[:classification],",
-        "        major:          params[:major],",
-        "        role:           \"Member\",",
-        "        auto_created:   true",
-        "      )",
-        "      member.save!",
-        "    end",
+        "          if member.new_record?",
+        "               member.assign_attributes(",
+        "                 first_name:     params[:first_name],",
+        "                 last_name:      params[:last_name],",
+        "                 classification: params[:classification],",
+        "                 major:          params[:major],",
+        "                 role:           \"Member\",",
+        "                 auto_created:   true",
+        "               )",
+        "               member.save!",
+        "          end",
         "",
-        "    attendance = Attendance.find_or_initialize_by(event: @event, member: member)",
+        "          attendance = Attendance.find_or_initialize_by(event: @event, member: member)",
         "",
-        "    if attendance.new_record?",
-        "      attendance.time_of_check_in         = Time.current",
-        "      attendance.role_at_time_of_check_in = member.role&.role_name",
-        "      attendance.save!",
-        "      redirect_to event_path(@event), notice: \"#{member.full_name} added to attendance.\"",
-        "    else",
-        "      redirect_to event_path(@event), alert: \"#{member.full_name} is already recorded for this event.\"",
-        "    end",
+        "          if attendance.new_record?",
+        "               attendance.time_of_check_in         = Time.current",
+        "               attendance.role_at_time_of_check_in = member.role&.role_name",
+        "               attendance.save!",
+        "               redirect_to event_path(@event), notice: \"#{member.full_name} added to attendance.\"",
+        "          else",
+        "               redirect_to event_path(@event),",
+        "      alert: \"#{member.full_name} is already recorded for this event.\"",
+        "          end",
         "",
-        "  rescue ActiveRecord::RecordInvalid => e",
-        "    redirect_to event_path(Event.find(params[:event_id])), alert: \"Error: #{e.message}\"",
-        "  end",
+        "        rescue ActiveRecord::RecordInvalid => e",
+        "             redirect_to event_path(Event.find(params[:event_id])), alert: \"Error: #{e.message}\"",
+        "     end",
         "",
-        "  def destroy",
-        "    @attendance = Attendance.find(params[:id])",
-        "    @event = @attendance.event",
-        "    @attendance.destroy",
-        "    redirect_to event_path(@event), notice: \"Attendee removed successfully.\"",
-        "  end",
+        "     def destroy",
+        "          @attendance = Attendance.find(params[:id])",
+        "          @event = @attendance.event",
+        "          @attendance.destroy",
+        "          redirect_to event_path(@event), notice: \"Attendee removed successfully.\"",
+        "     end",
         "end"
       ],
       "lines": [
@@ -790,6 +793,7 @@
         null,
         null,
         null,
+        null,
         0,
         null,
         null,
@@ -804,7 +808,7 @@
       "lines_covered_percent": 95.23809523809524,
       "covered_lines": 20,
       "missed_lines": 1,
-      "omitted_lines": 21,
+      "omitted_lines": 22,
       "total_lines": 21
     },
     "app/controllers/concerns/authentication.rb": {
@@ -935,18 +939,20 @@
         "class DashboardsController < ApplicationController",
         "     before_action :require_login",
         "",
-        "  # GET /dashboard",
-        "  def show",
-        "    @member          = current_member",
-        "    @start_at        = params[:start_at]",
-        "    @end_at          = params[:end_at]",
-        "    @attended_events = current_member.attended_events",
-        "    @attended_events = @attended_events.where(\"events.event_time >= ?\", Time.zone.parse(@start_at)) if @start_at.present?",
-        "    @attended_events = @attended_events.where(\"events.event_time <= ?\", Time.zone.parse(@end_at)) if @end_at.present?",
-        "    @attended_events = @attended_events.order(event_time: :desc)",
-        "    @attendances_by_event_id = current_member.attendances.index_by(&:event_id)",
-        "    @upcoming_events = Event.upcoming.chronological",
-        "  end",
+        "     # GET /dashboard",
+        "     def show",
+        "          @member          = current_member",
+        "          @start_at        = params[:start_at]",
+        "          @end_at          = params[:end_at]",
+        "          @attended_events = current_member.attended_events",
+        "          @attended_events = @attended_events.where(\"events.event_time >= ?\",",
+        "   Time.zone.parse(@start_at)) if @start_at.present?",
+        "          @attended_events = @attended_events.where(\"events.event_time <= ?\",",
+        "   Time.zone.parse(@end_at)) if @end_at.present?",
+        "          @attended_events = @attended_events.order(event_time: :desc)",
+        "          @attendances_by_event_id = current_member.attendances.index_by(&:event_id)",
+        "          @upcoming_events = Event.upcoming.chronological",
+        "     end",
         "end"
       ],
       "lines": [
@@ -959,7 +965,9 @@
         27,
         27,
         27,
+        null,
         27,
+        null,
         27,
         27,
         27,
@@ -970,7 +978,7 @@
       "lines_covered_percent": 100.0,
       "covered_lines": 12,
       "missed_lines": 0,
-      "omitted_lines": 4,
+      "omitted_lines": 6,
       "total_lines": 12
     },
     "app/controllers/events_controller.rb": {
@@ -1258,43 +1266,44 @@
     "app/helpers/admin/roster_helper.rb": {
       "source": [
         "module Admin::RosterHelper",
-        "  # US-13: roster columns, in display order, with the sort key each sort button uses.",
-        "  ROSTER_COLUMNS = [",
-        "    [ \"Last name\", \"last_name\" ], [ \"First name\", \"first_name\" ], [ \"Email\", \"email\" ],",
-        "    [ \"Role\", \"role\" ], [ \"Major\", \"major\" ], [ \"Classification\", \"classification\" ]",
-        "  ].freeze",
+        "     # US-13: roster columns, in display order, with the sort key each sort button uses.",
+        "     ROSTER_COLUMNS = [",
+        "       [ \"Last name\", \"last_name\" ], [ \"First name\", \"first_name\" ], [ \"Email\", \"email\" ],",
+        "       [ \"Role\", \"role\" ], [ \"Major\", \"major\" ], [ \"Classification\", \"classification\" ]",
+        "     ].freeze",
         "",
-        "  def roster_sort_column(filters)",
-        "    Member::ROSTER_SORTS.include?(filters[:sort]) ? filters[:sort] : \"last_name\"",
-        "  end",
+        "     def roster_sort_column(filters)",
+        "          Member::ROSTER_SORTS.include?(filters[:sort]) ? filters[:sort] : \"last_name\"",
+        "     end",
         "",
-        "  def roster_sort_descending?(filters)",
-        "    filters[:direction] == \"desc\"",
-        "  end",
+        "     def roster_sort_descending?(filters)",
+        "          filters[:direction] == \"desc\"",
+        "     end",
         "",
-        "  # Sort button for one column. Clicking an inactive column sorts it in its natural order;",
-        "  # clicking the active column flips the direction. Search and filters are kept.",
-        "  def roster_sort_link(label, column, filters)",
-        "    active    = roster_sort_column(filters) == column",
-        "    direction = active && !roster_sort_descending?(filters) ? \"desc\" : \"asc\"",
-        "    query     = filters.to_h.merge(\"sort\" => column, \"direction\" => direction).compact_blank",
-        "    arrow     = tag.span(roster_sort_descending?(filters) ? \"▼\" : \"▲\", aria: { hidden: true }) if active",
+        "     # Sort button for one column. Clicking an inactive column sorts it in its natural order;",
+        "     # clicking the active column flips the direction. Search and filters are kept.",
+        "     def roster_sort_link(label, column, filters)",
+        "          active    = roster_sort_column(filters) == column",
+        "          direction = active && !roster_sort_descending?(filters) ? \"desc\" : \"asc\"",
+        "          query     = filters.to_h.merge(\"sort\" => column, \"direction\" => direction).compact_blank",
+        "          arrow     = tag.span(roster_sort_descending?(filters) ? \"▼\" : \"▲\",",
+        "      aria: { hidden: true }) if active",
         "",
-        "    link_to admin_roster_index_path(query), class: \"sort-link\", data: { sort: column },",
-        "                                            title: \"Sort by #{label.downcase}\" do",
-        "      safe_join([ label, arrow ].compact, \" \")",
-        "    end",
-        "  end",
+        "          link_to admin_roster_index_path(query), class: \"sort-link\", data: { sort: column },",
+        "                                                  title: \"Sort by #{label.downcase}\" do",
+        "               safe_join([ label, arrow ].compact, \" \")",
+        "          end",
+        "     end",
         "",
-        "  def roster_aria_sort(column, filters)",
-        "    return \"none\" unless roster_sort_column(filters) == column",
+        "     def roster_aria_sort(column, filters)",
+        "          return \"none\" unless roster_sort_column(filters) == column",
         "",
-        "    roster_sort_descending?(filters) ? \"descending\" : \"ascending\"",
-        "  end",
+        "          roster_sort_descending?(filters) ? \"descending\" : \"ascending\"",
+        "     end",
         "",
-        "  def roster_value(value)",
-        "    value.presence || \"—\"",
-        "  end",
+        "     def roster_value(value)",
+        "          value.presence || \"—\"",
+        "     end",
         "end"
       ],
       "lines": [
@@ -1319,6 +1328,7 @@
         426,
         426,
         426,
+        null,
         426,
         null,
         426,
@@ -1341,7 +1351,7 @@
       "lines_covered_percent": 100.0,
       "covered_lines": 18,
       "missed_lines": 0,
-      "omitted_lines": 21,
+      "omitted_lines": 22,
       "total_lines": 18
     },
     "app/helpers/api/attendance_helper.rb": {
@@ -2160,10 +2170,10 @@
         "     has_many :members",
         "     has_many :attendances, foreign_key: :role_at_check_in_id, inverse_of: :role_at_check_in",
         "",
-        "  validates :role_name, presence: true, uniqueness: true",
+        "     validates :role_name, presence: true, uniqueness: true",
         "",
-        "  # US-13: Member, Admin, Officer, President first, then any other roles A→Z.",
-        "  scope :in_roster_order, -> { order(Arel.sql(Member::ROLE_RANK_SQL).asc.nulls_last, :role_name) }",
+        "     # US-13: Member, Admin, Officer, President first, then any other roles A→Z.",
+        "     scope :in_roster_order, -> { order(Arel.sql(Member::ROLE_RANK_SQL).asc.nulls_last, :role_name) }",
         "end"
       ],
       "lines": [
@@ -2187,12 +2197,12 @@
   "groups": {
     "Controllers": {
       "lines": {
-        "covered": 256,
+        "covered": 257,
         "missed": 5,
-        "omitted": 263,
-        "total": 261,
-        "percent": 98.08429118773947,
-        "strength": 29.367816091954023
+        "omitted": 266,
+        "total": 262,
+        "percent": 98.09160305343511,
+        "strength": 29.255725190839694
       },
       "files": [
         "app/controllers/admin/base_controller.rb",
@@ -2216,7 +2226,7 @@
       "lines": {
         "covered": 30,
         "missed": 0,
-        "omitted": 33,
+        "omitted": 34,
         "total": 30,
         "percent": 100.0,
         "strength": 182.63333333333333
@@ -2756,6 +2766,339 @@
       "groups": {
         "Controllers": {
           "line": 98.08
+        },
+        "Helpers": {
+          "line": 100.0
+        },
+        "Models": {
+          "line": 100.0
+        }
+      },
+      "files": {
+        "app/controllers/admin/base_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/dashboards_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/event_summaries_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/events_controller.rb": {
+          "line": 96.55
+        },
+        "app/controllers/admin/members_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/privileges_controller.rb": {
+          "line": 89.65
+        },
+        "app/controllers/admin/roster_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/api/attendance_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/application_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/attendances_controller.rb": {
+          "line": 95.23
+        },
+        "app/controllers/concerns/authentication.rb": {
+          "line": 100.0
+        },
+        "app/controllers/dashboards_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/events_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/pages_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/sessions_controller.rb": {
+          "line": 100.0
+        },
+        "app/helpers/admin/members_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/admin/roster_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/api/attendance_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/application_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/attendances_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/events_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/pages_helper.rb": {
+          "line": 100.0
+        },
+        "app/models/application_record.rb": {
+          "line": 100.0
+        },
+        "app/models/attendance.rb": {
+          "line": 100.0
+        },
+        "app/models/event.rb": {
+          "line": 100.0
+        },
+        "app/models/event_officer.rb": {
+          "line": 100.0
+        },
+        "app/models/event_summary.rb": {
+          "line": 100.0
+        },
+        "app/models/event_type.rb": {
+          "line": 100.0
+        },
+        "app/models/member.rb": {
+          "line": 100.0
+        },
+        "app/models/role.rb": {
+          "line": 100.0
+        }
+      }
+    },
+    {
+      "created_at": "2026-10-30T08:38:46Z",
+      "branch": "US-12-President-Permissions",
+      "commit": "19e02450ddd371042107f857e2686a593a4d0f9b",
+      "totals": {
+        "line": 98.91
+      },
+      "groups": {
+        "Controllers": {
+          "line": 98.08
+        },
+        "Helpers": {
+          "line": 100.0
+        },
+        "Models": {
+          "line": 100.0
+        }
+      },
+      "files": {
+        "app/controllers/admin/base_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/dashboards_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/event_summaries_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/events_controller.rb": {
+          "line": 96.55
+        },
+        "app/controllers/admin/members_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/privileges_controller.rb": {
+          "line": 89.65
+        },
+        "app/controllers/admin/roster_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/api/attendance_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/application_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/attendances_controller.rb": {
+          "line": 95.23
+        },
+        "app/controllers/concerns/authentication.rb": {
+          "line": 100.0
+        },
+        "app/controllers/dashboards_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/events_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/pages_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/sessions_controller.rb": {
+          "line": 100.0
+        },
+        "app/helpers/admin/members_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/admin/roster_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/api/attendance_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/application_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/attendances_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/events_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/pages_helper.rb": {
+          "line": 100.0
+        },
+        "app/models/application_record.rb": {
+          "line": 100.0
+        },
+        "app/models/attendance.rb": {
+          "line": 100.0
+        },
+        "app/models/event.rb": {
+          "line": 100.0
+        },
+        "app/models/event_officer.rb": {
+          "line": 100.0
+        },
+        "app/models/event_summary.rb": {
+          "line": 100.0
+        },
+        "app/models/event_type.rb": {
+          "line": 100.0
+        },
+        "app/models/member.rb": {
+          "line": 100.0
+        },
+        "app/models/role.rb": {
+          "line": 100.0
+        }
+      }
+    },
+    {
+      "created_at": "2026-10-30T08:45:51Z",
+      "branch": "US-12-President-Permissions",
+      "commit": "19e02450ddd371042107f857e2686a593a4d0f9b",
+      "totals": {
+        "line": 58.44
+      },
+      "groups": {
+        "Controllers": {
+          "line": 53.43
+        },
+        "Helpers": {
+          "line": 53.33
+        },
+        "Models": {
+          "line": 67.05
+        }
+      },
+      "files": {
+        "app/controllers/admin/base_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/dashboards_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/admin/event_summaries_controller.rb": {
+          "line": 62.5
+        },
+        "app/controllers/admin/events_controller.rb": {
+          "line": 48.27
+        },
+        "app/controllers/admin/members_controller.rb": {
+          "line": 44.44
+        },
+        "app/controllers/admin/privileges_controller.rb": {
+          "line": 89.65
+        },
+        "app/controllers/admin/roster_controller.rb": {
+          "line": 43.75
+        },
+        "app/controllers/api/attendance_controller.rb": {
+          "line": 31.57
+        },
+        "app/controllers/application_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/attendances_controller.rb": {
+          "line": 19.04
+        },
+        "app/controllers/concerns/authentication.rb": {
+          "line": 86.66
+        },
+        "app/controllers/dashboards_controller.rb": {
+          "line": 25.0
+        },
+        "app/controllers/events_controller.rb": {
+          "line": 24.24
+        },
+        "app/controllers/pages_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/sessions_controller.rb": {
+          "line": 66.66
+        },
+        "app/helpers/admin/members_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/admin/roster_helper.rb": {
+          "line": 38.88
+        },
+        "app/helpers/api/attendance_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/application_helper.rb": {
+          "line": 66.66
+        },
+        "app/helpers/attendances_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/events_helper.rb": {
+          "line": 60.0
+        },
+        "app/helpers/pages_helper.rb": {
+          "line": 100.0
+        },
+        "app/models/application_record.rb": {
+          "line": 100.0
+        },
+        "app/models/attendance.rb": {
+          "line": 90.0
+        },
+        "app/models/event.rb": {
+          "line": 100.0
+        },
+        "app/models/event_officer.rb": {
+          "line": 100.0
+        },
+        "app/models/event_summary.rb": {
+          "line": 46.66
+        },
+        "app/models/event_type.rb": {
+          "line": 100.0
+        },
+        "app/models/member.rb": {
+          "line": 74.13
+        },
+        "app/models/role.rb": {
+          "line": 100.0
+        }
+      }
+    },
+    {
+      "created_at": "2026-10-30T08:48:23Z",
+      "branch": "US-12-President-Permissions",
+      "commit": "19e02450ddd371042107f857e2686a593a4d0f9b",
+      "totals": {
+        "line": 98.91
+      },
+      "groups": {
+        "Controllers": {
+          "line": 98.09
         },
         "Helpers": {
           "line": 100.0

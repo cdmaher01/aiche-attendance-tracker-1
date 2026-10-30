@@ -57,5 +57,5 @@ module Admin
                def set_member
                     @member = Member.find(params[:id])
                end
-          end
      end
+end

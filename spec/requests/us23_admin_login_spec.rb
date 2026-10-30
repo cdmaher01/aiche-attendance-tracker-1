@@ -142,7 +142,8 @@ RSpec.describe "US-23 Administrator login", type: :request do
                get admin_roster_index_path
 
                expect(response).to have_http_status(:ok)
-               expect(response.body).to include(%(href="#{new_admin_member_path}"), "Add New Member")
+               expect(response.body).to include(%(href="#{new_admin_member_path}"),
+"Add New Member")
           end
 
           # T-US23-14 (sunny): The admin's navigation links to both the admin dashboard and their own attendance page.
