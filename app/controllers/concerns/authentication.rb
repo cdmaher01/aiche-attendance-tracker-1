@@ -49,7 +49,7 @@ module Authentication
 
        def require_president
             return require_login unless member_signed_in?
-            return if current_member.role == President
+            return if current_member.role.role_name == "President"
 
             redirect_to dashboard_path, alert: "That page is only available to the President."
        end

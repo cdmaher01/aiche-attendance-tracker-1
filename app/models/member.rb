@@ -9,7 +9,7 @@ class Member < ApplicationRecord
      validates :email, uniqueness: true
 
      # Role names that get the admin view. Change here only.
-     ADMIN_ROLES = %w[President Admin].freeze
+     ADMIN_ROLES = %w[President Admin Officer].freeze
 
      # Store and look up emails in one canonical form so Google's casing never matters.
      normalizes :email, with: ->(email) { email.strip.downcase }

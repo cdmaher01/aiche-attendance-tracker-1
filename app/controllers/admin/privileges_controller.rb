@@ -3,10 +3,10 @@ module Admin
      # Admin::BaseController already blocks anyone who isn't an admin (AC-12.4).
      class PrivilegesController < BaseController
           before_action :require_president
-          GRANTED_ROLE = "Admin".freeze
+          GRANTED_ROLE = "Officer".freeze
           REVOKED_ROLE = "Member".freeze
 
-          before_action :set_member, only: [ :grant, :revoke ]
+          before_action :set_member, only: [ :grant, :revoke, :transfer ]
 
           # GET /admin/privileges
           def index
@@ -17,11 +17,7 @@ module Admin
           def grant
                if @member.admin?
                     redirect_to admin_privileges_path,
-alert: "#{@member.full_name} is already an admin."
-               else
-                    @member.update!(role: GRANTED_ROLE)
-                    redirect_to admin_privileges_path,
-notice: "#{@member.full_name} is now an admin."
+                    alert: "#{@member.full_name} is already an admin."
                end
           end
 
@@ -30,21 +26,32 @@ notice: "#{@member.full_name} is now an admin."
           def revoke
                if @member == current_member
                     redirect_to admin_privileges_path,
-alert: "You can't revoke your own admin status."
+                    alert: "You can't revoke your own admin status."
                elsif !@member.admin?
                     redirect_to admin_privileges_path,
-alert: "#{@member.full_name} is not an admin."
+                    alert: "#{@member.full_name} is not an admin."
                else
                     @member.update!(role: REVOKED_ROLE)
                     redirect_to admin_privileges_path,
-   notice: "#{@member.full_name} is no longer an admin."
+                    notice: "#{@member.full_name} is no longer an admin."
                end
           end
 
-       private
+          def transfer
+               if @member == current_member
+                    redirect_to admin_privileges_path,
+                    alert: "You can't transfer Presidency to yourself."
+               else
+                    @member.update!(role: "President")
+                    current_member.update!(role: "Officer")
+                    redirect_to admin_dashboard_path,
+                    notice: "#{@member.full_name} is now President."
+               end
+          end
 
-            def set_member
-                 @member = Member.find(params[:id])
-            end
+          private
+               def set_member
+                    @member = Member.find(params[:id])
+               end
+          end
      end
-end

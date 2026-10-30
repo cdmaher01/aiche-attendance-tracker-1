@@ -16,6 +16,9 @@ class Admin::MembersController < Admin::BaseController
   end
 
   def edit
+    if @member.role.role_name != "Member" && current_member.role.role_name != "President"
+      redirect_to admin_roster_index_path, notice: "Only the President can edit Officers."
+    end
   end
 
   def update
@@ -27,6 +30,9 @@ class Admin::MembersController < Admin::BaseController
   end
 
   def destroy
+    if @member.role.role_name != "Member" && current_member.role.role_name != "President"
+      redirect_to admin_roster_index_path, notice: "Only the President can delete Officers"
+    end
     @member.destroy
     redirect_to admin_roster_index_path, notice: "Member deleted successfully."
   end

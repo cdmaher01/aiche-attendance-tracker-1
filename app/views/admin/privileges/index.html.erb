@@ -1,7 +1,7 @@
-<% content_for :title, "Admin Privileges" %>
+<% content_for :title, "Privileges" %>
 
 <h1>Admin privileges</h1>
-<p class="muted">Grant admin status to newly elected officers, or revoke it from outgoing ones. Admins can see every member's attendance.</p>
+<p class="muted">Grant Officer status to newly elected officers, or revoke it from outgoing ones. Officers can see every member's attendance.</p>
 
 <div class="table-scroll" role="region" aria-label="Admin privileges table" tabindex="0">
   <table class="events-table">
@@ -11,6 +11,8 @@
         <th>Email</th>
         <th>Role</th>
         <th>Actions</th>
+        <th></th>
+        <th>TRANSFER PRESIDENCY</th>
       </tr>
     </thead>
     <tbody>
@@ -25,11 +27,22 @@
             <% elsif member.admin? %>
               <%= button_to "Revoke admin", revoke_admin_privilege_path(member), method: :patch,
                             class: "button button--small button--secondary",
-                            data: { turbo_confirm: "Revoke admin status from #{member.full_name}?" } %>
+                            data: { turbo_confirm: "Revoke officer status from #{member.full_name}?" } %>
             <% else %>
-              <%= button_to "Grant admin", grant_admin_privilege_path(member), method: :patch,
+              <%= button_to "Grant officer", grant_admin_privilege_path(member), method: :patch,
                             class: "button button--small",
-                            data: { turbo_confirm: "Give #{member.full_name} admin status?" } %>
+                            data: { turbo_confirm: "Give #{member.full_name} officer status?" } %>
+            <% end %>
+          </td>
+          <td></td>
+          <td class="actions">
+            <% if member == current_member %>
+              <span class="muted">You</span>
+            <% else %>
+              <%= button_to "Transfer Presidency", transfer_admin_privilege_path(member), method: :patch,
+                            class: "button button--small",
+                            data: {turbo: false },
+                            onclick: "return confirm('Transfer Presidency to #{member.full_name}?') && confirm('This will permanently change your role. Are you absolutely sure?')"%>
             <% end %>
           </td>
         </tr>

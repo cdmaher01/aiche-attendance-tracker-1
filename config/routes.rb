@@ -40,6 +40,7 @@ Rails.application.routes.draw do
       member do
         patch :grant
         patch :revoke
+        patch :transfer
       end
     end
   end
