@@ -30,7 +30,7 @@ module Admin
 
        private
 
-            # Read-only filter values; anything that isn't a plain string (e.g. name[]=x) is ignored.
+            # Read-only filter values; anything that isn't a plain string (e.g. name[]=x) is ignored
             def roster_filters
                  FILTER_KEYS.index_with { |key|
          params[key].is_a?(String) ? params[key] : nil }.with_indifferent_access
