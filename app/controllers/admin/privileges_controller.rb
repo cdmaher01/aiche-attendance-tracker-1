@@ -18,6 +18,10 @@ module Admin
                if @member.admin?
                     redirect_to admin_privileges_path,
                     alert: "#{@member.full_name} is already an admin."
+               else
+                    @member.update!(role: GRANTED_ROLE)
+                    redirect_to admin_privileges_path,
+                    notice: "#{@member.full_name} is now an officer."
                end
           end
 

@@ -1,5 +1,6 @@
 class Admin::MembersController < Admin::BaseController
   before_action :set_member, only: [ :edit, :update, :destroy ]
+  before_action :require_president_for_officer, only: [ :edit, :update, :destroy ]
 
   def new
     @member = Member.new
@@ -16,9 +17,6 @@ class Admin::MembersController < Admin::BaseController
   end
 
   def edit
-    if @member.role.role_name != "Member" && current_member.role.role_name != "President"
-      redirect_to admin_roster_index_path, notice: "Only the President can edit Officers."
-    end
   end
 
   def update
@@ -30,9 +28,6 @@ class Admin::MembersController < Admin::BaseController
   end
 
   def destroy
-    if @member.role.role_name != "Member" && current_member.role.role_name != "President"
-      redirect_to admin_roster_index_path, notice: "Only the President can delete Officers"
-    end
     @member.destroy
     redirect_to admin_roster_index_path, notice: "Member deleted successfully."
   end
@@ -41,6 +36,12 @@ class Admin::MembersController < Admin::BaseController
 
   def set_member
     @member = Member.find(params[:id])
+  end
+
+  def require_president_for_officer
+    return if @member.role.role_name == "Member" || current_member.role.role_name == "President"
+
+    redirect_to admin_roster_index_path, notice: "Only the President can manage Officers."
   end
 
   def member_params
