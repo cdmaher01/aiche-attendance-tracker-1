@@ -1,0 +1,28 @@
+[33m*[0m[33m*[0m[33m*[0m[33m*[0m[33m*[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m
+
+Pending: (Failures listed here are expected and do not affect your suite's status)
+[33m
+  1) Admin::MembersHelper add some examples to (or delete) /rails/spec/helpers/admin/members_helper_spec.rb[0m
+     [36m# Not yet implemented[0m
+[36m     # ./spec/helpers/admin/members_helper_spec.rb:14
+[0m[33m
+  2) Admin::RosterHelper add some examples to (or delete) /rails/spec/helpers/admin/roster_helper_spec.rb[0m
+     [36m# Not yet implemented[0m
+[36m     # ./spec/helpers/admin/roster_helper_spec.rb:14
+[0m[33m
+  3) Api::AttendanceHelper add some examples to (or delete) /rails/spec/helpers/api/attendance_helper_spec.rb[0m
+     [36m# Not yet implemented[0m
+[36m     # ./spec/helpers/api/attendance_helper_spec.rb:14
+[0m[33m
+  4) AttendancesHelper add some examples to (or delete) /rails/spec/helpers/attendances_helper_spec.rb[0m
+     [36m# Not yet implemented[0m
+[36m     # ./spec/helpers/attendances_helper_spec.rb:14
+[0m[33m
+  5) EventsHelper add some examples to (or delete) /rails/spec/helpers/events_helper_spec.rb[0m
+     [36m# Not yet implemented[0m
+[36m     # ./spec/helpers/events_helper_spec.rb:14
+[0m
+
+Finished in 1.78 seconds (files took 3.78 seconds to load)
+[33m32 examples, 0 failures, 5 pending[0m
+
