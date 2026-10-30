@@ -1,39 +1,31 @@
-<%= form_with model: [:admin, member] do |f| %>
+<%= form_with model: [:admin, member], class: "member-form" do |f| %>
   <% if member.errors.any? %>
-    <div>
-      <h2><%= pluralize(member.errors.count, "error") %> prevented this member from being saved:</h2>
+    <section class="flash flash--alert" aria-labelledby="member-form-errors">
+      <h2 id="member-form-errors"><%= pluralize(member.errors.count, "error") %> prevented this member from being saved:</h2>
       <ul>
         <% member.errors.full_messages.each do |msg| %>
           <li><%= msg %></li>
         <% end %>
       </ul>
-    </div>
+    </section>
   <% end %>
 
-  <div>
+  <div class="member-form__fields">
     <%= f.label :first_name %>
     <%= f.text_field :first_name %>
-  </div>
 
-  <div>
     <%= f.label :last_name %>
     <%= f.text_field :last_name %>
-  </div>
 
-  <div>
     <%= f.label :email %>
     <%= f.email_field :email %>
-  </div>
 
-  <div>
     <%= f.label :classification %>
     <%= f.select :classification, ["Freshman", "Sophomore", "Junior", "Senior", "Super Senior", "Graduate"] %>
-  </div>
 
-  <div>
     <%= f.label :major %>
     <%= f.text_field :major, maxlength: 4, placeholder: "e.g. CHEN" %>
   </div>
 
-  <%= f.submit %>
+  <%= f.submit class: "button" %>
 <% end %>

@@ -1,16 +1,9 @@
 <% content_for :title, "Member Roster" %>
 
-<h1>Member Roster</h1>
-
-<%= link_to "Add New Member", new_admin_member_path, class: "button" %>
-
-<%= form_with url: admin_roster_index_path, method: :get do |f| %>
-  <%= f.text_field :name,           placeholder: "Search by name",       value: params[:name] %>
-  <%= f.text_field :major,          placeholder: "Filter by major",       value: params[:major] %>
-  <%= f.text_field :classification, placeholder: "Filter by classification", value: params[:classification] %>
-  <%= f.text_field :role,           placeholder: "Filter by role",        value: params[:role] %>
-  <%= f.submit "Filter" %>
-<% end %>
+<div class="page-header">
+  <h1>Member Roster</h1>
+  <%= link_to "Add New Member", new_admin_member_path, class: "button" %>
+</div>
 
 <section class="card">
   <%= form_with url: admin_roster_index_path, method: :get, id: "roster-filters", class: "roster-filters", html: { role: "search" } do |f| %>
