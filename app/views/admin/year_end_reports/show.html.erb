@@ -1,0 +1,112 @@
+<% content_for :title, "Year-End Report" %>
+
+<h1>Year-end report <%= @report.label %></h1>
+<p class="muted" id="report-period">
+  <%= @report.period %> ·
+  <% if @report.complete? %>
+    <span id="report-status">Final: the <%= @report.label %> school year is complete.</span>
+  <% else %>
+    <span id="report-status">Year to date: events still to come this school year are not counted yet.</span>
+  <% end %>
+  These numbers match the <%= link_to "Event summary", admin_event_summary_path(year: @report.school_year) %>.
+</p>
+
+<%= form_with url: admin_year_end_report_path, method: :get, class: "events-filters" do %>
+  <label>
+    School year
+    <%= select_tag :year, options_for_select(@years.map { |year| [ EventSummary.label(year), year ] }, @report.school_year) %>
+  </label>
+  <%= submit_tag "Show", name: nil, class: "button button--small" %>
+<% end %>
+
+<div class="report-actions">
+  <%= link_to "Download CSV", admin_year_end_report_path(year: @report.school_year, format: :csv),
+              id: "download-csv", class: "button", download: @report.filename %>
+  <span class="muted">Saves <%= @report.filename %> for submitting to the national organization.</span>
+</div>
+
+<section class="card" aria-labelledby="report-totals-heading">
+  <h2 id="report-totals-heading">Summary</h2>
+  <dl class="summary-stats" id="report-totals">
+    <% @report.summary_metrics.each do |name, value| %>
+      <div data-metric="<%= name %>"><dt><%= name %></dt><dd><%= YearEndReport.number(value) %></dd></div>
+    <% end %>
+  </dl>
+</section>
+
+<% if @report.rows.empty? %>
+  <p id="no-events" class="muted">No events have been held yet in the <%= @report.label %> school year.</p>
+<% else %>
+  <section class="card" id="officer-events" aria-labelledby="officer-events-heading">
+    <h2 id="officer-events-heading">Officer events</h2>
+    <p class="muted">Held events by the officer in charge. An event led by more than one officer is counted for each of them.</p>
+    <div class="table-scroll" role="region" aria-label="Officer events" tabindex="0">
+      <table class="events-table summary-table">
+        <thead>
+          <tr>
+            <th scope="col">Officer</th>
+            <th scope="col" class="num">Events led</th>
+            <th scope="col" class="num">Members</th>
+            <th scope="col" class="num">Officers</th>
+            <th scope="col" class="num">Total</th>
+            <th scope="col" class="num">Per event</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @report.by_officer.each do |group| %>
+            <tr data-officer="<%= group.name %>">
+              <th scope="row"><%= group.name %></th>
+              <td class="num"><%= group.event_count %></td>
+              <td class="num"><%= group.member_count %></td>
+              <td class="num"><%= group.officer_count %></td>
+              <td class="num"><%= group.total %></td>
+              <td class="num"><%= YearEndReport.number(group.average) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <%= render "admin/event_summaries/classification_chart",
+             breakdown: @report.classification_totals, total: @report.total_attendance,
+             label: @report.label %>
+
+  <section class="card" id="event-attendance" aria-labelledby="event-attendance-heading">
+    <h2 id="event-attendance-heading">Attendance per event</h2>
+    <div class="table-scroll" role="region" aria-label="Attendance per event" tabindex="0">
+      <table class="events-table summary-table">
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Event</th>
+            <th scope="col">Series</th>
+            <th scope="col">Officers in charge</th>
+            <th scope="col" class="num">Members</th>
+            <th scope="col" class="num">Officers</th>
+            <th scope="col" class="num">Total</th>
+            <% @report.classification_columns.each do |name| %>
+              <th scope="col" class="num"><%= name %></th>
+            <% end %>
+          </tr>
+        </thead>
+        <tbody>
+          <% @report.rows.each do |row| %>
+            <tr>
+              <td><%= row.event.event_time.strftime("%b %-d, %Y") %></td>
+              <td><%= link_to row.event.event_name, event_path(row.event) %></td>
+              <td><%= row.event.event_type.event_type %></td>
+              <td><%= YearEndReport.officer_names(row.event) %></td>
+              <td class="num"><%= row.member_count %></td>
+              <td class="num"><%= row.officer_count %></td>
+              <td class="num"><%= row.total %></td>
+              <% row.by_classification(all: true).each do |group| %>
+                <td class="num"><%= group.check_ins %></td>
+              <% end %>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+<% end %>

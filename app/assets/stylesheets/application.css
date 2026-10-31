@@ -99,4 +99,14 @@ th[aria-sort="ascending"] .sort-link, th[aria-sort="descending"] .sort-link { bo
 .attendee-list h3 { font-size: .9rem; margin: .25rem 0; }
 .attendee-list ul { margin: 0; padding-left: 1.1rem; }
 .attendee-list p { margin: .25rem 0; }
+/* Classification chart (US-14, US-21): one bar per classification, single series. */
+.class-chart { list-style: none; padding: 0; margin: .75rem 0 1rem; display: grid; gap: .35rem; }
+.class-chart__row { display: grid; grid-template-columns: 7rem 1fr; gap: .75rem; align-items: center; }
+.class-chart__label { font-size: .875rem; }
+.class-chart__area { display: flex; align-items: center; gap: .4rem; min-width: 0; }
+.class-chart__bar { display: block; height: 18px; min-width: 0; background: #2a78d6; border-radius: 0 4px 4px 0; }
+.class-chart__bar[data-fraction="0"] { display: none; }
+.class-chart__value { font-size: .875rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.report-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .5rem 0 1rem; }
+@media (max-width: 40rem) { .class-chart__row { grid-template-columns: 1fr; gap: .2rem; } }
 @media (max-width: 40rem) { .bar-chart__row { grid-template-columns: 1fr; gap: .25rem; } }

@@ -1,0 +1,51 @@
+<%# US-14 / US-21 AC-21.3: attendance grouped by classification, as a bar chart plus a table view.
+    Locals: breakdown (EventSummary::ClassificationCount list), total (check-ins), label (school year). %>
+<section class="card" id="classification-chart" aria-labelledby="classification-heading">
+  <h2 id="classification-heading">Attendance by classification</h2>
+  <p class="muted">
+    Check-ins at events held in <%= label %>, grouped by each member's classification on file.
+    Bars are scaled to the largest group.
+    <% if breakdown.any? { |group| group.name == EventSummary::UNCLASSIFIED } %>
+      "<%= EventSummary::UNCLASSIFIED %>" counts members with no classification on file.
+    <% end %>
+  </p>
+  <% if total.zero? %>
+    <p id="classification-empty" class="muted">No one has checked in yet, so every classification is at 0.</p>
+  <% end %>
+  <ol class="class-chart" aria-hidden="true">
+    <% breakdown.each do |group| %>
+      <% share = number_with_precision(group.share, precision: 1, strip_insignificant_zeros: true) %>
+      <li class="class-chart__row" data-classification="<%= group.name %>"
+          title="<%= group.name %>: <%= pluralize(group.check_ins, 'check-in') %> from <%= pluralize(group.members, 'member') %> (<%= share %>%)">
+        <span class="class-chart__label"><%= group.name %></span>
+        <span class="class-chart__area">
+          <span class="class-chart__bar" data-fraction="<%= group.fraction %>"
+                style="width: calc((100% - 5.5rem) * <%= group.fraction %>)"></span>
+          <span class="class-chart__value"><%= group.check_ins %> (<%= share %>%)</span>
+        </span>
+      </li>
+    <% end %>
+  </ol>
+  <div class="table-scroll" role="region" aria-label="Attendance by classification table" tabindex="0">
+    <table class="events-table summary-table" id="classification-table">
+      <thead>
+        <tr>
+          <th scope="col">Classification</th>
+          <th scope="col" class="num">Check-ins</th>
+          <th scope="col" class="num">Members</th>
+          <th scope="col" class="num">Share</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% breakdown.each do |group| %>
+          <tr data-classification="<%= group.name %>">
+            <th scope="row"><%= group.name %></th>
+            <td class="num"><%= group.check_ins %></td>
+            <td class="num"><%= group.members %></td>
+            <td class="num"><%= number_with_precision(group.share, precision: 1, strip_insignificant_zeros: true) %>%</td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</section>

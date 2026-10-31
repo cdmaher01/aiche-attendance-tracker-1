@@ -1,0 +1,238 @@
+{
+  "tool": "SimpleCov 0.22.0 (rails profile, spec/coverage_helper.rb filters)",
+  "command": "bundle exec rspec  (full suite, MIN_COVERAGE=100)",
+  "total": {
+    "relevant_lines": 549,
+    "covered_lines": 549,
+    "percent": 100.0
+  },
+  "baseline_before_us14_us21": {
+    "relevant_lines": 446,
+    "covered_lines": 444,
+    "percent": 99.55,
+    "uncovered": [
+      "app/controllers/attendances_controller.rb:33",
+      "app/controllers/admin/events_controller.rb:11"
+    ]
+  },
+  "us14_us21_files": {
+    "app/models/event_summary.rb": {
+      "relevant_lines": 99,
+      "covered_lines": 99,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/models/year_end_report.rb": {
+      "relevant_lines": 69,
+      "covered_lines": 69,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/controllers/admin/year_end_reports_controller.rb": {
+      "relevant_lines": 10,
+      "covered_lines": 10,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/controllers/admin/event_summaries_controller.rb": {
+      "relevant_lines": 8,
+      "covered_lines": 8,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    }
+  },
+  "all_files": {
+    "app/controllers/admin/base_controller.rb": {
+      "relevant_lines": 3,
+      "covered_lines": 3,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/controllers/admin/dashboards_controller.rb": {
+      "relevant_lines": 3,
+      "covered_lines": 3,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/controllers/admin/event_summaries_controller.rb": {
+      "relevant_lines": 8,
+      "covered_lines": 8,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/controllers/admin/events_controller.rb": {
+      "relevant_lines": 29,
+      "covered_lines": 29,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/controllers/admin/members_controller.rb": {
+      "relevant_lines": 23,
+      "covered_lines": 23,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/controllers/admin/privileges_controller.rb": {
+      "relevant_lines": 22,
+      "covered_lines": 22,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/controllers/admin/roster_controller.rb": {
+      "relevant_lines": 15,
+      "covered_lines": 15,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/controllers/admin/year_end_reports_controller.rb": {
+      "relevant_lines": 10,
+      "covered_lines": 10,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/controllers/api/attendance_controller.rb": {
+      "relevant_lines": 19,
+      "covered_lines": 19,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/controllers/application_controller.rb": {
+      "relevant_lines": 3,
+      "covered_lines": 3,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/controllers/attendances_controller.rb": {
+      "relevant_lines": 21,
+      "covered_lines": 21,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/controllers/concerns/authentication.rb": {
+      "relevant_lines": 26,
+      "covered_lines": 26,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/controllers/dashboards_controller.rb": {
+      "relevant_lines": 12,
+      "covered_lines": 12,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/controllers/events_controller.rb": {
+      "relevant_lines": 33,
+      "covered_lines": 33,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/controllers/pages_controller.rb": {
+      "relevant_lines": 2,
+      "covered_lines": 2,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/controllers/sessions_controller.rb": {
+      "relevant_lines": 27,
+      "covered_lines": 27,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/helpers/admin/members_helper.rb": {
+      "relevant_lines": 1,
+      "covered_lines": 1,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/helpers/admin/roster_helper.rb": {
+      "relevant_lines": 18,
+      "covered_lines": 18,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/helpers/api/attendance_helper.rb": {
+      "relevant_lines": 1,
+      "covered_lines": 1,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/helpers/application_helper.rb": {
+      "relevant_lines": 3,
+      "covered_lines": 3,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/helpers/attendances_helper.rb": {
+      "relevant_lines": 1,
+      "covered_lines": 1,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/helpers/events_helper.rb": {
+      "relevant_lines": 5,
+      "covered_lines": 5,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/helpers/pages_helper.rb": {
+      "relevant_lines": 1,
+      "covered_lines": 1,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/models/application_record.rb": {
+      "relevant_lines": 2,
+      "covered_lines": 2,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/models/attendance.rb": {
+      "relevant_lines": 10,
+      "covered_lines": 10,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/models/event.rb": {
+      "relevant_lines": 13,
+      "covered_lines": 13,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/models/event_officer.rb": {
+      "relevant_lines": 4,
+      "covered_lines": 4,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/models/event_summary.rb": {
+      "relevant_lines": 99,
+      "covered_lines": 99,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/models/event_type.rb": {
+      "relevant_lines": 3,
+      "covered_lines": 3,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/models/member.rb": {
+      "relevant_lines": 58,
+      "covered_lines": 58,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/models/role.rb": {
+      "relevant_lines": 5,
+      "covered_lines": 5,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    },
+    "app/models/year_end_report.rb": {
+      "relevant_lines": 69,
+      "covered_lines": 69,
+      "percent": 100.0,
+      "uncovered_line_numbers": []
+    }
+  }
+}

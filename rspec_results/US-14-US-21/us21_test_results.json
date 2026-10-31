@@ -1,0 +1,516 @@
+{
+  "version": "3.13.6",
+  "messages": [
+    "Run options: include {:full_description=>/T\\-US21/}"
+  ],
+  "examples": [
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:1:1]",
+      "description": "T-US21-1 (sunny): The admin dashboard and the event summary link to the year-end report",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.1 [1]: total event count, member attendance, and officer events T-US21-1 (sunny): The admin dashboard and the event summary link to the year-end report",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 138,
+      "run_time": 0.314162983,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:1:2]",
+      "description": "T-US21-2 (sunny): The report page shows the year's event count, member, officer, and total attendance",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.1 [1]: total event count, member attendance, and officer events T-US21-2 (sunny): The report page shows the year's event count, member, officer, and total attendance",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 149,
+      "run_time": 0.125241302,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:1:3]",
+      "description": "T-US21-3 (sunny): The report lists officer events: each officer's events led and their attendance",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.1 [1]: total event count, member attendance, and officer events T-US21-3 (sunny): The report lists officer events: each officer's events led and their attendance",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 159,
+      "run_time": 0.1601958,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:1:4]",
+      "description": "T-US21-4 (sunny): The CSV Summary section has the same yearly totals",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.1 [1]: total event count, member attendance, and officer events T-US21-4 (sunny): The CSV Summary section has the same yearly totals",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 171,
+      "run_time": 0.152615341,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:1:5]",
+      "description": "T-US21-5 (sunny): The CSV Officer events section lists each officer's events and attendance",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.1 [1]: total event count, member attendance, and officer events T-US21-5 (sunny): The CSV Officer events section lists each officer's events and attendance",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 178,
+      "run_time": 0.110408939,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:1:6]",
+      "description": "T-US21-6 (rainy): Upcoming events are not counted, even for the officer leading them",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.1 [1]: total event count, member attendance, and officer events T-US21-6 (rainy): Upcoming events are not counted, even for the officer leading them",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 192,
+      "run_time": 0.129854806,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:1:7]",
+      "description": "T-US21-7 (rainy): A year with no events held reports zeros and says so",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.1 [1]: total event count, member attendance, and officer events T-US21-7 (rainy): A year with no events held reports zeros and says so",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 201,
+      "run_time": 0.113896331,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:1:8]",
+      "description": "T-US21-8 (rainy): When every event has an officer, no events are counted as unassigned",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.1 [1]: total event count, member attendance, and officer events T-US21-8 (rainy): When every event has an officer, no events are counted as unassigned",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 216,
+      "run_time": 0.148379011,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:2:1]",
+      "description": "T-US21-9 (sunny): The report page lists every held event with its attendance and classification breakdown",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.2 [1]: attendance per event T-US21-9 (sunny): The report page lists every held event with its attendance and classification breakdown",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 229,
+      "run_time": 0.1453757,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:2:2]",
+      "description": "T-US21-10 (sunny): The CSV lists each held event in date order with a totals row",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.2 [1]: attendance per event T-US21-10 (sunny): The CSV lists each held event in date order with a totals row",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 249,
+      "run_time": 0.140334041,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:2:3]",
+      "description": "T-US21-11 (sunny): Each event name on the report page links to the event",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.2 [1]: attendance per event T-US21-11 (sunny): Each event name on the report page links to the event",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 270,
+      "run_time": 0.120840814,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:2:4]",
+      "description": "T-US21-12 (rainy): A held event with no check-ins or officer is listed with zeros and \"None\"",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.2 [1]: attendance per event T-US21-12 (rainy): A held event with no check-ins or officer is listed with zeros and \"None\"",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 278,
+      "run_time": 0.124850245,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:2:5]",
+      "description": "T-US21-13 (rainy): Commas, quotes, and line breaks in event data are quoted correctly in the CSV",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.2 [1]: attendance per event T-US21-13 (rainy): Commas, quotes, and line breaks in event data are quoted correctly in the CSV",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 288,
+      "run_time": 0.143712773,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:2:6]",
+      "description": "T-US21-14 (rainy): Text that looks like a spreadsheet formula is neutralized",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.2 [1]: attendance per event T-US21-14 (rainy): Text that looks like a spreadsheet formula is neutralized",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 301,
+      "run_time": 0.154733453,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:2:7]",
+      "description": "T-US21-15 (rainy): HTML in an event name is escaped on the report page",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.2 [1]: attendance per event T-US21-15 (rainy): HTML in an event name is escaped on the report page",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 314,
+      "run_time": 0.14558483,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:2:8]",
+      "description": "T-US21-16 (rainy): Accented names come through intact in the UTF-8 CSV",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.2 [1]: attendance per event T-US21-16 (rainy): Accented names come through intact in the UTF-8 CSV",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 322,
+      "run_time": 0.169561575,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:3:1]",
+      "description": "T-US21-17 (sunny): The report page shows the classification bar chart",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.3 [1]: graphs of attendance by classification T-US21-17 (sunny): The report page shows the classification bar chart",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 333,
+      "run_time": 0.144996175,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:3:2]",
+      "description": "T-US21-18 (sunny): The CSV includes the classification graph as a table with text bars scaled to the largest group",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.3 [1]: graphs of attendance by classification T-US21-18 (sunny): The CSV includes the classification graph as a table with text bars scaled to the largest group",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 347,
+      "run_time": 0.115108446,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:3:3]",
+      "description": "T-US21-19 (sunny): An earlier year's graph shows that year's classifications",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.3 [1]: graphs of attendance by classification T-US21-19 (sunny): An earlier year's graph shows that year's classifications",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 362,
+      "run_time": 0.1638476,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:3:4]",
+      "description": "T-US21-20 (rainy): With events held but no check-ins, the graph is empty and shares are 0%",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.3 [1]: graphs of attendance by classification T-US21-20 (rainy): With events held but no check-ins, the graph is empty and shares are 0%",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 374,
+      "run_time": 0.226024603,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:4:1]",
+      "description": "T-US21-21 (sunny): The CSV downloads as an attachment named for the school year",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.4 [1]: export as CSV T-US21-21 (sunny): The CSV downloads as an attachment named for the school year",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 389,
+      "run_time": 0.116127396,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:4:2]",
+      "description": "T-US21-22 (sunny): The CSV starts with a byte-order mark and a report header",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.4 [1]: export as CSV T-US21-22 (sunny): The CSV starts with a byte-order mark and a report header",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 401,
+      "run_time": 0.111208961,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:4:3]",
+      "description": "T-US21-23 (sunny): The CSV has its five sections in order, separated by blank lines",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.4 [1]: export as CSV T-US21-23 (sunny): The CSV has its five sections in order, separated by blank lines",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 415,
+      "run_time": 0.10379645,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:4:4]",
+      "description": "T-US21-24 (sunny): The report page has a Download CSV button for the chosen year",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.4 [1]: export as CSV T-US21-24 (sunny): The report page has a Download CSV button for the chosen year",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 429,
+      "run_time": 0.117887112,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:4:5]",
+      "description": "T-US21-25 (sunny): A past year's CSV is marked final and covers the whole year",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.4 [1]: export as CSV T-US21-25 (sunny): A past year's CSV is marked final and covers the whole year",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 439,
+      "run_time": 0.129859123,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:4:6]",
+      "description": "T-US21-26 (sunny): The report page says whether the year is final or year to date",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.4 [1]: export as CSV T-US21-26 (sunny): The report page says whether the year is final or year to date",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 453,
+      "run_time": 0.140893016,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:4:7]",
+      "description": "T-US21-27 (sunny): The year dropdown lists every school year, newest first",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.4 [1]: export as CSV T-US21-27 (sunny): The year dropdown lists every school year, newest first",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 464,
+      "run_time": 0.118439575,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:4:8]",
+      "description": "T-US21-28 (rainy): An unknown, future, or malformed year falls back to the current school year",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.4 [1]: export as CSV T-US21-28 (rainy): An unknown, future, or malformed year falls back to the current school year",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 475,
+      "run_time": 0.218041018,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:4:9]",
+      "description": "T-US21-29 (rainy): Formats other than HTML and CSV are refused",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.4 [1]: export as CSV T-US21-29 (rainy): Formats other than HTML and CSV are refused",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 490,
+      "run_time": 0.558143043,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:4:10]",
+      "description": "T-US21-30 (rainy): Every CSV row has the same number of columns as its section header",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.4 [1]: export as CSV T-US21-30 (rainy): Every CSV row has the same number of columns as its section header",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 498,
+      "run_time": 0.120199114,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:5:1]",
+      "description": "T-US21-31 (sunny): The report page totals match the event summary",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.5 [1]: report data matches the Total Event Summary T-US21-31 (sunny): The report page totals match the event summary",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 512,
+      "run_time": 0.152794673,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:5:2]",
+      "description": "T-US21-32 (sunny): The CSV totals match the event summary for every school year",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.5 [1]: report data matches the Total Event Summary T-US21-32 (sunny): The CSV totals match the event summary for every school year",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 519,
+      "run_time": 0.266971929,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:5:3]",
+      "description": "T-US21-33 (sunny): The CSV's per-event attendance matches the event summary's running summary",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.5 [1]: report data matches the Total Event Summary T-US21-33 (sunny): The CSV's per-event attendance matches the event summary's running summary",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 529,
+      "run_time": 0.145686473,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:5:4]",
+      "description": "T-US21-34 (sunny): The CSV classification totals match the event summary's chart",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.5 [1]: report data matches the Total Event Summary T-US21-34 (sunny): The CSV classification totals match the event summary's chart",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 539,
+      "run_time": 0.186173444,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:5:5]",
+      "description": "T-US21-35 (rainy): A new check-in changes the event summary and the report the same way",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.5 [1]: report data matches the Total Event Summary T-US21-35 (rainy): A new check-in changes the event summary and the report the same way",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 551,
+      "run_time": 0.150162377,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:1:5:6]",
+      "description": "T-US21-36 (rainy): An event earlier today counts in both, one later today in neither",
+      "full_description": "US-21 Year-end summary report when signed in as an administrator AC-21.5 [1]: report data matches the Total Event Summary T-US21-36 (rainy): An event earlier today counts in both, one later today in neither",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 561,
+      "run_time": 0.1465551,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:2:1]",
+      "description": "T-US21-37 (rainy): A general member is redirected and gets no CSV",
+      "full_description": "US-21 Year-end summary report AC-21.4 [2]: only administrators can see or export the report T-US21-37 (rainy): A general member is redirected and gets no CSV",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 580,
+      "run_time": 0.159837697,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:2:2]",
+      "description": "T-US21-38 (rainy): An officer without admin status is redirected from the report page",
+      "full_description": "US-21 Year-end summary report AC-21.4 [2]: only administrators can see or export the report T-US21-38 (rainy): An officer without admin status is redirected from the report page",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 589,
+      "run_time": 0.1174783,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us21_year_end_report_spec.rb[1:2:3]",
+      "description": "T-US21-39 (rainy): A guest is sent to the login page for the page and the CSV",
+      "full_description": "US-21 Year-end summary report AC-21.4 [2]: only administrators can see or export the report T-US21-39 (rainy): A guest is sent to the login page for the page and the CSV",
+      "status": "passed",
+      "file_path": "./spec/requests/us21_year_end_report_spec.rb",
+      "line_number": 597,
+      "run_time": 0.125777146,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/us14_us21_reports_spec.rb[1:3:1]",
+      "description": "T-US21-40 (sunny): Picks the requested year when it is offered",
+      "full_description": "US-14 / US-21 report models US-14 / US-21 EventSummary.choose_year T-US21-40 (sunny): Picks the requested year when it is offered",
+      "status": "passed",
+      "file_path": "./spec/models/us14_us21_reports_spec.rb",
+      "line_number": 112,
+      "run_time": 0.00158693,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/us14_us21_reports_spec.rb[1:3:2]",
+      "description": "T-US21-41 (rainy): Falls back to the newest year for anything else",
+      "full_description": "US-14 / US-21 report models US-14 / US-21 EventSummary.choose_year T-US21-41 (rainy): Falls back to the newest year for anything else",
+      "status": "passed",
+      "file_path": "./spec/models/us14_us21_reports_spec.rb",
+      "line_number": 117,
+      "run_time": 0.001439706,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/us14_us21_reports_spec.rb[1:4:1]",
+      "description": "T-US21-42 (sunny): Names the CSV file after the school year",
+      "full_description": "US-14 / US-21 report models US-21 YearEndReport T-US21-42 (sunny): Names the CSV file after the school year",
+      "status": "passed",
+      "file_path": "./spec/models/us14_us21_reports_spec.rb",
+      "line_number": 125,
+      "run_time": 0.005193219,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/us14_us21_reports_spec.rb[1:4:2]",
+      "description": "T-US21-43 (sunny): Lists the summary metrics in report order",
+      "full_description": "US-14 / US-21 report models US-21 YearEndReport T-US21-43 (sunny): Lists the summary metrics in report order",
+      "status": "passed",
+      "file_path": "./spec/models/us14_us21_reports_spec.rb",
+      "line_number": 131,
+      "run_time": 0.00220949,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/us14_us21_reports_spec.rb[1:4:3]",
+      "description": "T-US21-44 (sunny): Counts officer-led events and events with no officer",
+      "full_description": "US-14 / US-21 report models US-21 YearEndReport T-US21-44 (sunny): Counts officer-led events and events with no officer",
+      "status": "passed",
+      "file_path": "./spec/models/us14_us21_reports_spec.rb",
+      "line_number": 139,
+      "run_time": 0.0368585,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/us14_us21_reports_spec.rb[1:4:4]",
+      "description": "T-US21-45 (rainy): The report is year to date until Jul 31 ends, then final",
+      "full_description": "US-14 / US-21 report models US-21 YearEndReport T-US21-45 (rainy): The report is year to date until Jul 31 ends, then final",
+      "status": "passed",
+      "file_path": "./spec/models/us14_us21_reports_spec.rb",
+      "line_number": 149,
+      "run_time": 0.006731227,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/us14_us21_reports_spec.rb[1:4:5]",
+      "description": "T-US21-46 (sunny): YearEndReport.number shows numbers like the summary page",
+      "full_description": "US-14 / US-21 report models US-21 YearEndReport T-US21-46 (sunny): YearEndReport.number shows numbers like the summary page",
+      "status": "passed",
+      "file_path": "./spec/models/us14_us21_reports_spec.rb",
+      "line_number": 159,
+      "run_time": 0.001079255,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/us14_us21_reports_spec.rb[1:4:6]",
+      "description": "T-US21-47 (sunny): YearEndReport.text_bar scales to 20 marks with at least one for any attendance",
+      "full_description": "US-14 / US-21 report models US-21 YearEndReport T-US21-47 (sunny): YearEndReport.text_bar scales to 20 marks with at least one for any attendance",
+      "status": "passed",
+      "file_path": "./spec/models/us14_us21_reports_spec.rb",
+      "line_number": 164,
+      "run_time": 0.001051037,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/us14_us21_reports_spec.rb[1:4:7]",
+      "description": "T-US21-48 (sunny): YearEndReport.officer_names sorts names and says None when empty",
+      "full_description": "US-14 / US-21 report models US-21 YearEndReport T-US21-48 (sunny): YearEndReport.officer_names sorts names and says None when empty",
+      "status": "passed",
+      "file_path": "./spec/models/us14_us21_reports_spec.rb",
+      "line_number": 172,
+      "run_time": 0.020181802,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/us14_us21_reports_spec.rb[1:4:8]",
+      "description": "T-US21-49 (rainy): CSV text cells are guarded against formulas and quoted when needed",
+      "full_description": "US-14 / US-21 report models US-21 YearEndReport T-US21-49 (rainy): CSV text cells are guarded against formulas and quoted when needed",
+      "status": "passed",
+      "file_path": "./spec/models/us14_us21_reports_spec.rb",
+      "line_number": 182,
+      "run_time": 0.021236756,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/us14_us21_reports_spec.rb[1:4:9]",
+      "description": "T-US21-50 (rainy): An empty year still produces a complete CSV",
+      "full_description": "US-14 / US-21 report models US-21 YearEndReport T-US21-50 (rainy): An empty year still produces a complete CSV",
+      "status": "passed",
+      "file_path": "./spec/models/us14_us21_reports_spec.rb",
+      "line_number": 198,
+      "run_time": 0.002767823,
+      "pending_message": null
+    }
+  ],
+  "summary": {
+    "duration": 6.346310402,
+    "example_count": 50,
+    "failure_count": 0,
+    "pending_count": 0,
+    "errors_outside_of_examples_count": 0
+  },
+  "summary_line": "50 examples, 0 failures"
+}
