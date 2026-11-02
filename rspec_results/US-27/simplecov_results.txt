@@ -1,0 +1,8 @@
+SimpleCov (2026-10-29)
+Line coverage: 462 / 464 (99.57%)
+
+Uncovered lines:
+  app/controllers/admin/events_controller.rb:11
+  app/controllers/attendances_controller.rb:33
+
+The existing member and admin member/roster controllers are fully covered.
