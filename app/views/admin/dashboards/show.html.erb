@@ -5,9 +5,8 @@
 <section class="card">
   <h2>Manage chapter</h2>
   <div class="actions">
-    <%= link_to "Member roster", admin_roster_index_path, class: "button", title: "Search, filter, and sort members; open a member to see their attendance" %>
     <%= link_to "Manage events", admin_events_path, class: "button", title: "Create, edit, or delete events" %>
-    <%= link_to "Manage members", admin_roster_index_path, class: "button", title: "Add, edit, or delete members from the roster"%>
+    <%= link_to "Manage members", admin_roster_index_path, class: "button", title: "Search, filter, and sort members; add, edit, or delete them; open a member to see their attendance" %>
     <%= link_to "Manage admin privileges", admin_privileges_path, class: "button", title: "Grant or revoke the Admin role" %>
     <%= link_to "Event summary", admin_event_summary_path, class: "button", title: "Attendance totals and charts for a school year" %>
   </div>

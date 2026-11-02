@@ -62,11 +62,8 @@ RSpec.describe "US-13 Admin roster search, sort, and filter", type: :request do
     before { sign_in_as(admin) }
 
     describe "AC-13.1 [1]" do
-      it "T-US13-1 (sunny): The admin dashboard links to the member roster" do
-        get admin_dashboard_path
-
-        expect(html.at_css("a[href='#{admin_roster_index_path}']")&.text).to include("Member roster")
-      end
+      # T-US13-1 was removed with the duplicate "Member roster" dashboard button. The dashboard's
+      # route to the roster ("Manage members") is covered in remove_member_roster_duplicate_spec.rb.
 
       it "T-US13-2 (sunny): The roster shows a member/officer table with a sort button on every column" do
         roster
