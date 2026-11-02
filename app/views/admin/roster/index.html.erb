@@ -2,7 +2,7 @@
 
 <h1>Member Roster</h1>
 
-<%= link_to "Add New Member", new_admin_member_path, class: "button" %>
+<%= link_to "Add New Member", new_admin_member_path, class: "button", title: "Register a new member" %>
 
 <%= form_with url: admin_roster_index_path, method: :get do |f| %>
   <%= f.text_field :name,           placeholder: "Search by name",       value: params[:name] %>
@@ -16,20 +16,20 @@
   <%= form_with url: admin_roster_index_path, method: :get, id: "roster-filters", class: "roster-filters", html: { role: "search" } do |f| %>
     <label>
       Search
-      <%= f.search_field :name, value: @filters[:name], placeholder: "Name or email" %>
+      <%= f.search_field :name, value: @filters[:name], placeholder: "Name or email", title: "Matches part of a first name, last name, or email" %>
     </label>
     <label>
       Classification
       <%= f.select :classification, options_for_select(Member::CLASSIFICATIONS, @filters[:classification]),
-                   include_blank: "All classifications" %>
+                   include_blank: "All classifications", title: "Show one classification only" %>
     </label>
     <label>
       Role
-      <%= f.select :role, options_for_select(@roles, @filters[:role]), include_blank: "All roles" %>
+      <%= f.select :role, options_for_select(@roles, @filters[:role]), include_blank: "All roles", title: "Show one role only" %>
     </label>
     <label>
       Major
-      <%= f.select :major, options_for_select(@majors, @filters[:major]), include_blank: "All majors" %>
+      <%= f.select :major, options_for_select(@majors, @filters[:major]), include_blank: "All majors", title: "Show one major only" %>
     </label>
     <%= hidden_field_tag(:sort, @filters[:sort]) if @filters[:sort].present? %>
     <%= hidden_field_tag(:direction, @filters[:direction]) if @filters[:direction].present? %>
@@ -56,16 +56,16 @@
         <tbody>
           <% @members.each do |member| %>
             <tr id="<%= dom_id(member) %>">
-              <td><%= link_to member.last_name, admin_roster_path(member), title: "View #{member.full_name}'s attendance" %></td>
-              <td><%= link_to member.first_name, admin_roster_path(member), title: "View #{member.full_name}'s attendance" %></td>
+              <td><%= link_to member.last_name, admin_roster_path(member), title: "View #{member.full_name}'s profile" %></td>
+              <td><%= link_to member.first_name, admin_roster_path(member), title: "View #{member.full_name}'s profile" %></td>
               <td><%= member.email %></td>
               <td><%= member.role.role_name %></td>
               <td><%= roster_value(member.major) %></td>
               <td><%= roster_value(member.classification) %></td>
               <td><%= member.auto_created %></td>
               <td class="actions">
-                    <%= link_to "Edit", edit_admin_member_path(member), class: "button button--small button--secondary" %>
-                    <%= button_to "Delete", admin_member_path(member), method: :delete, class: "button button--small",
+                    <%= link_to "Edit", edit_admin_member_path(member), class: "button button--small button--secondary", title: "Edit this member" %>
+                    <%= button_to "Delete", admin_member_path(member), method: :delete, class: "button button--small", title: "Delete this member (asks for confirmation)",
                                   data: { turbo_confirm: "Delete #{member.full_name}? This cannot be undone." } %>
               </td>
             </tr>

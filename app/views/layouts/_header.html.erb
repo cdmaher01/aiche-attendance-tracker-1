@@ -1,5 +1,9 @@
 <header class="site-header">
-  <%= link_to "AIChE Attendance", root_path, class: "site-header__brand" %>
+  <div class="site-header__left">
+    <%= link_to "AIChE Attendance", root_path, class: "site-header__brand" %>
+    <%= link_to "Help", help_path, class: "button button--small button--secondary",
+                title: (member_signed_in? && current_member.admin? ? "Open the administrator guide (you can switch to the member guide from there)" : "Open the user guide") %>
+  </div>
   <nav class="site-header__nav" aria-label="Account">
     <% if member_signed_in? %>
       <span class="muted">Signed in as <%= current_member.email %></span>

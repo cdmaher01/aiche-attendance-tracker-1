@@ -8,12 +8,13 @@ This guide describes the administrator workflows currently available in AIChE At
 2. [Administrator dashboard](#administrator-dashboard)
 3. [Member roster and attendance](#member-roster-and-attendance)
 4. [Managing events](#managing-events)
-5. [Admin privileges](#admin-privileges)
-6. [Event summary](#event-summary)
-7. [Training path](#training-path)
-8. [Quick reference](#quick-reference)
-9. [Troubleshooting and operating boundaries](#troubleshooting-and-operating-boundaries)
-10. [Terms](#terms)
+5. [Record or remove attendance](#record-or-remove-attendance)
+6. [Admin privileges](#admin-privileges)
+7. [Event summary](#event-summary)
+8. [Training path](#training-path)
+9. [Quick reference](#quick-reference)
+10. [Troubleshooting and operating boundaries](#troubleshooting-and-operating-boundaries)
+11. [Terms](#terms)
 
 ## Getting started
 
@@ -32,7 +33,7 @@ There is no public sign-up form. If your Google account is not registered, conta
 3. If an account without an administrator role is used at the administrator sign-in page, access is refused; use member sign-in or ask an administrator to review the account's role.
 4. After successful sign-in, open **Admin dashboard** from the header.
 
-The header also provides **My attendance**, **Events**, and **Sign out**. Sign out before switching Google accounts on a shared device.
+The header also provides **Help** (this guide, with a button to switch to the member guide), **My attendance**, **Events**, and **Sign out**. Sign out before switching Google accounts on a shared device.
 
 ## Administrator dashboard
 
@@ -42,10 +43,11 @@ The dashboard links to the following tools:
 |---|---|---|
 | **Member roster** | `/admin/roster` | Search, filter, and sort member records; open an individual attendance history |
 | **Manage events** | `/admin/events` | Create, edit, and delete event listings |
+| **Manage members** | `/admin/roster` | Add, edit, and delete members from the roster |
 | **Manage admin privileges** | `/admin/privileges` | Grant or revoke the `Admin` role |
 | **Event summary** | `/admin/event_summary` | Review school-year event and attendance metrics |
 
-**Add member / officer** is displayed as disabled and marked as coming in a future sprint. The dashboard does not currently provide member creation or general member/officer profile editing.
+Officer role assignment is not yet available: new members are created with the `Member` role, and only the `Admin` role can be granted through **Manage admin privileges**.
 
 ## Member roster and attendance
 
@@ -59,6 +61,7 @@ Open **Member roster**. The roster displays each matching member's last name, fi
 - **Major** filters by major.
 - Choose **Filter** to apply the entered criteria. Multiple filters can be combined.
 - Choose **Clear** to return to the unfiltered roster.
+- Choose **Add New Member** to create a member (see [Add, edit, or delete a member](#add-edit-or-delete-a-member)).
 
 The count above the table reflects the number of matching members. Optional major and classification values may appear as an em dash when absent.
 
@@ -68,7 +71,7 @@ Choose a column heading to sort by last name, first name, email, role, major, or
 
 ### Review an individual's attendance
 
-Choose a member's first or last name to open their detail page. It includes their name, email, role, major, classification, the number of recorded events attended, and an attendance table with:
+Choose a member's first or last name to open their profile. It includes their name, email, role, major, classification, the number of recorded events attended, and an attendance table with:
 
 - Event name (linked to the event details)
 - Event date and time
@@ -77,7 +80,19 @@ Choose a member's first or last name to open their detail page. It includes thei
 
 Records are ordered by event date, newest first. If no attendance is recorded, the page displays an empty-state message. Use **Back to roster** to return.
 
-Member identity and attendance are sensitive information. Access and share them only for authorized chapter work. The roster is read-only: it does not create members, change their profile information, record check-ins, or correct attendance.
+Use **Occurring After** and **Occurring Before** to limit the attendance table by event date. Each selected date is inclusive. Choose **Apply** to filter or **Clear** to restore the complete attendance record.
+
+Member identity and attendance are sensitive information. Access and share them only for authorized chapter work. The roster and profile pages are read-only for attendance; record or remove check-ins from the event's page (see [Record or remove attendance](#record-or-remove-attendance)).
+
+### Add, edit, or delete a member
+
+1. From **Member roster**, choose **Add New Member**.
+2. Enter first name, last name, and email (all required; the email must be unique), choose a classification, and enter the major as a short code of up to four letters, such as `CHEN`.
+3. Save. The new member is created with the `Member` role and appears in the roster.
+4. To change a member, choose **Edit** on their roster row, update the fields, and save.
+5. To remove a member, choose **Delete** on their row and confirm. Deletion cannot be undone.
+
+The roster's last column shows whether a member was auto-created (`true`) by an attendance check-in for an email that was not yet registered, rather than added by an administrator.
 
 ## Managing events
 
@@ -112,6 +127,17 @@ If the form cannot be saved, the page displays validation errors. Correct the li
 
 Deletion removes the listing from event management and the member-facing event list. The application does not provide an undo control. Confirm with the chapter before deleting a live or historical event.
 
+## Record or remove attendance
+
+Open an event's detail page (from **Events**) while signed in as an administrator. Only administrators see the attendance section.
+
+1. In **Add Attendee**, enter the attendee's email address. This is the only required field.
+2. If the email already belongs to a member, that member is checked in with the current time. First name, last name, classification, and major are only used when the email is new; a new member is created with the `Member` role and flagged as auto-created. Provide first and last name for new members.
+3. Choose **Add Attendee**. A confirmation message appears. If the member is already recorded for the event, you are told so and nothing is duplicated.
+4. To remove a record, choose **Remove** beside the attendee and confirm.
+
+Check-ins can also be sent by an external check-in tool through the attendance API (`POST /api/attendance`), which requires an `X-Api-Key` header matching the server's `ATTENDANCE_API_KEY`. Contact the person responsible for application setup for details.
+
 ## Admin privileges
 
 Open **Manage admin privileges** to see member names, emails, current roles, and available actions.
@@ -123,7 +149,7 @@ Open **Manage admin privileges** to see member names, emails, current roles, and
 
 Grant access only to people authorized to administer the application. Revoking admin access does not delete the account; it changes the role to `Member`. If an outgoing officer's role should be something other than `Member`, the application does not expose a role-edit workflow on this page. Coordinate role changes with the chapter's established setup process.
 
-This tool manages administrator access only. It is not a general roster editor and does not add or remove member accounts.
+This tool manages administrator access only. Use the roster to add, edit, or delete member accounts.
 
 ## Event summary
 
@@ -163,9 +189,10 @@ Use a practice environment and trainer-provided account/data. Do not create, mod
 1. **Verify access:** sign in with a trainer account assigned `President` or `Admin`, open the dashboard, then sign out.
 2. **Explore the roster:** search for a name, apply one or more filters, sort a column, clear the filters, and open a member's attendance page. Confirm the count and event order.
 3. **Practice event management:** create and edit a practice event, verify its member-facing listing, and inspect (but do not confirm) the delete prompt.
-4. **Review privileges:** find the privileges page, distinguish grant/revoke actions, and note that self-revocation is unavailable. Do not change real accounts during training.
-5. **Review summaries:** choose a school year, compare its totals with an event's expanded attendee list, and inspect the running and grouped summaries.
-6. **Sign out:** use **Sign out**, especially on a shared device.
+4. **Practice members and attendance:** add a practice member, edit it, add it as an attendee on a practice event, remove the attendance, then delete the member.
+5. **Review privileges:** find the privileges page, distinguish grant/revoke actions, and note that self-revocation is unavailable. Do not change real accounts during training.
+6. **Review summaries:** choose a school year, compare its totals with an event's expanded attendee list, and inspect the running and grouped summaries.
+7. **Sign out:** use **Sign out**, especially on a shared device.
 
 Success means you can locate each tool, understand its data and limitations, and avoid changes to real chapter data during practice.
 
@@ -181,7 +208,8 @@ Success means you can locate each tool, understand its data and limitations, and
 | Create/update/delete an event | **Manage events** | Add, edit, or delete; verify before irreversible deletion |
 | Grant/revoke admin access | **Manage admin privileges** | Confirm the member and role change |
 | Review attendance metrics | **Event summary** | Select a school year and choose **Show** |
-| Add/edit a member or record check-in | Not available in the current admin UI | Use the chapter's established account/check-in process |
+| Add, edit, or delete a member | **Member roster** | Choose **Add New Member**, or **Edit** / **Delete** on a row |
+| Record or remove a check-in | Event detail page | Enter the email under **Add Attendee**, or choose **Remove** |
 
 ## Troubleshooting and operating boundaries
 
@@ -190,9 +218,9 @@ Success means you can locate each tool, understand its data and limitations, and
 | Google says the account is not registered | Confirm you selected the correct Google email. Ask the person responsible for application setup to check that the email is registered. |
 | Administrator access is refused | Sign in with a `President` or `Admin` account. Ask an existing administrator to verify your role if needed. |
 | An admin page asks you to sign in or is unavailable | Sign in again and retry. Confirm that the account has an administrator role. |
-| The roster is empty or a member is missing | Choose **Clear**, then retry the search. If still missing, contact the person responsible for roster setup; the roster UI cannot add accounts. |
+| The roster is empty or a member is missing | Choose **Clear**, then retry the search. If still missing, contact the person responsible for roster setup; use **Add New Member** if the person is not registered. |
 | No members match roster filters | Remove one or more filters or choose **Clear**. |
-| An attendance record appears to be missing or incorrect | Check the member's identity and event details, then use the chapter's established attendance-correction process. Admin pages are read-only for check-ins. |
+| An attendance record appears to be missing or incorrect | Check the member's identity and event details, then open the event's detail page and use **Add Attendee** or **Remove** to correct the record. |
 | An event cannot be saved | Provide event name, date and time, and event type; read and address the validation messages. |
 | A year has no events in its summary | Confirm the selected school year. Future/upcoming events are not included until their scheduled time has passed. |
 | A chart group total differs from the annual total | In **By officer in charge**, events with multiple leads appear in every lead's group; those grouped figures are not mutually exclusive. |
@@ -201,8 +229,8 @@ When requesting help, include the page, action, and displayed message. Never sen
 
 ### Current feature boundaries
 
-- Member and officer creation/profile editing is not available in the admin dashboard.
-- Recording or correcting check-ins is not available in the admin UI.
+- New members are always created with the `Member` role; officer roles cannot be assigned in the app.
+- Member deletion and attendance removal have no in-app undo.
 - Admin privileges can be granted or revoked, but this does not delete a member account.
 - Event deletion has no in-app undo.
 
