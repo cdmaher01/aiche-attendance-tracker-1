@@ -1,6 +1,6 @@
 # AIChE Attendance: Member User Guide and Training Manual
 
-This guide covers the current AIChE Attendance application for members. It combines task instructions, a hands-on training path, and a quick reference in one place. Administrators should use the [AIChE Attendance Admin Guide](./AIChE_Attendance_Admin_Guide.md).
+This guide covers the current AIChE Attendance application for members. It combines task instructions, a hands-on training path, and a quick reference in one place. Administrators should use the [AIChE Attendance Admin Guide](admin_guide.md).
 
 > **Scope note:** Members can view attendance already recorded for them, but there is no member self-check-in control.
 
@@ -88,7 +88,7 @@ Only events with an attendance record for your account are listed. If no records
 
 #### Check an event's details
 
-Choose an event name from either the event list or your attendance history. The detail page shows the event's date and time, location, type, and description. The current page may also display attendance information for that event; treat attendee information as sensitive and share it only with people authorized to see it.
+Choose an event name from either the event list or your attendance history. The detail page shows the event's date and time, location, type, and description. Administrators also see the event's attendance list and check-in controls; ordinary members see only the event details.
 
 #### Check in or correct a missing attendance record
 
@@ -156,6 +156,7 @@ This path can be completed in a practice environment using a trainer-provided ac
 | My attendance | `/dashboard` | Signed-in member's own history |
 | Events | `/events` | Event list; sign-in required |
 | Event details | `/events/:id` | Details for a selected event |
+| Help | `/help` or `/help/user` | Opens this guide |
 
 ## Troubleshooting and support
 
