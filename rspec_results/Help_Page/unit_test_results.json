@@ -1,0 +1,103 @@
+{
+    "version":  "3.13.6",
+    "examples":  [
+                     {
+                         "id":  "./spec/requests/help_spec.rb[1:1:1]",
+                         "description":  "T-HELP-1 (sunny): shows a Help link to every visitor",
+                         "full_description":  "In-app Help Help navigation T-HELP-1 (sunny): shows a Help link to every visitor",
+                         "status":  "passed",
+                         "file_path":  "./spec/requests/help_spec.rb",
+                         "line_number":  8,
+                         "run_time":  0.354733518,
+                         "pending_message":  null
+                     },
+                     {
+                         "id":  "./spec/requests/help_spec.rb[1:1:2]",
+                         "description":  "T-HELP-2 (sunny): routes guests to the member guide",
+                         "full_description":  "In-app Help Help navigation T-HELP-2 (sunny): routes guests to the member guide",
+                         "status":  "passed",
+                         "file_path":  "./spec/requests/help_spec.rb",
+                         "line_number":  15,
+                         "run_time":  0.042578059,
+                         "pending_message":  null
+                     },
+                     {
+                         "id":  "./spec/requests/help_spec.rb[1:1:3]",
+                         "description":  "T-HELP-3 (sunny): routes members to the member guide",
+                         "full_description":  "In-app Help Help navigation T-HELP-3 (sunny): routes members to the member guide",
+                         "status":  "passed",
+                         "file_path":  "./spec/requests/help_spec.rb",
+                         "line_number":  21,
+                         "run_time":  0.070276028,
+                         "pending_message":  null
+                     },
+                     {
+                         "id":  "./spec/requests/help_spec.rb[1:1:4]",
+                         "description":  "T-HELP-4 (sunny): routes administrators to the administrator guide",
+                         "full_description":  "In-app Help Help navigation T-HELP-4 (sunny): routes administrators to the administrator guide",
+                         "status":  "passed",
+                         "file_path":  "./spec/requests/help_spec.rb",
+                         "line_number":  29,
+                         "run_time":  0.057075728,
+                         "pending_message":  null
+                     },
+                     {
+                         "id":  "./spec/requests/help_spec.rb[1:2:1]",
+                         "description":  "T-HELP-5 (sunny): renders the user guide for unauthenticated visitors",
+                         "full_description":  "In-app Help Member user guide T-HELP-5 (sunny): renders the user guide for unauthenticated visitors",
+                         "status":  "passed",
+                         "file_path":  "./spec/requests/help_spec.rb",
+                         "line_number":  39,
+                         "run_time":  0.055803661,
+                         "pending_message":  null
+                     },
+                     {
+                         "id":  "./spec/requests/help_spec.rb[1:2:2]",
+                         "description":  "T-HELP-6 (rainy): does not expose the admin guide to a member",
+                         "full_description":  "In-app Help Member user guide T-HELP-6 (rainy): does not expose the admin guide to a member",
+                         "status":  "passed",
+                         "file_path":  "./spec/requests/help_spec.rb",
+                         "line_number":  50,
+                         "run_time":  0.061025737,
+                         "pending_message":  null
+                     },
+                     {
+                         "id":  "./spec/requests/help_spec.rb[1:2:3]",
+                         "description":  "T-HELP-7 (rainy): redirects guests who request the admin guide to sign in",
+                         "full_description":  "In-app Help Member user guide T-HELP-7 (rainy): redirects guests who request the admin guide to sign in",
+                         "status":  "passed",
+                         "file_path":  "./spec/requests/help_spec.rb",
+                         "line_number":  59,
+                         "run_time":  0.039705106,
+                         "pending_message":  null
+                     },
+                     {
+                         "id":  "./spec/requests/help_spec.rb[1:3:1]",
+                         "description":  "T-HELP-8 (sunny): renders the admin guide and a switch to the user guide",
+                         "full_description":  "In-app Help Administrator guide switching T-HELP-8 (sunny): renders the admin guide and a switch to the user guide",
+                         "status":  "passed",
+                         "file_path":  "./spec/requests/help_spec.rb",
+                         "line_number":  70,
+                         "run_time":  0.070769154,
+                         "pending_message":  null
+                     },
+                     {
+                         "id":  "./spec/requests/help_spec.rb[1:3:2]",
+                         "description":  "T-HELP-9 (sunny): lets an admin switch back from the user guide",
+                         "full_description":  "In-app Help Administrator guide switching T-HELP-9 (sunny): lets an admin switch back from the user guide",
+                         "status":  "passed",
+                         "file_path":  "./spec/requests/help_spec.rb",
+                         "line_number":  81,
+                         "run_time":  0.066472527,
+                         "pending_message":  null
+                     }
+                 ],
+    "summary":  {
+                    "duration":  0.8221206129999999,
+                    "example_count":  9,
+                    "failure_count":  0,
+                    "pending_count":  0,
+                    "errors_outside_of_examples_count":  0
+                },
+    "summary_line":  "9 examples, 0 failures"
+}

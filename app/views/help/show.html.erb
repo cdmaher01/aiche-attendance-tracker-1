@@ -1,0 +1,15 @@
+<% content_for :title, "Help - #{@title}" %>
+
+<div class="help-switch actions">
+  <% if member_signed_in? && current_member.admin? %>
+    <% if @guide == "admin" %>
+      <%= link_to "Switch to the member user guide", help_guide_path("user"), class: "button button--small button--secondary", title: "See what regular members see" %>
+    <% else %>
+      <%= link_to "Switch back to the administrator guide", help_guide_path("admin"), class: "button button--small button--secondary", title: "Return to the admin documentation" %>
+    <% end %>
+  <% end %>
+</div>
+
+<article class="help-guide">
+  <%= @html %>
+</article>
