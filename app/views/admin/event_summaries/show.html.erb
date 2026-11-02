@@ -14,6 +14,8 @@
     <%= select_tag :year, options_for_select(@years.map { |year| [ EventSummary.label(year), year ] }, @summary.school_year) %>
   </label>
   <%= submit_tag "Show", name: nil, class: "button button--small" %>
+  <%= link_to "Year-end report", admin_year_end_report_path(year: @summary.school_year),
+              id: "year-end-report-link", class: "button button--small" %>
 <% end %>
 
 <section class="card" aria-labelledby="totals-heading">
@@ -94,6 +96,14 @@
                     <p class="muted">None</p>
                   <% end %>
                 </div>
+                <div class="attendee-breakdown" data-breakdown="classification">
+                  <h3>By classification</h3>
+                  <ul>
+                    <% row.by_classification.each do |group| %>
+                      <li data-classification="<%= group.name %>"><%= group.name %>: <%= group.check_ins %></li>
+                    <% end %>
+                  </ul>
+                </div>
               <% end %>
             </div>
           </details>
@@ -101,6 +111,10 @@
       <% end %>
     </ol>
   </section>
+
+  <%= render "admin/event_summaries/classification_chart",
+             breakdown: @summary.by_classification, total: @summary.total_attendance,
+             label: @summary.label %>
 
   <section class="card" id="running-summary" aria-labelledby="running-heading">
     <h2 id="running-heading">Running summary</h2>

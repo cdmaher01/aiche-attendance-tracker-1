@@ -1,0 +1,38 @@
+﻿AIChE Year-End Attendance Report
+School year,2026–27
+Period,"Aug 1, 2026 – Oct 31, 2026"
+Status,Year to date
+Generated,2026-10-31 11:37 CDT
+
+Summary
+Metric,Value
+Total events held,3
+Member attendance,18
+Officer attendance,4
+Total attendance,22
+Average attendance per event,7.3
+Officer-led events,3
+Events with no officer assigned,0
+
+Officer events
+Officer,Events led,Member attendance,Officer attendance,Total attendance,Average per event
+Avery Adams,1,9,2,11,11
+Ethan Nguyen,1,5,1,6,6
+Maya Patel,2,13,3,16,8
+
+Attendance by classification
+Classification,Check-ins,Members,Share of check-ins,Graph
+Freshman,6,3,27.3%,####################
+Sophomore,4,2,18.2%,#############
+Junior,5,3,22.7%,#################
+Senior,3,2,13.6%,##########
+Graduate,2,1,9.1%,#######
+Not listed,2,1,9.1%,#######
+Total,22,12,100.0%,
+
+Attendance per event
+Date,Event,Series,Location,Officers in charge,Member attendance,Officer attendance,Total attendance,Freshman,Sophomore,Junior,Senior,Graduate,Not listed
+2026-09-03,Fall General Meeting,General Meeting,,Avery Adams; Maya Patel,9,2,11,3,1,3,2,1,1
+2026-09-17,Resume Workshop,General Meeting,,Maya Patel,4,1,5,3,2,0,0,0,0
+2026-10-01,October General Meeting,General Meeting,,Ethan Nguyen,5,1,6,0,1,2,1,1,1
+Total,,,,,18,4,22,6,4,5,3,2,2

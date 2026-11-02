@@ -9,6 +9,19 @@ class EventSummary
      MEMBER_ROLE = "Member".freeze
      NO_OFFICER  = "No officer assigned".freeze
 
+     # --- US-14: attendance grouped by classification ---
+     # Freshman–Senior are always charted (AC-14.1). Graduate students and members with no
+     # (or an unrecognized) classification on file get their own bars only when they attended,
+     # so every check-in is counted somewhere and the bars always add up to the total.
+     CORE_CLASSIFICATIONS = %w[Freshman Sophomore Junior Senior].freeze
+     UNCLASSIFIED = "Not listed".freeze
+     CLASSIFICATION_GROUPS = (Member::CLASSIFICATIONS + [ UNCLASSIFIED ]).freeze
+
+     # One bar of the classification chart: check-ins, distinct members, % of all check-ins, and
+     # bar length relative to the largest group (0 to 1).
+     ClassificationCount = Struct.new(:name, :check_ins, :members, :share, :fraction,
+                                      keyword_init: true)
+
      # One held event plus the running totals up to and including it (AC-15.1).
      # The check-in lists (sorted by last name) power the "who attended" drill-down.
      Row = Struct.new(:event, :member_check_ins, :officer_check_ins, :events_so_far,
@@ -17,6 +30,12 @@ class EventSummary
           def officer_count = officer_check_ins.size
           def total = member_count + officer_count
           def running_total = running_members + running_officers
+          def check_ins = member_check_ins + officer_check_ins
+
+          # US-14: this event's attendance by classification (shown in its drill-down).
+          def by_classification(all: false)
+               EventSummary.classification_breakdown(check_ins, all:)
+          end
      end
 
      # A bin of held events with combined totals (AC-15.2, AC-15.3).
@@ -56,6 +75,41 @@ class EventSummary
           @rows = build_rows
      end
 
+     # The year an admin asked for, if it is one of the offered years; otherwise the newest
+     # (current) year. Shared by the event summary page and the year-end report (US-15, US-21).
+     def self.choose_year(requested, years)
+          years.find { |year| year.to_s == requested.to_s } || years.first
+     end
+
+     # US-14: the classification a check-in is counted under. Uses the member's classification
+     # on file, matched case-insensitively; blank or unrecognized values count as "Not listed".
+     def self.classification_of(member)
+          value = member.classification.to_s.strip
+          Member::CLASSIFICATIONS.find { |name| name.casecmp?(value) } || UNCLASSIFIED
+     end
+
+     # US-14: check-ins grouped by classification, in school-year order.
+     # all: true keeps every group (used for fixed CSV columns); otherwise Graduate and
+     # "Not listed" are left out when nobody in them attended.
+     def self.classification_breakdown(check_ins, all: false)
+          grouped = check_ins.group_by { |check_in| classification_of(check_in.member) }
+          total = check_ins.size
+          largest = grouped.values.map(&:size).max.to_i
+
+          CLASSIFICATION_GROUPS.filter_map do |name|
+               group = grouped.fetch(name, [])
+               next if !all && group.empty? && !CORE_CLASSIFICATIONS.include?(name)
+
+               ClassificationCount.new(
+                 name:,
+                 check_ins: group.size,
+                 members: group.map(&:member_id).uniq.size,
+                 share: total.zero? ? 0.0 : (group.size * 100.0 / total).round(1),
+                 fraction: group.empty? ? 0 : (group.size.to_f / largest).round(4)
+               )
+          end
+     end
+
      def label = self.class.label(school_year)
      def events_held = rows.size
      def member_attendance = rows.sum(&:member_count)
@@ -63,6 +117,11 @@ class EventSummary
      def total_attendance = member_attendance + officer_attendance
      def average_attendance
           events_held.zero? ? 0 : (total_attendance.to_f / events_held).round(1)
+     end
+
+     # US-14: every check-in at the year's held events, grouped by classification.
+     def by_classification(all: false)
+          self.class.classification_breakdown(rows.flat_map(&:check_ins), all:)
      end
 
      # Bar length in the attendance chart: the event's total as a share of the busiest

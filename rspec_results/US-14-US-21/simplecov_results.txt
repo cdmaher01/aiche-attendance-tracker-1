@@ -1,0 +1,51 @@
+*****....................................................................................................................................................................................................................................................................................................................................................................................**........***.......*..........
+
+Pending: (Failures listed here are expected and do not affect your suite's status)
+
+  1) Admin::MembersHelper add some examples to (or delete) /rails/spec/helpers/admin/members_helper_spec.rb
+     # Not yet implemented
+     # ./spec/helpers/admin/members_helper_spec.rb:14
+
+  2) Admin::RosterHelper add some examples to (or delete) /rails/spec/helpers/admin/roster_helper_spec.rb
+     # Not yet implemented
+     # ./spec/helpers/admin/roster_helper_spec.rb:14
+
+  3) Api::AttendanceHelper add some examples to (or delete) /rails/spec/helpers/api/attendance_helper_spec.rb
+     # Not yet implemented
+     # ./spec/helpers/api/attendance_helper_spec.rb:14
+
+  4) AttendancesHelper add some examples to (or delete) /rails/spec/helpers/attendances_helper_spec.rb
+     # Not yet implemented
+     # ./spec/helpers/attendances_helper_spec.rb:14
+
+  5) EventsHelper add some examples to (or delete) /rails/spec/helpers/events_helper_spec.rb
+     # Not yet implemented
+     # ./spec/helpers/events_helper_spec.rb:14
+
+  6) members/edit.html.erb add some examples to (or delete) /rails/spec/views/admin/members/edit.html.erb_spec.rb
+     # Not yet implemented
+     # ./spec/views/admin/members/edit.html.erb_spec.rb:4
+
+  7) members/new.html.erb add some examples to (or delete) /rails/spec/views/admin/members/new.html.erb_spec.rb
+     # Not yet implemented
+     # ./spec/views/admin/members/new.html.erb_spec.rb:4
+
+  8) attendance/create.html.erb add some examples to (or delete) /rails/spec/views/api/attendance/create.html.erb_spec.rb
+     # Not yet implemented
+     # ./spec/views/api/attendance/create.html.erb_spec.rb:4
+
+  9) attendances/create.html.erb add some examples to (or delete) /rails/spec/views/attendances/create.html.erb_spec.rb
+     # Not yet implemented
+     # ./spec/views/attendances/create.html.erb_spec.rb:4
+
+  10) attendances/destroy.html.erb add some examples to (or delete) /rails/spec/views/attendances/destroy.html.erb_spec.rb
+     # Not yet implemented
+     # ./spec/views/attendances/destroy.html.erb_spec.rb:4
+
+  11) events/index.html.erb add some examples to (or delete) /rails/spec/views/events/index.html.erb_spec.rb
+     # Not yet implemented
+     # ./spec/views/events/index.html.erb_spec.rb:4
+
+Finished in 1 minute 0.74 seconds (files took 2.35 seconds to load)
+408 examples, 0 failures, 11 pending
+

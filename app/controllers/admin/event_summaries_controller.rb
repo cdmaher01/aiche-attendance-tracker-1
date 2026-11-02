@@ -12,7 +12,7 @@ module Admin
             # Only years offered in the dropdown are accepted; anything else shows the
             # current school year.
             def chosen_year
-                 @years.find { |year| year.to_s == params[:year].to_s } || @years.first
+                 EventSummary.choose_year(params[:year], @years)
             end
      end
 end
