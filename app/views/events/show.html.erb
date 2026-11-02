@@ -1,54 +1,63 @@
-<h1><%= @event.event_name %></h1>
+<% content_for :title, @event.event_name %>
 
-<p><strong>Date & Time:</strong> <%= @event.event_time %></p>
-<p><strong>Location:</strong> <%= @event.event_location %></p>
-<p><strong>Type:</strong> <%= @event.event_type.event_type %></p>
-<p><strong>Description:</strong> <%= @event.event_info %></p>
+<section class="card">
+  <h1><%= @event.event_name %></h1>
+  <p><strong>Date & Time:</strong> <%= @event.event_time %></p>
+  <p><strong>Location:</strong> <%= @event.event_location %></p>
+  <p><strong>Type:</strong> <%= @event.event_type.event_type %></p>
+  <p><strong>Description:</strong> <%= @event.event_info %></p>
+</section>
 
 <% if @show_attendance %>
-  <h2>Attendance (<%= @attendances.count %>)</h2>
+  <section class="card">
+    <h2>Attendance (<%= @attendances.count %>)</h2>
 
-  <h3>Add Attendee</h3>
-  <%= form_with url: event_attendances_path(@event), method: :post do |f| %>
-    <%= f.email_field :email, placeholder: "Email address", required: true, title: "Required. Existing members are checked in by email; a new email creates a member" %>
-    <%= f.text_field :first_name, placeholder: "First name", title: "Only used when the email is not yet a member" %>
-    <%= f.text_field :last_name, placeholder: "Last name", title: "Only used when the email is not yet a member" %>
-    <%= f.select :classification,
-        ["Freshman", "Sophomore", "Junior", "Senior", "Super Senior", "Graduate"],
-        { include_blank: "Classification (if new member)" } %>
-    <%= f.text_field :major, placeholder: "Major (if new member)", maxlength: 4 %>
-    <%= f.submit "Add Attendee", title: "Check this person in to the event now" %>
-  <% end %>
+    <h3>Add attendee</h3>
+    <%= form_with url: event_attendances_path(@event), method: :post, class: "event-attendance-form" do |f| %>
+      <%= f.email_field :email, placeholder: "Email address", required: true, title: "Required. Existing members are checked in by email; a new email creates a member", "aria-label": "Email address" %>
+      <%= f.text_field :first_name, placeholder: "First name", title: "Only used when the email is not yet a member", "aria-label": "First name" %>
+      <%= f.text_field :last_name, placeholder: "Last name", title: "Only used when the email is not yet a member", "aria-label": "Last name" %>
+      <%= f.select :classification,
+          ["Freshman", "Sophomore", "Junior", "Senior", "Graduate"],
+          { include_blank: "Classification (if new member)" },
+          "aria-label": "Classification (if new member)" %>
+      <%= f.text_field :major, placeholder: "Major (if new member)", maxlength: 4, "aria-label": "Major (if new member)" %>
+      <%= f.submit "Add Attendee", title: "Check this person in to the event now", class: "button" %>
+    <% end %>
 
-  <% if @attendances.any? %>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Email</th>
-          <th>Role at Check-In</th>
-          <th>Check-In Time</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        <% @attendances.each do |attendance| %>
-          <tr>
-            <td><%= "#{attendance.member.first_name} #{attendance.member.last_name}" %></td>
-            <td><%= attendance.member.email %></td>
-            <td><%= attendance.role_at_time_of_check_in %></td>
-            <td><%= attendance.time_of_check_in %></td>
-            <td>
-              <%= button_to "Remove",
-                  attendance_path(attendance),
-                  method: :delete,
-                  data: { turbo_confirm: "Remove #{attendance.member.full_name} from this event?" } %>
-            </td>
-          </tr>
-        <% end %>
-      </tbody>
-    </table>
-  <% else %>
-    <p>No attendance recorded for this event.</p>
-  <% end %>
+    <% if @attendances.any? %>
+      <div class="table-scroll">
+        <table class="events-table">
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Email</th>
+              <th scope="col">Role at check-in</th>
+              <th scope="col">Check-in time</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @attendances.each do |attendance| %>
+              <tr>
+                <td><%= "#{attendance.member.first_name} #{attendance.member.last_name}" %></td>
+                <td><%= attendance.member.email %></td>
+                <td><%= attendance.role_at_time_of_check_in %></td>
+                <td><%= attendance.time_of_check_in %></td>
+                <td>
+                  <%= button_to "Remove",
+                      attendance_path(attendance),
+                      method: :delete,
+                      class: "button button--small button--secondary",
+                      data: { turbo_confirm: "Remove #{attendance.member.full_name} from this event?" } %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <p class="muted">No attendance recorded for this event.</p>
+    <% end %>
+  </section>
 <% end %>

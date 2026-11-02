@@ -26,6 +26,7 @@
   <%= link_to "Clear", events_path, title: "Remove all filters" %>
 <% end %>
 
+<section class="card">
 <% if @events.any? %>
   <p class="muted">Showing <%= @events.size %> of <%= pluralize(@total_count, "event") %></p>
 
@@ -63,3 +64,4 @@
 <% else %>
   <p class="muted">No events have been posted yet. Check back soon!</p>
 <% end %>
+</section>
