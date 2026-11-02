@@ -41,9 +41,8 @@ The dashboard links to the following tools:
 
 | Tool | Address | Purpose |
 |---|---|---|
-| **Member roster** | `/admin/roster` | Search, filter, and sort member records; open an individual attendance history |
 | **Manage events** | `/admin/events` | Create, edit, and delete event listings |
-| **Manage members** | `/admin/roster` | Add, edit, and delete members from the roster |
+| **Manage members** | `/admin/roster` | Open the Member Roster: search, filter, and sort members; add, edit, and delete them; open an individual attendance history |
 | **Manage admin privileges** | `/admin/privileges` | Grant or revoke the `Admin` role |
 | **Event summary** | `/admin/event_summary` | Review school-year event and attendance metrics |
 
@@ -53,7 +52,7 @@ Officer role assignment is not yet available: new members are created with the `
 
 ### Find and filter members
 
-Open **Member roster**. The roster displays each matching member's last name, first name, email, role, major, and classification. Use the controls above the table:
+From the dashboard, choose **Manage members** to open the Member Roster. The roster displays each matching member's last name, first name, email, role, major, and classification. Use the controls above the table:
 
 - **Search** matches part of a member's first name, last name, full name, or email. Search is case-insensitive.
 - **Classification** filters to a classification, such as Freshman, Sophomore, Junior, Senior, or Graduate.
@@ -86,7 +85,7 @@ Member identity and attendance are sensitive information. Access and share them 
 
 ### Add, edit, or delete a member
 
-1. From **Member roster**, choose **Add New Member**.
+1. From the dashboard, choose **Manage members**, then choose **Add New Member**.
 2. Enter first name, last name, and email (all required; the email must be unique), choose a classification, and enter the major as a short code of up to four letters, such as `CHEN`.
 3. Save. The new member is created with the `Member` role and appears in the roster.
 4. To change a member, choose **Edit** on their roster row, update the fields, and save.
@@ -201,14 +200,14 @@ Success means you can locate each tool, understand its data and limitations, and
 | Task | Where | Quick steps |
 |---|---|---|
 | Sign in as an administrator | `/admin/login` | Use the registered Google account with `President` or `Admin` role |
-| Open administrator tools | **Admin dashboard** | Choose roster, events, privileges, or event summary |
-| Find a member | **Member roster** | Search by name/email and/or filter by classification, role, or major |
-| Sort roster | **Member roster** | Choose a column heading; choose it again to reverse |
-| Review member attendance | **Member roster** | Choose the member's name |
+| Open administrator tools | **Admin dashboard** | Choose members, events, privileges, or event summary |
+| Find a member | **Manage members** | Search by name/email and/or filter by classification, role, or major |
+| Sort roster | **Manage members** | Choose a column heading; choose it again to reverse |
+| Review member attendance | **Manage members** | Choose the member's name |
 | Create/update/delete an event | **Manage events** | Add, edit, or delete; verify before irreversible deletion |
 | Grant/revoke admin access | **Manage admin privileges** | Confirm the member and role change |
 | Review attendance metrics | **Event summary** | Select a school year and choose **Show** |
-| Add, edit, or delete a member | **Member roster** | Choose **Add New Member**, or **Edit** / **Delete** on a row |
+| Add, edit, or delete a member | **Manage members** | Choose **Add New Member**, or **Edit** / **Delete** on a row |
 | Record or remove a check-in | Event detail page | Enter the email under **Add Attendee**, or choose **Remove** |
 
 ## Troubleshooting and operating boundaries
