@@ -1,3 +1,5 @@
-<h1>Edit Member</h1>
-<%= render 'form', member: @member %>
-<%= link_to "Back to Roster", admin_roster_index_path %>
+<section class="card">
+  <h1>Edit Member</h1>
+  <%= render "form", member: @member %>
+  <p><%= link_to "Back to roster", admin_roster_index_path %></p>
+</section>
