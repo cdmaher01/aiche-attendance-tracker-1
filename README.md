@@ -47,11 +47,12 @@ The application uses PostgreSQL, Rails, and import maps; the development workflo
 
 ## Configuration
 
-Create a `.env` file in the repository root with Google OAuth credentials:
+Create a `.env` file in the repository root with Google OAuth credentials and the attendance API key:
 
 ```dotenv
 GOOGLE_CLIENT_ID=your-google-oauth-client-id
 GOOGLE_CLIENT_SECRET=your-google-oauth-client-secret
+ATTENDANCE_API_KEY=your-attendance-form-key
 ```
 
 Create OAuth 2.0 credentials in the [Google Cloud Console](https://console.cloud.google.com/apis/credentials) and configure the authorized callback URL for the environment where the application runs. The local callback is:
@@ -146,3 +147,26 @@ The repository includes a production [`Dockerfile`](./Dockerfile) and a Kamal co
 - For development issues, use the repository's [GitHub issue tracker](https://github.com/FA26-CSCE431-software-engineering/AICHE-502/issues).
 
 When reporting a problem, include the page, action, and error message. Do not include passwords, Google verification codes, or unnecessary member information.
+
+## Contact
+
+| Name | Role | Email |
+|---|---|---|
+| `Omar Jafry` | `Developer` | `omar.jafry@tamu.edu` |
+| `Nisha Murali` | `Developer` | `nisha_murali@tamu.edu` |
+| `Jackson Bose` | `Developer` | `jascksonbose@tamu.edu` |
+
+Customer / client contact: `Charles Maher / cdmaher@tamu.edu`
+
+Issues and bug reports: https://github.com/FA26-CSCE431-software-engineering/AICHE-502/issues
+
+## Credits and Acknowledgements
+
+- **Development team:** `Omar Jafry, Nisha Murali, and Jackson Bose`
+- **Client:** Texas A&M American Institute of Chemical Engineers (AIChE)
+- **Docker image:** `dmartinez05/ruby_rails_postgresql`
+
+### AI Use
+
+- This README was revised with the assistance of Claude (Anthropic) to improve structure and completeness; all content was reviewed by the team.
+- Claude and Copilot were used for assistance with coding and debugging.
