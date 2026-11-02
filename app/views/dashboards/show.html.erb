@@ -7,17 +7,29 @@
 <section class="card">
   <h2>My Attendance</h2>
   <%= form_with url: dashboard_path, method: :get do %>
-    <div class="filter-fields">
-      <div>
-        <%= label_tag :start_at, "Start date & time" %>
-        <%= datetime_local_field_tag :start_at, @start_at, id: "start_at" %>
+    <div class="attendance-filters">
+      <div class="attendance-filters__heading">
+        <span>Filter Events:</span>
+        <span class="tooltip">
+          <span class="tooltip__trigger" tabindex="0" role="img" aria-label="Filter help">?</span>
+          <span class="tooltip__content" role="tooltip">
+            Set an after date to find events occurring on or after that date, a before date to find
+            events occurring on or before that date, or both to find events within the date range.
+          </span>
+        </span>
       </div>
-      <div>
-        <%= label_tag :end_at, "End date & time" %>
-        <%= datetime_local_field_tag :end_at, @end_at, id: "end_at" %>
+      <div class="attendance-filters__controls">
+        <%= label_tag :start_at, "Occurring After" do %>
+          <span>Occurring After</span>
+          <%= date_field_tag :start_at, @start_at, id: "start_at" %>
+        <% end %>
+        <%= label_tag :end_at, "Occurring Before" do %>
+          <span>Occurring Before</span>
+          <%= date_field_tag :end_at, @end_at, id: "end_at" %>
+        <% end %>
+        <%= submit_tag "Apply", name: nil, class: "button button--small" %>
+        <%= link_to "Clear", dashboard_path %>
       </div>
-      <%= submit_tag "Apply", name: nil, class: "button button--small" %>
-      <%= link_to "Clear", dashboard_path %>
     </div>
   <% end %>
 

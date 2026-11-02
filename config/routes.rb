@@ -14,6 +14,10 @@ Rails.application.routes.draw do
   root "pages#home"
 
 
+  # --- In-app documentation: /help picks a guide by role; /help/user and /help/admin are explicit ---
+  get "help",        to: "help#index", as: :help
+  get "help/:guide", to: "help#show",  as: :help_guide, constraints: { guide: /user|admin/ }
+
   # --- Authentication (Google OAuth via OmniAuth) ---
   get    "login",                       to: "sessions#new",       as: :login        # US-4
   get    "admin/login",                 to: "sessions#admin_new", as: :admin_login  # US-23
@@ -40,6 +44,7 @@ Rails.application.routes.draw do
       member do
         patch :grant
         patch :revoke
+        patch :transfer
       end
     end
   end

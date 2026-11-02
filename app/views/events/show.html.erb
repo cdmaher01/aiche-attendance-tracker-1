@@ -14,15 +14,15 @@
 
     <h3>Add attendee</h3>
     <%= form_with url: event_attendances_path(@event), method: :post, class: "event-attendance-form" do |f| %>
-      <%= f.email_field :email, placeholder: "Email address", required: true, "aria-label": "Email address" %>
-      <%= f.text_field :first_name, placeholder: "First name", "aria-label": "First name" %>
-      <%= f.text_field :last_name, placeholder: "Last name", "aria-label": "Last name" %>
+      <%= f.email_field :email, placeholder: "Email address", required: true, title: "Required. Existing members are checked in by email; a new email creates a member", "aria-label": "Email address" %>
+      <%= f.text_field :first_name, placeholder: "First name", title: "Only used when the email is not yet a member", "aria-label": "First name" %>
+      <%= f.text_field :last_name, placeholder: "Last name", title: "Only used when the email is not yet a member", "aria-label": "Last name" %>
       <%= f.select :classification,
-          ["Freshman", "Sophomore", "Junior", "Senior", "Super Senior", "Graduate"],
+          ["Freshman", "Sophomore", "Junior", "Senior", "Graduate"],
           { include_blank: "Classification (if new member)" },
           "aria-label": "Classification (if new member)" %>
       <%= f.text_field :major, placeholder: "Major (if new member)", maxlength: 4, "aria-label": "Major (if new member)" %>
-      <%= f.submit "Add attendee", class: "button" %>
+      <%= f.submit "Add Attendee", title: "Check this person in to the event now", class: "button" %>
     <% end %>
 
     <% if @attendances.any? %>

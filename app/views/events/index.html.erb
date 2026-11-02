@@ -11,19 +11,19 @@
 <%= form_with url: events_path, method: :get, class: "events-filters" do %>
   <label>
     Sort by
-    <%= select_tag :sort, options_for_select(@sort_options, @sort) %>
+    <%= select_tag :sort, options_for_select(@sort_options, @sort), title: "Choose how events are ordered" %>
   </label>
   <label>
     Type
-    <%= select_tag :type, options_for_select(@event_types, @type), include_blank: "All types" %>
+    <%= select_tag :type, options_for_select(@event_types, @type), include_blank: "All types", title: "Show only one kind of event" %>
   </label>
   <label>
     Officer in charge
     <%= select_tag :officer_id, options_from_collection_for_select(@officers, :id, :full_name, @officer_id),
-                   include_blank: "All officers" %>
+                   include_blank: "All officers", title: "Show only events led by this officer" %>
   </label>
-  <%= submit_tag "Apply", name: nil, class: "button button--small" %>
-  <%= link_to "Clear", events_path %>
+  <%= submit_tag "Apply", name: nil, class: "button button--small", title: "Apply the sort and filters" %>
+  <%= link_to "Clear", events_path, title: "Remove all filters" %>
 <% end %>
 
 <section class="card">

@@ -50,8 +50,8 @@ module Admin
             end
 
             def event_params
-                 params.require(:event).permit(:event_name, :event_time, :event_location, :event_info, :event_type_id,
-                                               officer_ids: [])
+                 params.require(:event).permit(:event_name, :event_time, :event_location, :event_info,
+                                             :event_type_id, officer_ids: [])
             end
      end
 end

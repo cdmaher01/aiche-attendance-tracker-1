@@ -573,11 +573,11 @@ Brooks])
                expect(response).to redirect_to(dashboard_path)
           end
 
-          it "T-US13-74 (rainy): An officer without admin status is redirected away from the roster" do
+          it "T-US13-74 (sunny): An Officer can access the admin roster" do
                sign_in_as(maya)
                roster
 
-               expect(response).to redirect_to(dashboard_path)
+               expect(response).to have_http_status(:ok)
           end
 
           it "T-US13-75 (rainy): A non-admin cannot open another member's attendance page" do

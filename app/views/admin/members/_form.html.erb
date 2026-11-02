@@ -18,13 +18,13 @@
     <%= f.text_field :last_name %>
 
     <%= f.label :email %>
-    <%= f.email_field :email %>
+    <%= f.email_field :email, title: "Must be unique; members sign in with this Google email" %>
 
     <%= f.label :classification %>
-    <%= f.select :classification, ["Freshman", "Sophomore", "Junior", "Senior", "Super Senior", "Graduate"] %>
+    <%= f.select :classification, ["Freshman", "Sophomore", "Junior", "Senior", "Graduate"] %>
 
     <%= f.label :major %>
-    <%= f.text_field :major, maxlength: 4, placeholder: "e.g. CHEN" %>
+    <%= f.text_field :major, maxlength: 4, placeholder: "e.g. CHEN", title: "Short major code, up to 4 letters" %>
   </div>
 
   <%= f.submit class: "button" %>
