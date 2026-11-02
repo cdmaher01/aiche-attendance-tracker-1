@@ -81,4 +81,3 @@ gem "rspec-rails", "~> 8.0", groups: [ :development, :test ]
 gem "json", "< 3"
 
 gem "ransack"
-gem "redcarpet", "~> 3.6" # renders docs/*.md on the Help page (already in Gemfile.lock)
