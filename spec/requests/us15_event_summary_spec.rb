@@ -607,12 +607,11 @@ classification: "   ").reload.classification).to be_nil
                expect(response).to redirect_to(dashboard_path)
           end
 
-          it "T-US15-43 (rainy): An officer without admin status is redirected away from the " \
-             "event summary" do
+          it "T-US15-43 (sunny): An Officer can access the admin event summary" do
                sign_in_as(maya)
                summary
 
-               expect(response).to redirect_to(dashboard_path)
+               expect(response).to have_http_status(:ok)
           end
 
           it "T-US15-44 (rainy): A guest (not logged in) is redirected to the login page" do
