@@ -9,9 +9,9 @@ RSpec.describe Member, type: :model do
                Member::ADMIN_ROLES.each { |role| expect(Member.new(role: role)).to be_admin }
           end
 
-          # T-MEM-2 (rainy): Officer, Member, wrong-case, blank, and missing roles never get admin privileges.
+          # T-MEM-2 (rainy): Member, wrong-case, blank, and missing roles never get admin privileges.
           it "is false for non-admin, misspelled, and missing roles" do
-               [ "Officer", "Member", "president", "", nil ].each { |role|
+               [ "Member", "president", "", nil ].each { |role|
        expect(Member.new(role: role)).not_to be_admin }
           end
      end

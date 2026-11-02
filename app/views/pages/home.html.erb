@@ -1,8 +1,13 @@
 <% content_for :title, "AIChE Attendance" %>
 
 <section class="card">
-  <h1>AIChE Attendance</h1>
-  <p>Check in to chapter events and track your attendance.</p>
+  <div class="home-hero">
+    <%= image_tag "aiche_logo.svg", alt: "AIChE logo", class: "events-hero__logo" %>
+    <div>
+      <h1>AIChE Attendance</h1>
+      <p class="muted">Check in to chapter events and track your attendance.</p>
+    </div>
+  </div>
   <div class="actions">
     <%= link_to "Log in", login_path, class: "button" %>
   </div>

@@ -1,0 +1,2840 @@
+{
+    "metadata": {
+        "rubocop_version": "1.91.0",
+        "ruby_engine": "ruby",
+        "ruby_version": "3.4.6",
+        "ruby_patchlevel": "54",
+        "ruby_platform": "x86_64-linux"
+    },
+    "files": [
+        {
+            "path": "Gemfile",
+            "offenses": [
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [111/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 25,
+                        "start_column": 101,
+                        "last_line": 25,
+                        "last_column": 111,
+                        "length": 11,
+                        "line": 25,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [111/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 45,
+                        "start_column": 101,
+                        "last_line": 45,
+                        "last_column": 111,
+                        "length": 11,
+                        "line": 45,
+                        "column": 101
+                    }
+                }
+            ]
+        },
+        {
+            "path": "Rakefile",
+            "offenses": []
+        },
+        {
+            "path": "app/controllers/admin/base_controller.rb",
+            "offenses": []
+        },
+        {
+            "path": "app/controllers/admin/dashboards_controller.rb",
+            "offenses": []
+        },
+        {
+            "path": "app/controllers/admin/event_summaries_controller.rb",
+            "offenses": []
+        },
+        {
+            "path": "app/controllers/admin/events_controller.rb",
+            "offenses": [
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [118/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 53,
+                        "start_column": 101,
+                        "last_line": 53,
+                        "last_column": 118,
+                        "length": 18,
+                        "line": 53,
+                        "column": 101
+                    }
+                }
+            ]
+        },
+        {
+            "path": "app/controllers/admin/members_controller.rb",
+            "offenses": []
+        },
+        {
+            "path": "app/controllers/admin/privileges_controller.rb",
+            "offenses": [
+                {
+                    "severity": "refactor",
+                    "message": "Metrics/MethodLength: Method has too many lines. [11/10]",
+                    "cop_name": "Metrics/MethodLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 29,
+                        "start_column": 11,
+                        "last_line": 41,
+                        "last_column": 13,
+                        "length": 518,
+                        "line": 29,
+                        "column": 11
+                    }
+                }
+            ]
+        },
+        {
+            "path": "app/controllers/admin/roster_controller.rb",
+            "offenses": [
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [101/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 33,
+                        "start_column": 101,
+                        "last_line": 33,
+                        "last_column": 101,
+                        "length": 1,
+                        "line": 33,
+                        "column": 101
+                    }
+                }
+            ]
+        },
+        {
+            "path": "app/controllers/api/attendance_controller.rb",
+            "offenses": [
+                {
+                    "severity": "refactor",
+                    "message": "Metrics/MethodLength: Method has too many lines. [22/10]",
+                    "cop_name": "Metrics/MethodLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 5,
+                        "start_column": 6,
+                        "last_line": 35,
+                        "last_column": 8,
+                        "length": 1128,
+                        "line": 5,
+                        "column": 6
+                    }
+                }
+            ]
+        },
+        {
+            "path": "app/controllers/application_controller.rb",
+            "offenses": [
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [112/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 3,
+                        "start_column": 101,
+                        "last_line": 3,
+                        "last_column": 112,
+                        "length": 12,
+                        "line": 3,
+                        "column": 101
+                    }
+                }
+            ]
+        },
+        {
+            "path": "app/controllers/attendances_controller.rb",
+            "offenses": [
+                {
+                    "severity": "refactor",
+                    "message": "Metrics/MethodLength: Method has too many lines. [25/10]",
+                    "cop_name": "Metrics/MethodLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 4,
+                        "start_column": 6,
+                        "last_line": 35,
+                        "last_column": 8,
+                        "length": 1273,
+                        "line": 4,
+                        "column": 6
+                    }
+                }
+            ]
+        },
+        {
+            "path": "app/controllers/concerns/authentication.rb",
+            "offenses": []
+        },
+        {
+            "path": "app/controllers/dashboards_controller.rb",
+            "offenses": [
+                {
+                    "severity": "refactor",
+                    "message": "Metrics/MethodLength: Method has too many lines. [11/10]",
+                    "cop_name": "Metrics/MethodLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 5,
+                        "start_column": 6,
+                        "last_line": 17,
+                        "last_column": 8,
+                        "length": 685,
+                        "line": 5,
+                        "column": 6
+                    }
+                }
+            ]
+        },
+        {
+            "path": "app/controllers/events_controller.rb",
+            "offenses": [
+                {
+                    "severity": "refactor",
+                    "message": "Metrics/MethodLength: Method has too many lines. [27/10]",
+                    "cop_name": "Metrics/MethodLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 10,
+                        "start_column": 6,
+                        "last_line": 47,
+                        "last_column": 8,
+                        "length": 1680,
+                        "line": 10,
+                        "column": 6
+                    }
+                }
+            ]
+        },
+        {
+            "path": "app/controllers/pages_controller.rb",
+            "offenses": []
+        },
+        {
+            "path": "app/controllers/sessions_controller.rb",
+            "offenses": [
+                {
+                    "severity": "refactor",
+                    "message": "Metrics/MethodLength: Method has too many lines. [12/10]",
+                    "cop_name": "Metrics/MethodLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 18,
+                        "start_column": 6,
+                        "last_line": 32,
+                        "last_column": 8,
+                        "length": 697,
+                        "line": 18,
+                        "column": 6
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [118/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 24,
+                        "start_column": 101,
+                        "last_line": 24,
+                        "last_column": 118,
+                        "length": 18,
+                        "line": 24,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [120/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 27,
+                        "start_column": 101,
+                        "last_line": 27,
+                        "last_column": 120,
+                        "length": 20,
+                        "line": 27,
+                        "column": 101
+                    }
+                }
+            ]
+        },
+        {
+            "path": "app/helpers/admin/members_helper.rb",
+            "offenses": []
+        },
+        {
+            "path": "app/helpers/admin/roster_helper.rb",
+            "offenses": []
+        },
+        {
+            "path": "app/helpers/api/attendance_helper.rb",
+            "offenses": []
+        },
+        {
+            "path": "app/helpers/application_helper.rb",
+            "offenses": []
+        },
+        {
+            "path": "app/helpers/attendances_helper.rb",
+            "offenses": []
+        },
+        {
+            "path": "app/helpers/events_helper.rb",
+            "offenses": []
+        },
+        {
+            "path": "app/helpers/pages_helper.rb",
+            "offenses": []
+        },
+        {
+            "path": "app/jobs/application_job.rb",
+            "offenses": []
+        },
+        {
+            "path": "app/mailers/application_mailer.rb",
+            "offenses": []
+        },
+        {
+            "path": "app/models/application_record.rb",
+            "offenses": []
+        },
+        {
+            "path": "app/models/attendance.rb",
+            "offenses": [
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [105/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 15,
+                        "start_column": 101,
+                        "last_line": 15,
+                        "last_column": 105,
+                        "length": 5,
+                        "line": 15,
+                        "column": 101
+                    }
+                }
+            ]
+        },
+        {
+            "path": "app/models/event.rb",
+            "offenses": []
+        },
+        {
+            "path": "app/models/event_officer.rb",
+            "offenses": []
+        },
+        {
+            "path": "app/models/event_summary.rb",
+            "offenses": []
+        },
+        {
+            "path": "app/models/event_type.rb",
+            "offenses": []
+        },
+        {
+            "path": "app/models/member.rb",
+            "offenses": []
+        },
+        {
+            "path": "app/models/role.rb",
+            "offenses": []
+        },
+        {
+            "path": "config.ru",
+            "offenses": []
+        },
+        {
+            "path": "spec/coverage_helper.rb",
+            "offenses": []
+        },
+        {
+            "path": "spec/helpers/admin/members_helper_spec.rb",
+            "offenses": []
+        },
+        {
+            "path": "spec/helpers/admin/roster_helper_spec.rb",
+            "offenses": []
+        },
+        {
+            "path": "spec/helpers/api/attendance_helper_spec.rb",
+            "offenses": []
+        },
+        {
+            "path": "spec/helpers/attendances_helper_spec.rb",
+            "offenses": []
+        },
+        {
+            "path": "spec/helpers/events_helper_spec.rb",
+            "offenses": []
+        },
+        {
+            "path": "spec/models/core_models_spec.rb",
+            "offenses": [
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [123/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 12,
+                        "start_column": 101,
+                        "last_line": 12,
+                        "last_column": 123,
+                        "length": 23,
+                        "line": 12,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [122/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 18,
+                        "start_column": 101,
+                        "last_line": 18,
+                        "last_column": 122,
+                        "length": 22,
+                        "line": 18,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [119/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 28,
+                        "start_column": 101,
+                        "last_line": 28,
+                        "last_column": 119,
+                        "length": 19,
+                        "line": 28,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [127/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 46,
+                        "start_column": 101,
+                        "last_line": 46,
+                        "last_column": 127,
+                        "length": 27,
+                        "line": 46,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [137/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 57,
+                        "start_column": 101,
+                        "last_line": 57,
+                        "last_column": 137,
+                        "length": 37,
+                        "line": 57,
+                        "column": 101
+                    }
+                }
+            ]
+        },
+        {
+            "path": "spec/models/event_spec.rb",
+            "offenses": [
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [101/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 6,
+                        "start_column": 101,
+                        "last_line": 6,
+                        "last_column": 101,
+                        "length": 1,
+                        "line": 6,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [104/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 18,
+                        "start_column": 101,
+                        "last_line": 18,
+                        "last_column": 104,
+                        "length": 4,
+                        "line": 18,
+                        "column": 101
+                    }
+                }
+            ]
+        },
+        {
+            "path": "spec/models/member_auth_spec.rb",
+            "offenses": [
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [110/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 12,
+                        "start_column": 101,
+                        "last_line": 12,
+                        "last_column": 110,
+                        "length": 10,
+                        "line": 12,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [102/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 20,
+                        "start_column": 101,
+                        "last_line": 20,
+                        "last_column": 102,
+                        "length": 2,
+                        "line": 20,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [106/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 57,
+                        "start_column": 101,
+                        "last_line": 57,
+                        "last_column": 106,
+                        "length": 6,
+                        "line": 57,
+                        "column": 101
+                    }
+                }
+            ]
+        },
+        {
+            "path": "spec/models/seeds_spec.rb",
+            "offenses": []
+        },
+        {
+            "path": "spec/rails_helper.rb",
+            "offenses": []
+        },
+        {
+            "path": "spec/requests/admin/events_spec.rb",
+            "offenses": [
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [104/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 13,
+                        "start_column": 101,
+                        "last_line": 13,
+                        "last_column": 104,
+                        "length": 4,
+                        "line": 13,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [111/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 14,
+                        "start_column": 101,
+                        "last_line": 14,
+                        "last_column": 111,
+                        "length": 11,
+                        "line": 14,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [108/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 19,
+                        "start_column": 101,
+                        "last_line": 19,
+                        "last_column": 108,
+                        "length": 8,
+                        "line": 19,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [105/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 20,
+                        "start_column": 101,
+                        "last_line": 20,
+                        "last_column": 105,
+                        "length": 5,
+                        "line": 20,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [118/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 32,
+                        "start_column": 101,
+                        "last_line": 32,
+                        "last_column": 118,
+                        "length": 18,
+                        "line": 32,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [130/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 96,
+                        "start_column": 101,
+                        "last_line": 96,
+                        "last_column": 130,
+                        "length": 30,
+                        "line": 96,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [118/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 97,
+                        "start_column": 101,
+                        "last_line": 97,
+                        "last_column": 118,
+                        "length": 18,
+                        "line": 97,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [130/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 109,
+                        "start_column": 101,
+                        "last_line": 109,
+                        "last_column": 130,
+                        "length": 30,
+                        "line": 109,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [114/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 110,
+                        "start_column": 101,
+                        "last_line": 110,
+                        "last_column": 114,
+                        "length": 14,
+                        "line": 110,
+                        "column": 101
+                    }
+                }
+            ]
+        },
+        {
+            "path": "spec/requests/admin/members_spec.rb",
+            "offenses": []
+        },
+        {
+            "path": "spec/requests/admin/roster_spec.rb",
+            "offenses": []
+        },
+        {
+            "path": "spec/requests/api/attendance_spec.rb",
+            "offenses": []
+        },
+        {
+            "path": "spec/requests/attendances_spec.rb",
+            "offenses": []
+        },
+        {
+            "path": "spec/requests/events_spec.rb",
+            "offenses": []
+        },
+        {
+            "path": "spec/requests/pages_spec.rb",
+            "offenses": []
+        },
+        {
+            "path": "spec/requests/sessions_spec.rb",
+            "offenses": [
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [133/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 25,
+                        "start_column": 101,
+                        "last_line": 25,
+                        "last_column": 133,
+                        "length": 33,
+                        "line": 25,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [108/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 35,
+                        "start_column": 101,
+                        "last_line": 35,
+                        "last_column": 108,
+                        "length": 8,
+                        "line": 35,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [123/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 42,
+                        "start_column": 101,
+                        "last_line": 42,
+                        "last_column": 123,
+                        "length": 23,
+                        "line": 42,
+                        "column": 101
+                    }
+                }
+            ]
+        },
+        {
+            "path": "spec/requests/us12_admin_privileges_spec.rb",
+            "offenses": [
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [101/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 27,
+                        "start_column": 101,
+                        "last_line": 27,
+                        "last_column": 101,
+                        "length": 1,
+                        "line": 27,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [117/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 31,
+                        "start_column": 101,
+                        "last_line": 31,
+                        "last_column": 117,
+                        "length": 17,
+                        "line": 31,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [107/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 34,
+                        "start_column": 101,
+                        "last_line": 34,
+                        "last_column": 107,
+                        "length": 7,
+                        "line": 34,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [112/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 56,
+                        "start_column": 101,
+                        "last_line": 56,
+                        "last_column": 112,
+                        "length": 12,
+                        "line": 56,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [126/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 57,
+                        "start_column": 101,
+                        "last_line": 57,
+                        "last_column": 126,
+                        "length": 26,
+                        "line": 57,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [103/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 69,
+                        "start_column": 101,
+                        "last_line": 69,
+                        "last_column": 103,
+                        "length": 3,
+                        "line": 69,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [118/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 79,
+                        "start_column": 101,
+                        "last_line": 79,
+                        "last_column": 118,
+                        "length": 18,
+                        "line": 79,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [123/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 80,
+                        "start_column": 101,
+                        "last_line": 80,
+                        "last_column": 123,
+                        "length": 23,
+                        "line": 80,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [111/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 93,
+                        "start_column": 101,
+                        "last_line": 93,
+                        "last_column": 111,
+                        "length": 11,
+                        "line": 93,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [101/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 108,
+                        "start_column": 101,
+                        "last_line": 108,
+                        "last_column": 101,
+                        "length": 1,
+                        "line": 108,
+                        "column": 101
+                    }
+                }
+            ]
+        },
+        {
+            "path": "spec/requests/us13_admin_roster_spec.rb",
+            "offenses": [
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [105/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 35,
+                        "start_column": 101,
+                        "last_line": 35,
+                        "last_column": 105,
+                        "length": 5,
+                        "line": 35,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Block parameter must be at least 2 characters long.",
+                    "cop_name": "Naming/BlockParameterName",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 55,
+                        "start_column": 80,
+                        "last_line": 55,
+                        "last_column": 80,
+                        "length": 1,
+                        "line": 55,
+                        "column": 80
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Block parameter must be at least 2 characters long.",
+                    "cop_name": "Naming/BlockParameterName",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 67,
+                        "start_column": 36,
+                        "last_line": 67,
+                        "last_column": 36,
+                        "length": 1,
+                        "line": 67,
+                        "column": 36
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [113/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 78,
+                        "start_column": 101,
+                        "last_line": 78,
+                        "last_column": 113,
+                        "length": 13,
+                        "line": 78,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [115/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 81,
+                        "start_column": 101,
+                        "last_line": 81,
+                        "last_column": 115,
+                        "length": 15,
+                        "line": 81,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [106/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 91,
+                        "start_column": 101,
+                        "last_line": 91,
+                        "last_column": 106,
+                        "length": 6,
+                        "line": 91,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [113/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 98,
+                        "start_column": 101,
+                        "last_line": 98,
+                        "last_column": 113,
+                        "length": 13,
+                        "line": 98,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [103/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 101,
+                        "start_column": 101,
+                        "last_line": 101,
+                        "last_column": 103,
+                        "length": 3,
+                        "line": 101,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [116/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 105,
+                        "start_column": 101,
+                        "last_line": 105,
+                        "last_column": 116,
+                        "length": 16,
+                        "line": 105,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [104/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 108,
+                        "start_column": 101,
+                        "last_line": 108,
+                        "last_column": 104,
+                        "length": 4,
+                        "line": 108,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [112/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 112,
+                        "start_column": 101,
+                        "last_line": 112,
+                        "last_column": 112,
+                        "length": 12,
+                        "line": 112,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [110/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 133,
+                        "start_column": 101,
+                        "last_line": 133,
+                        "last_column": 110,
+                        "length": 10,
+                        "line": 133,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [112/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 171,
+                        "start_column": 101,
+                        "last_line": 171,
+                        "last_column": 112,
+                        "length": 12,
+                        "line": 171,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [119/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 193,
+                        "start_column": 101,
+                        "last_line": 193,
+                        "last_column": 119,
+                        "length": 19,
+                        "line": 193,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [115/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 201,
+                        "start_column": 101,
+                        "last_line": 201,
+                        "last_column": 115,
+                        "length": 15,
+                        "line": 201,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [130/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 210,
+                        "start_column": 101,
+                        "last_line": 210,
+                        "last_column": 130,
+                        "length": 30,
+                        "line": 210,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [103/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 217,
+                        "start_column": 101,
+                        "last_line": 217,
+                        "last_column": 103,
+                        "length": 3,
+                        "line": 217,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [101/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 222,
+                        "start_column": 101,
+                        "last_line": 222,
+                        "last_column": 101,
+                        "length": 1,
+                        "line": 222,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [111/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 237,
+                        "start_column": 101,
+                        "last_line": 237,
+                        "last_column": 111,
+                        "length": 11,
+                        "line": 237,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [124/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 242,
+                        "start_column": 101,
+                        "last_line": 242,
+                        "last_column": 124,
+                        "length": 24,
+                        "line": 242,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [114/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 256,
+                        "start_column": 101,
+                        "last_line": 256,
+                        "last_column": 114,
+                        "length": 14,
+                        "line": 256,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [104/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 262,
+                        "start_column": 101,
+                        "last_line": 262,
+                        "last_column": 104,
+                        "length": 4,
+                        "line": 262,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [101/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 273,
+                        "start_column": 101,
+                        "last_line": 273,
+                        "last_column": 101,
+                        "length": 1,
+                        "line": 273,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [116/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 288,
+                        "start_column": 101,
+                        "last_line": 288,
+                        "last_column": 116,
+                        "length": 16,
+                        "line": 288,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [112/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 306,
+                        "start_column": 101,
+                        "last_line": 306,
+                        "last_column": 112,
+                        "length": 12,
+                        "line": 306,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [105/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 316,
+                        "start_column": 101,
+                        "last_line": 316,
+                        "last_column": 105,
+                        "length": 5,
+                        "line": 316,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [101/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 348,
+                        "start_column": 101,
+                        "last_line": 348,
+                        "last_column": 101,
+                        "length": 1,
+                        "line": 348,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [112/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 354,
+                        "start_column": 101,
+                        "last_line": 354,
+                        "last_column": 112,
+                        "length": 12,
+                        "line": 354,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [124/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 360,
+                        "start_column": 101,
+                        "last_line": 360,
+                        "last_column": 124,
+                        "length": 24,
+                        "line": 360,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [124/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 366,
+                        "start_column": 101,
+                        "last_line": 366,
+                        "last_column": 124,
+                        "length": 24,
+                        "line": 366,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [105/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 378,
+                        "start_column": 101,
+                        "last_line": 378,
+                        "last_column": 105,
+                        "length": 5,
+                        "line": 378,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [115/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 384,
+                        "start_column": 101,
+                        "last_line": 384,
+                        "last_column": 115,
+                        "length": 15,
+                        "line": 384,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [105/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 386,
+                        "start_column": 101,
+                        "last_line": 386,
+                        "last_column": 105,
+                        "length": 5,
+                        "line": 386,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [108/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 407,
+                        "start_column": 101,
+                        "last_line": 407,
+                        "last_column": 108,
+                        "length": 8,
+                        "line": 407,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [116/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 414,
+                        "start_column": 101,
+                        "last_line": 414,
+                        "last_column": 116,
+                        "length": 16,
+                        "line": 414,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [110/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 427,
+                        "start_column": 101,
+                        "last_line": 427,
+                        "last_column": 110,
+                        "length": 10,
+                        "line": 427,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [104/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 435,
+                        "start_column": 101,
+                        "last_line": 435,
+                        "last_column": 104,
+                        "length": 4,
+                        "line": 435,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [108/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 437,
+                        "start_column": 101,
+                        "last_line": 437,
+                        "last_column": 108,
+                        "length": 8,
+                        "line": 437,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [108/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 441,
+                        "start_column": 101,
+                        "last_line": 441,
+                        "last_column": 108,
+                        "length": 8,
+                        "line": 441,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [110/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 447,
+                        "start_column": 101,
+                        "last_line": 447,
+                        "last_column": 110,
+                        "length": 10,
+                        "line": 447,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [122/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 454,
+                        "start_column": 101,
+                        "last_line": 454,
+                        "last_column": 122,
+                        "length": 22,
+                        "line": 454,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [105/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 488,
+                        "start_column": 101,
+                        "last_line": 488,
+                        "last_column": 105,
+                        "length": 5,
+                        "line": 488,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Block parameter must be at least 2 characters long.",
+                    "cop_name": "Naming/BlockParameterName",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 490,
+                        "start_column": 48,
+                        "last_line": 490,
+                        "last_column": 48,
+                        "length": 1,
+                        "line": 490,
+                        "column": 48
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Block parameter must be at least 2 characters long.",
+                    "cop_name": "Naming/BlockParameterName",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 491,
+                        "start_column": 69,
+                        "last_line": 491,
+                        "last_column": 69,
+                        "length": 1,
+                        "line": 491,
+                        "column": 69
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [118/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 496,
+                        "start_column": 101,
+                        "last_line": 496,
+                        "last_column": 118,
+                        "length": 18,
+                        "line": 496,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [149/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 506,
+                        "start_column": 101,
+                        "last_line": 506,
+                        "last_column": 149,
+                        "length": 49,
+                        "line": 506,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [102/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 512,
+                        "start_column": 101,
+                        "last_line": 512,
+                        "last_column": 102,
+                        "length": 2,
+                        "line": 512,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [102/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 516,
+                        "start_column": 101,
+                        "last_line": 516,
+                        "last_column": 102,
+                        "length": 2,
+                        "line": 516,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [130/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 519,
+                        "start_column": 101,
+                        "last_line": 519,
+                        "last_column": 130,
+                        "length": 30,
+                        "line": 519,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [114/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 528,
+                        "start_column": 101,
+                        "last_line": 528,
+                        "last_column": 114,
+                        "length": 14,
+                        "line": 528,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [107/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 543,
+                        "start_column": 101,
+                        "last_line": 543,
+                        "last_column": 107,
+                        "length": 7,
+                        "line": 543,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [103/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 576,
+                        "start_column": 101,
+                        "last_line": 576,
+                        "last_column": 103,
+                        "length": 3,
+                        "line": 576,
+                        "column": 101
+                    }
+                }
+            ]
+        },
+        {
+            "path": "spec/requests/us15_event_summary_spec.rb",
+            "offenses": []
+        },
+        {
+            "path": "spec/requests/us1_events_gui_spec.rb",
+            "offenses": [
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [101/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 9,
+                        "start_column": 101,
+                        "last_line": 9,
+                        "last_column": 101,
+                        "length": 1,
+                        "line": 9,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [118/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 34,
+                        "start_column": 101,
+                        "last_line": 34,
+                        "last_column": 118,
+                        "length": 18,
+                        "line": 34,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [109/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 37,
+                        "start_column": 101,
+                        "last_line": 37,
+                        "last_column": 109,
+                        "length": 9,
+                        "line": 37,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [108/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 45,
+                        "start_column": 101,
+                        "last_line": 45,
+                        "last_column": 108,
+                        "length": 8,
+                        "line": 45,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Naming/BlockParameterName: Block parameter must be at least 2 characters long.",
+                    "cop_name": "Naming/BlockParameterName",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 56,
+                        "start_column": 28,
+                        "last_line": 56,
+                        "last_column": 28,
+                        "length": 1,
+                        "line": 56,
+                        "column": 28
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [109/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 98,
+                        "start_column": 101,
+                        "last_line": 98,
+                        "last_column": 109,
+                        "length": 9,
+                        "line": 98,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [109/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 105,
+                        "start_column": 101,
+                        "last_line": 105,
+                        "last_column": 109,
+                        "length": 9,
+                        "line": 105,
+                        "column": 101
+                    }
+                }
+            ]
+        },
+        {
+            "path": "spec/requests/us23_admin_login_spec.rb",
+            "offenses": [
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [101/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 7,
+                        "start_column": 101,
+                        "last_line": 7,
+                        "last_column": 101,
+                        "length": 1,
+                        "line": 7,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [137/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 15,
+                        "start_column": 101,
+                        "last_line": 15,
+                        "last_column": 137,
+                        "length": 37,
+                        "line": 15,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [134/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 23,
+                        "start_column": 101,
+                        "last_line": 23,
+                        "last_column": 134,
+                        "length": 34,
+                        "line": 23,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [127/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 32,
+                        "start_column": 101,
+                        "last_line": 32,
+                        "last_column": 127,
+                        "length": 27,
+                        "line": 32,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [103/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 41,
+                        "start_column": 101,
+                        "last_line": 41,
+                        "last_column": 103,
+                        "length": 3,
+                        "line": 41,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [110/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 42,
+                        "start_column": 101,
+                        "last_line": 42,
+                        "last_column": 110,
+                        "length": 10,
+                        "line": 42,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [110/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 53,
+                        "start_column": 101,
+                        "last_line": 53,
+                        "last_column": 110,
+                        "length": 10,
+                        "line": 53,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [111/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 63,
+                        "start_column": 101,
+                        "last_line": 63,
+                        "last_column": 111,
+                        "length": 11,
+                        "line": 63,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [117/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 74,
+                        "start_column": 101,
+                        "last_line": 74,
+                        "last_column": 117,
+                        "length": 17,
+                        "line": 74,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [102/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 95,
+                        "start_column": 101,
+                        "last_line": 95,
+                        "last_column": 102,
+                        "length": 2,
+                        "line": 95,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [110/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 103,
+                        "start_column": 101,
+                        "last_line": 103,
+                        "last_column": 110,
+                        "length": 10,
+                        "line": 103,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [120/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 104,
+                        "start_column": 101,
+                        "last_line": 104,
+                        "last_column": 120,
+                        "length": 20,
+                        "line": 104,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [127/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 112,
+                        "start_column": 101,
+                        "last_line": 112,
+                        "last_column": 127,
+                        "length": 27,
+                        "line": 112,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [130/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 118,
+                        "start_column": 101,
+                        "last_line": 118,
+                        "last_column": 130,
+                        "length": 30,
+                        "line": 118,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [106/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 127,
+                        "start_column": 101,
+                        "last_line": 127,
+                        "last_column": 106,
+                        "length": 6,
+                        "line": 127,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Line is too long. [118/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 145,
+                        "start_column": 101,
+                        "last_line": 145,
+                        "last_column": 118,
+                        "length": 18,
+                        "line": 145,
+                        "column": 101
+                    }
+                }
+            ]
+        },
+        {
+            "path": "spec/requests/us2_events_table_spec.rb",
+            "offenses": [
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [101/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 11,
+                        "start_column": 101,
+                        "last_line": 11,
+                        "last_column": 101,
+                        "length": 1,
+                        "line": 11,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [103/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 15,
+                        "start_column": 101,
+                        "last_line": 15,
+                        "last_column": 103,
+                        "length": 3,
+                        "line": 15,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [107/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 16,
+                        "start_column": 101,
+                        "last_line": 16,
+                        "last_column": 107,
+                        "length": 7,
+                        "line": 16,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [103/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 21,
+                        "start_column": 101,
+                        "last_line": 21,
+                        "last_column": 103,
+                        "length": 3,
+                        "line": 21,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Naming/BlockParameterName: Block parameter must be at least 2 characters long.",
+                    "cop_name": "Naming/BlockParameterName",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 27,
+                        "start_column": 28,
+                        "last_line": 27,
+                        "last_column": 28,
+                        "length": 1,
+                        "line": 27,
+                        "column": 28
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Naming/BlockParameterName: Block parameter must be at least 2 characters long.",
+                    "cop_name": "Naming/BlockParameterName",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 60,
+                        "start_column": 28,
+                        "last_line": 60,
+                        "last_column": 28,
+                        "length": 1,
+                        "line": 60,
+                        "column": 28
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [117/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 79,
+                        "start_column": 101,
+                        "last_line": 79,
+                        "last_column": 117,
+                        "length": 17,
+                        "line": 79,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [102/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 80,
+                        "start_column": 101,
+                        "last_line": 80,
+                        "last_column": 102,
+                        "length": 2,
+                        "line": 80,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [112/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 83,
+                        "start_column": 101,
+                        "last_line": 83,
+                        "last_column": 112,
+                        "length": 12,
+                        "line": 83,
+                        "column": 101
+                    }
+                }
+            ]
+        },
+        {
+            "path": "spec/requests/us3_member_attendance_spec.rb",
+            "offenses": [
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [122/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 25,
+                        "start_column": 101,
+                        "last_line": 25,
+                        "last_column": 122,
+                        "length": 22,
+                        "line": 25,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [104/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 38,
+                        "start_column": 101,
+                        "last_line": 38,
+                        "last_column": 104,
+                        "length": 4,
+                        "line": 38,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [103/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 54,
+                        "start_column": 101,
+                        "last_line": 54,
+                        "last_column": 103,
+                        "length": 3,
+                        "line": 54,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [107/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 63,
+                        "start_column": 101,
+                        "last_line": 63,
+                        "last_column": 107,
+                        "length": 7,
+                        "line": 63,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [111/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 136,
+                        "start_column": 101,
+                        "last_line": 136,
+                        "last_column": 111,
+                        "length": 11,
+                        "line": 136,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [113/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 140,
+                        "start_column": 101,
+                        "last_line": 140,
+                        "last_column": 113,
+                        "length": 13,
+                        "line": 140,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [101/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 183,
+                        "start_column": 101,
+                        "last_line": 183,
+                        "last_column": 101,
+                        "length": 1,
+                        "line": 183,
+                        "column": 101
+                    }
+                }
+            ]
+        },
+        {
+            "path": "spec/requests/us4_member_login_spec.rb",
+            "offenses": [
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [101/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 18,
+                        "start_column": 101,
+                        "last_line": 18,
+                        "last_column": 101,
+                        "length": 1,
+                        "line": 18,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [118/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 25,
+                        "start_column": 101,
+                        "last_line": 25,
+                        "last_column": 118,
+                        "length": 18,
+                        "line": 25,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [125/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 47,
+                        "start_column": 101,
+                        "last_line": 47,
+                        "last_column": 125,
+                        "length": 25,
+                        "line": 47,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [116/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 60,
+                        "start_column": 101,
+                        "last_line": 60,
+                        "last_column": 116,
+                        "length": 16,
+                        "line": 60,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [108/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 61,
+                        "start_column": 101,
+                        "last_line": 61,
+                        "last_column": 108,
+                        "length": 8,
+                        "line": 61,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [107/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 75,
+                        "start_column": 101,
+                        "last_line": 75,
+                        "last_column": 107,
+                        "length": 7,
+                        "line": 75,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [136/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 88,
+                        "start_column": 101,
+                        "last_line": 88,
+                        "last_column": 136,
+                        "length": 36,
+                        "line": 88,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [124/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 95,
+                        "start_column": 101,
+                        "last_line": 95,
+                        "last_column": 124,
+                        "length": 24,
+                        "line": 95,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [109/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 104,
+                        "start_column": 101,
+                        "last_line": 104,
+                        "last_column": 109,
+                        "length": 9,
+                        "line": 104,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [114/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 112,
+                        "start_column": 101,
+                        "last_line": 112,
+                        "last_column": 114,
+                        "length": 14,
+                        "line": 112,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [140/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 121,
+                        "start_column": 101,
+                        "last_line": 121,
+                        "last_column": 140,
+                        "length": 40,
+                        "line": 121,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [108/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 131,
+                        "start_column": 101,
+                        "last_line": 131,
+                        "last_column": 108,
+                        "length": 8,
+                        "line": 131,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [113/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 132,
+                        "start_column": 101,
+                        "last_line": 132,
+                        "last_column": 113,
+                        "length": 13,
+                        "line": 132,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [107/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 140,
+                        "start_column": 101,
+                        "last_line": 140,
+                        "last_column": 107,
+                        "length": 7,
+                        "line": 140,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [103/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 150,
+                        "start_column": 101,
+                        "last_line": 150,
+                        "last_column": 103,
+                        "length": 3,
+                        "line": 150,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [106/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 165,
+                        "start_column": 101,
+                        "last_line": 165,
+                        "last_column": 106,
+                        "length": 6,
+                        "line": 165,
+                        "column": 101
+                    }
+                }
+            ]
+        },
+        {
+            "path": "spec/requests/us6_us28_consistent_styling_spec.rb",
+            "offenses": []
+        },
+        {
+            "path": "spec/spec_helper.rb",
+            "offenses": []
+        },
+        {
+            "path": "spec/support/auth_helpers.rb",
+            "offenses": []
+        },
+        {
+            "path": "spec/views/admin/members/edit.html.erb_spec.rb",
+            "offenses": []
+        },
+        {
+            "path": "spec/views/admin/members/new.html.erb_spec.rb",
+            "offenses": []
+        },
+        {
+            "path": "spec/views/admin/roster/index.html.erb_spec.rb",
+            "offenses": []
+        },
+        {
+            "path": "spec/views/api/attendance/create.html.erb_spec.rb",
+            "offenses": []
+        },
+        {
+            "path": "spec/views/attendances/create.html.erb_spec.rb",
+            "offenses": []
+        },
+        {
+            "path": "spec/views/attendances/destroy.html.erb_spec.rb",
+            "offenses": []
+        },
+        {
+            "path": "spec/views/dashboards/show.html.erb_spec.rb",
+            "offenses": [
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [114/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 69,
+                        "start_column": 101,
+                        "last_line": 69,
+                        "last_column": 114,
+                        "length": 14,
+                        "line": 69,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [102/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 88,
+                        "start_column": 101,
+                        "last_line": 88,
+                        "last_column": 102,
+                        "length": 2,
+                        "line": 88,
+                        "column": 101
+                    }
+                },
+                {
+                    "severity": "convention",
+                    "message": "Layout/LineLength: Line is too long. [106/100]",
+                    "cop_name": "Layout/LineLength",
+                    "corrected": false,
+                    "correctable": false,
+                    "location": {
+                        "start_line": 97,
+                        "start_column": 101,
+                        "last_line": 97,
+                        "last_column": 106,
+                        "length": 6,
+                        "line": 97,
+                        "column": 101
+                    }
+                }
+            ]
+        },
+        {
+            "path": "spec/views/events/index.html.erb_spec.rb",
+            "offenses": []
+        },
+        {
+            "path": "spec/views/events/show.html.erb_spec.rb",
+            "offenses": []
+        },
+        {
+            "path": "test/application_system_test_case.rb",
+            "offenses": []
+        },
+        {
+            "path": "test/test_helper.rb",
+            "offenses": []
+        }
+    ],
+    "summary": {
+        "offense_count": 156,
+        "target_file_count": 76,
+        "inspected_file_count": 76
+    }
+}

@@ -586,12 +586,12 @@ RSpec.describe "US-21 Year-end summary report", type: :request do
                expect(response.body).not_to include("Attendance per event")
           end
 
-          it "T-US21-38 (rainy): An officer without admin status is redirected from the report " \
-             "page" do
+          it "T-US21-38 (sunny): An Officer can open the year-end report, since officers are " \
+             "administrators" do
                sign_in_as(maya)
                report_page
 
-               expect(response).to redirect_to(dashboard_path)
+               expect(response).to have_http_status(:ok)
           end
 
           it "T-US21-39 (rainy): A guest is sent to the login page for the page and the CSV" do

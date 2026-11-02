@@ -1,0 +1,133 @@
+{
+    "version": "3.13.6",
+    "examples": [
+        {
+            "id": "./spec/requests/us12_admin_privileges_spec.rb[1:1:1]",
+            "description": "grants admin status to the selected member",
+            "full_description": "US-12 Grant and revoke admin status AC-12.1: the President can select a member and grant officer privileges grants admin status to the selected member",
+            "status": "passed",
+            "file_path": "./spec/requests/us12_admin_privileges_spec.rb",
+            "line_number": 35,
+            "run_time": 0.60008,
+            "pending_message": null
+        },
+        {
+            "id": "./spec/requests/us12_admin_privileges_spec.rb[1:1:2]",
+            "description": "does not change a member who is already an admin",
+            "full_description": "US-12 Grant and revoke admin status AC-12.1: the President can select a member and grant officer privileges does not change a member who is already an admin",
+            "status": "passed",
+            "file_path": "./spec/requests/us12_admin_privileges_spec.rb",
+            "line_number": 48,
+            "run_time": 0.089212039,
+            "pending_message": null
+        },
+        {
+            "id": "./spec/requests/us12_admin_privileges_spec.rb[1:2:1]",
+            "description": "shows other members' attendance after admin is granted",
+            "full_description": "US-12 Grant and revoke admin status AC-12.2: after receiving admin privileges, the member's login shows other members' attendance shows other members' attendance after admin is granted",
+            "status": "passed",
+            "file_path": "./spec/requests/us12_admin_privileges_spec.rb",
+            "line_number": 58,
+            "run_time": 0.161084568,
+            "pending_message": null
+        },
+        {
+            "id": "./spec/requests/us12_admin_privileges_spec.rb[1:2:2]",
+            "description": "hides other members' attendance before admin is granted",
+            "full_description": "US-12 Grant and revoke admin status AC-12.2: after receiving admin privileges, the member's login shows other members' attendance hides other members' attendance before admin is granted",
+            "status": "passed",
+            "file_path": "./spec/requests/us12_admin_privileges_spec.rb",
+            "line_number": 70,
+            "run_time": 0.104099562,
+            "pending_message": null
+        },
+        {
+            "id": "./spec/requests/us12_admin_privileges_spec.rb[1:3:1]",
+            "description": "hides other members' attendance after admin is revoked",
+            "full_description": "US-12 Grant and revoke admin status AC-12.3: after admin privileges are revoked, the member can no longer see other members' attendance hides other members' attendance after admin is revoked",
+            "status": "passed",
+            "file_path": "./spec/requests/us12_admin_privileges_spec.rb",
+            "line_number": 81,
+            "run_time": 0.127692995,
+            "pending_message": null
+        },
+        {
+            "id": "./spec/requests/us12_admin_privileges_spec.rb[1:3:2]",
+            "description": "blocks an Officer from accessing privileges or revoking another Officer",
+            "full_description": "US-12 Grant and revoke admin status AC-12.3: after admin privileges are revoked, the member can no longer see other members' attendance blocks an Officer from accessing privileges or revoking another Officer",
+            "status": "passed",
+            "file_path": "./spec/requests/us12_admin_privileges_spec.rb",
+            "line_number": 94,
+            "run_time": 0.100049044,
+            "pending_message": null
+        },
+        {
+            "id": "./spec/requests/us12_admin_privileges_spec.rb[1:4:1]",
+            "description": "allows the President to access the page and grant officer admin access",
+            "full_description": "US-12 Grant and revoke admin status AC-12.4: only the President can access or use privileges allows the President to access the page and grant officer admin access",
+            "status": "passed",
+            "file_path": "./spec/requests/us12_admin_privileges_spec.rb",
+            "line_number": 109,
+            "run_time": 0.113023088,
+            "pending_message": null
+        },
+        {
+            "id": "./spec/requests/us12_admin_privileges_spec.rb[1:4:2]",
+            "description": "allows the President to transfer Presidency",
+            "full_description": "US-12 Grant and revoke admin status AC-12.4: only the President can access or use privileges allows the President to transfer Presidency",
+            "status": "passed",
+            "file_path": "./spec/requests/us12_admin_privileges_spec.rb",
+            "line_number": 122,
+            "run_time": 0.094785622,
+            "pending_message": null
+        },
+        {
+            "id": "./spec/requests/us12_admin_privileges_spec.rb[1:4:3]",
+            "description": "blocks officer from accessing the privileges page",
+            "full_description": "US-12 Grant and revoke admin status AC-12.4: only the President can access or use privileges blocks officer from accessing the privileges page",
+            "status": "passed",
+            "file_path": "./spec/requests/us12_admin_privileges_spec.rb",
+            "line_number": 133,
+            "run_time": 0.085493232,
+            "pending_message": null
+        },
+        {
+            "id": "./spec/requests/us12_admin_privileges_spec.rb[1:4:4]",
+            "description": "blocks officer from using grant, revoke, or transfer actions",
+            "full_description": "US-12 Grant and revoke admin status AC-12.4: only the President can access or use privileges blocks officer from using grant, revoke, or transfer actions",
+            "status": "passed",
+            "file_path": "./spec/requests/us12_admin_privileges_spec.rb",
+            "line_number": 146,
+            "run_time": 0.114465349,
+            "pending_message": null
+        },
+        {
+            "id": "./spec/requests/us12_admin_privileges_spec.rb[1:4:5]",
+            "description": "blocks other_member from accessing the privileges page",
+            "full_description": "US-12 Grant and revoke admin status AC-12.4: only the President can access or use privileges blocks other_member from accessing the privileges page",
+            "status": "passed",
+            "file_path": "./spec/requests/us12_admin_privileges_spec.rb",
+            "line_number": 133,
+            "run_time": 0.093371233,
+            "pending_message": null
+        },
+        {
+            "id": "./spec/requests/us12_admin_privileges_spec.rb[1:4:6]",
+            "description": "blocks other_member from using grant, revoke, or transfer actions",
+            "full_description": "US-12 Grant and revoke admin status AC-12.4: only the President can access or use privileges blocks other_member from using grant, revoke, or transfer actions",
+            "status": "passed",
+            "file_path": "./spec/requests/us12_admin_privileges_spec.rb",
+            "line_number": 146,
+            "run_time": 0.111262353,
+            "pending_message": null
+        }
+    ],
+    "summary": {
+        "duration": 1.798355372,
+        "example_count": 12,
+        "failure_count": 0,
+        "pending_count": 0,
+        "errors_outside_of_examples_count": 0
+    },
+    "summary_line": "12 examples, 0 failures"
+}

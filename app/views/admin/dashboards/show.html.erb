@@ -1,16 +1,17 @@
 <% content_for :title, "Admin Dashboard" %>
 
-<h1>Admin dashboard</h1>
+<div class="page-header">
+  <h1>Admin dashboard</h1>
+</div>
 
 <section class="card">
   <h2>Manage chapter</h2>
   <div class="actions">
-    <%= link_to "Member roster", admin_roster_index_path, class: "button" %>
-    <%= link_to "Manage events", admin_events_path, class: "button" %>
-    <%= link_to "Manage members", admin_roster_index_path, class: "button"%>
-    <%= link_to "Manage admin privileges", admin_privileges_path, class: "button" %>
-    <%= link_to "Event summary", admin_event_summary_path, class: "button" %>
-    <%= link_to "Year-end report", admin_year_end_report_path, class: "button" %>
+    <%= link_to "Manage events", admin_events_path, class: "button", title: "Create, edit, or delete events" %>
+    <%= link_to "Manage members", admin_roster_index_path, class: "button", title: "Search, filter, and sort members; add, edit, or delete them; open a member to see their attendance" %>
+    <%= link_to "Manage admin privileges", admin_privileges_path, class: "button", title: "Grant or revoke the Admin role" %>
+    <%= link_to "Event summary", admin_event_summary_path, class: "button", title: "Attendance totals and charts for a school year" %>
+    <%= link_to "Year-end report", admin_year_end_report_path, class: "button", title: "Year-end attendance report with CSV export" %>
   </div>
-  <p id="coming-soon" class="muted">Member and officer management is coming in a future sprint.</p>
+  <p id="coming-soon" class="muted">New members get the Member role. Need help? Use the Help button in the header.</p>
 </section>

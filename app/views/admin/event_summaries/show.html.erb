@@ -1,6 +1,8 @@
 <% content_for :title, "Event Summary" %>
 
-<h1>Event summary <%= @summary.label %></h1>
+<div class="page-header">
+  <h1>Event summary <%= @summary.label %></h1>
+</div>
 <p class="muted">
   Attendance for events held so far in the <%= @summary.label %> school year (Aug 1 – Jul 31).
   Upcoming events are not counted until they happen.
@@ -31,7 +33,9 @@
 </section>
 
 <% if @summary.rows.empty? %>
-  <p id="no-events" class="muted">No events have been held yet in the <%= @summary.label %> school year.</p>
+  <section class="card">
+    <p id="no-events" class="muted">No events have been held yet in the <%= @summary.label %> school year.</p>
+  </section>
 <% else %>
   <section class="card" id="attendance-chart" aria-labelledby="chart-heading">
     <h2 id="chart-heading">Attendance by event</h2>

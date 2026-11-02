@@ -60,15 +60,18 @@ RSpec.describe "US-23 Administrator login", type: :request do
                expect(response).to redirect_to(admin_dashboard_path)
           end
 
-          # T-US23-6 (rainy): An Officer who signs in gets the member view and cannot open the admin dashboard.
-          it "sends an Officer to the member dashboard and blocks the admin dashboard" do
+          # T-US23-6: Officers have admin access but cannot access President-only privileges.
+          it "sends an Officer to the admin dashboard and blocks the privileges page" do
                get login_path
                sign_in_as(officer)
 
-               expect(response).to redirect_to(dashboard_path)
+               expect(response).to redirect_to(admin_dashboard_path)
                get admin_dashboard_path
+               expect(response).to have_http_status(:ok)
+
+               get admin_privileges_path
                expect(response).to redirect_to(dashboard_path)
-               expect(flash[:alert]).to eq("That page is only available to administrators.")
+               expect(flash[:alert]).to eq("That page is only available to the President.")
           end
 
           # T-US23-7 (rainy): A regular Member who signs in gets the member view and cannot open the admin dashboard.
@@ -112,7 +115,8 @@ RSpec.describe "US-23 Administrator login", type: :request do
           # T-US23-11 (rainy): A non-admin who opens /admin/login directly is refused, sent to the homepage, and NOT logged in.
           it "refuses a non-admin at the direct admin login URL without logging them in" do
                get admin_login_path
-               sign_in_as(officer)
+               member = create_member(email: "non-admin@example.com", role: "Member")
+               sign_in_as(member)
 
                expect(response).to redirect_to(root_path)
                expect(flash[:alert]).to eq("That account doesn't have administrator access. Please use the member login instead.")
@@ -138,7 +142,8 @@ RSpec.describe "US-23 Administrator login", type: :request do
                get admin_roster_index_path
 
                expect(response).to have_http_status(:ok)
-               expect(response.body).to include(%(href="#{new_admin_member_path}"), "Add New Member")
+               expect(response.body).to include(%(href="#{new_admin_member_path}"),
+"Add New Member")
           end
 
           # T-US23-14 (sunny): The admin's navigation links to both the admin dashboard and their own attendance page.

@@ -1,6 +1,8 @@
 <% content_for :title, "Year-End Report" %>
 
-<h1>Year-end report <%= @report.label %></h1>
+<div class="page-header">
+  <h1>Year-end report <%= @report.label %></h1>
+</div>
 <p class="muted" id="report-period">
   <%= @report.period %> ·
   <% if @report.complete? %>

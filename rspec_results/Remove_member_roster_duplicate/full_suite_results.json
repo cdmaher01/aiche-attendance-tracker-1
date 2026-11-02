@@ -1,0 +1,3563 @@
+{
+  "version": "3.13.6",
+  "examples": [
+    {
+      "id": "./spec/helpers/admin/members_helper_spec.rb[1:1]",
+      "description": "add some examples to (or delete) /home/claude/app2/spec/helpers/admin/members_helper_spec.rb",
+      "full_description": "Admin::MembersHelper add some examples to (or delete) /home/claude/app2/spec/helpers/admin/members_helper_spec.rb",
+      "status": "pending",
+      "file_path": "./spec/helpers/admin/members_helper_spec.rb",
+      "line_number": 14,
+      "run_time": 3.0239e-05,
+      "pending_message": "Not yet implemented"
+    },
+    {
+      "id": "./spec/helpers/admin/roster_helper_spec.rb[1:1]",
+      "description": "add some examples to (or delete) /home/claude/app2/spec/helpers/admin/roster_helper_spec.rb",
+      "full_description": "Admin::RosterHelper add some examples to (or delete) /home/claude/app2/spec/helpers/admin/roster_helper_spec.rb",
+      "status": "pending",
+      "file_path": "./spec/helpers/admin/roster_helper_spec.rb",
+      "line_number": 14,
+      "run_time": 7.275e-06,
+      "pending_message": "Not yet implemented"
+    },
+    {
+      "id": "./spec/helpers/api/attendance_helper_spec.rb[1:1]",
+      "description": "add some examples to (or delete) /home/claude/app2/spec/helpers/api/attendance_helper_spec.rb",
+      "full_description": "Api::AttendanceHelper add some examples to (or delete) /home/claude/app2/spec/helpers/api/attendance_helper_spec.rb",
+      "status": "pending",
+      "file_path": "./spec/helpers/api/attendance_helper_spec.rb",
+      "line_number": 14,
+      "run_time": 5.221e-06,
+      "pending_message": "Not yet implemented"
+    },
+    {
+      "id": "./spec/helpers/attendances_helper_spec.rb[1:1]",
+      "description": "add some examples to (or delete) /home/claude/app2/spec/helpers/attendances_helper_spec.rb",
+      "full_description": "AttendancesHelper add some examples to (or delete) /home/claude/app2/spec/helpers/attendances_helper_spec.rb",
+      "status": "pending",
+      "file_path": "./spec/helpers/attendances_helper_spec.rb",
+      "line_number": 14,
+      "run_time": 4.75e-06,
+      "pending_message": "Not yet implemented"
+    },
+    {
+      "id": "./spec/helpers/events_helper_spec.rb[1:1]",
+      "description": "add some examples to (or delete) /home/claude/app2/spec/helpers/events_helper_spec.rb",
+      "full_description": "EventsHelper add some examples to (or delete) /home/claude/app2/spec/helpers/events_helper_spec.rb",
+      "status": "pending",
+      "file_path": "./spec/helpers/events_helper_spec.rb",
+      "line_number": 14,
+      "run_time": 6.1e-06,
+      "pending_message": "Not yet implemented"
+    },
+    {
+      "id": "./spec/models/core_models_spec.rb[1:1]",
+      "description": "requires the fields mandated for members and events",
+      "full_description": "Core models requires the fields mandated for members and events",
+      "status": "passed",
+      "file_path": "./spec/models/core_models_spec.rb",
+      "line_number": 13,
+      "run_time": 0.0749608,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/core_models_spec.rb[1:2]",
+      "description": "enforces unique member email addresses",
+      "full_description": "Core models enforces unique member email addresses",
+      "status": "passed",
+      "file_path": "./spec/models/core_models_spec.rb",
+      "line_number": 19,
+      "run_time": 0.02666113,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/core_models_spec.rb[1:3]",
+      "description": "associates check-ins with members and events",
+      "full_description": "Core models associates check-ins with members and events",
+      "status": "passed",
+      "file_path": "./spec/models/core_models_spec.rb",
+      "line_number": 29,
+      "run_time": 0.054469741,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/core_models_spec.rb[1:4]",
+      "description": "requires a check-in timestamp",
+      "full_description": "Core models requires a check-in timestamp",
+      "status": "passed",
+      "file_path": "./spec/models/core_models_spec.rb",
+      "line_number": 39,
+      "run_time": 0.019498991,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/core_models_spec.rb[1:5]",
+      "description": "allows only one attendance per member and event",
+      "full_description": "Core models allows only one attendance per member and event",
+      "status": "passed",
+      "file_path": "./spec/models/core_models_spec.rb",
+      "line_number": 47,
+      "run_time": 0.020447203,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/core_models_spec.rb[1:6]",
+      "description": "associates event officers with members and events",
+      "full_description": "Core models associates event officers with members and events",
+      "status": "passed",
+      "file_path": "./spec/models/core_models_spec.rb",
+      "line_number": 58,
+      "run_time": 0.029050583,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/core_models_spec.rb[1:7]",
+      "description": "connects members, events, and check-ins to their lookup records",
+      "full_description": "Core models connects members, events, and check-ins to their lookup records",
+      "status": "passed",
+      "file_path": "./spec/models/core_models_spec.rb",
+      "line_number": 65,
+      "run_time": 0.025815545,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/event_spec.rb[1:1]",
+      "description": "orders events newest added first",
+      "full_description": "Event orders events newest added first",
+      "status": "passed",
+      "file_path": "./spec/models/event_spec.rb",
+      "line_number": 11,
+      "run_time": 0.018820502,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/event_spec.rb[1:2]",
+      "description": "keeps a fixed order for events added at the same time",
+      "full_description": "Event keeps a fixed order for events added at the same time",
+      "status": "passed",
+      "file_path": "./spec/models/event_spec.rb",
+      "line_number": 19,
+      "run_time": 0.017395838,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/member_auth_spec.rb[1:1:1]",
+      "description": "is true for each admin role",
+      "full_description": "Member#admin? is true for each admin role",
+      "status": "passed",
+      "file_path": "./spec/models/member_auth_spec.rb",
+      "line_number": 8,
+      "run_time": 0.013833973,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/member_auth_spec.rb[1:1:2]",
+      "description": "is false for non-admin, misspelled, and missing roles",
+      "full_description": "Member#admin? is false for non-admin, misspelled, and missing roles",
+      "status": "passed",
+      "file_path": "./spec/models/member_auth_spec.rb",
+      "line_number": 13,
+      "run_time": 0.017214394,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/member_auth_spec.rb[1:2:1]",
+      "description": "stores emails lowercase and trimmed",
+      "full_description": "Member email normalization stores emails lowercase and trimmed",
+      "status": "passed",
+      "file_path": "./spec/models/member_auth_spec.rb",
+      "line_number": 21,
+      "run_time": 0.013486051,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/member_auth_spec.rb[1:2:2]",
+      "description": "treats differently-cased emails as duplicates",
+      "full_description": "Member email normalization treats differently-cased emails as duplicates",
+      "status": "passed",
+      "file_path": "./spec/models/member_auth_spec.rb",
+      "line_number": 28,
+      "run_time": 0.013068419,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/member_auth_spec.rb[1:3:1]",
+      "description": "finds the member for a registered email",
+      "full_description": "Member.find_for_google finds the member for a registered email",
+      "status": "passed",
+      "file_path": "./spec/models/member_auth_spec.rb",
+      "line_number": 43,
+      "run_time": 0.012732973,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/member_auth_spec.rb[1:3:2]",
+      "description": "matches emails case-insensitively",
+      "full_description": "Member.find_for_google matches emails case-insensitively",
+      "status": "passed",
+      "file_path": "./spec/models/member_auth_spec.rb",
+      "line_number": 48,
+      "run_time": 0.012732016,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/member_auth_spec.rb[1:3:3]",
+      "description": "returns nil for an unregistered email",
+      "full_description": "Member.find_for_google returns nil for an unregistered email",
+      "status": "passed",
+      "file_path": "./spec/models/member_auth_spec.rb",
+      "line_number": 53,
+      "run_time": 0.011677906,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/member_auth_spec.rb[1:3:4]",
+      "description": "returns nil when Google sends no auth data or no email",
+      "full_description": "Member.find_for_google returns nil when Google sends no auth data or no email",
+      "status": "passed",
+      "file_path": "./spec/models/member_auth_spec.rb",
+      "line_number": 58,
+      "run_time": 0.011264324,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/member_auth_spec.rb[1:4:1]",
+      "description": "combines first and last name",
+      "full_description": "Member#full_name combines first and last name",
+      "status": "passed",
+      "file_path": "./spec/models/member_auth_spec.rb",
+      "line_number": 66,
+      "run_time": 0.002079744,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/seeds_spec.rb[1:1]",
+      "description": "creates the expected records and is idempotent",
+      "full_description": "Seed data creates the expected records and is idempotent",
+      "status": "passed",
+      "file_path": "./spec/models/seeds_spec.rb",
+      "line_number": 4,
+      "run_time": 0.247139815,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:1]",
+      "description": "creates an event with all six data items",
+      "full_description": "Admin event management creates an event with all six data items",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 24,
+      "run_time": 0.209672962,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:2]",
+      "description": "rejects an event with a missing name",
+      "full_description": "Admin event management rejects an event with a missing name",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 38,
+      "run_time": 0.093959349,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:3]",
+      "description": "shows a newly created event on the main events page",
+      "full_description": "Admin event management shows a newly created event on the main events page",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 49,
+      "run_time": 0.126296484,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:4]",
+      "description": "does not show an invalid event on the main events page",
+      "full_description": "Admin event management does not show an invalid event on the main events page",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 60,
+      "run_time": 0.091734612,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:5]",
+      "description": "allows an admin to submit event creation",
+      "full_description": "Admin event management allows an admin to submit event creation",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 70,
+      "run_time": 0.060707119,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:6]",
+      "description": "rejects non-admin event creation",
+      "full_description": "Admin event management rejects non-admin event creation",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 79,
+      "run_time": 0.083708299,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:7]",
+      "description": "updates all six event data items",
+      "full_description": "Admin event management updates all six event data items",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 89,
+      "run_time": 0.09611804,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:8]",
+      "description": "preserves an event when its update is invalid",
+      "full_description": "Admin event management preserves an event when its update is invalid",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 103,
+      "run_time": 0.084069732,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:9]",
+      "description": "shows updated event data on the main events page",
+      "full_description": "Admin event management shows updated event data on the main events page",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 116,
+      "run_time": 0.088519489,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:10]",
+      "description": "shows original event data after a rejected update",
+      "full_description": "Admin event management shows original event data after a rejected update",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 128,
+      "run_time": 0.163756219,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:11]",
+      "description": "allows an admin to submit an event update",
+      "full_description": "Admin event management allows an admin to submit an event update",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 139,
+      "run_time": 0.150507833,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:12]",
+      "description": "rejects non-admin event updates",
+      "full_description": "Admin event management rejects non-admin event updates",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 148,
+      "run_time": 0.101918252,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:13]",
+      "description": "deletes an event",
+      "full_description": "Admin event management deletes an event",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 159,
+      "run_time": 0.068673801,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:14]",
+      "description": "does not delete a nonexistent event",
+      "full_description": "Admin event management does not delete a nonexistent event",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 169,
+      "run_time": 0.336507554,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:15]",
+      "description": "allows an admin to submit event deletion",
+      "full_description": "Admin event management allows an admin to submit event deletion",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 179,
+      "run_time": 0.070299397,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:16]",
+      "description": "rejects non-admin event deletion",
+      "full_description": "Admin event management rejects non-admin event deletion",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 188,
+      "run_time": 0.081135935,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:17]",
+      "description": "renders a confirmation prompt for deletion",
+      "full_description": "Admin event management renders a confirmation prompt for deletion",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 198,
+      "run_time": 0.136147557,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/events_spec.rb[1:18]",
+      "description": "does not delete an event until the delete request is submitted",
+      "full_description": "Admin event management does not delete an event until the delete request is submitted",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/events_spec.rb",
+      "line_number": 207,
+      "run_time": 0.125516958,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/members_spec.rb[1:1:1]",
+      "description": "T-16.1: allows an admin to access the new member form",
+      "full_description": "Admin::Members GET /new T-16.1: allows an admin to access the new member form",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/members_spec.rb",
+      "line_number": 20,
+      "run_time": 0.068918973,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/members_spec.rb[1:1:2]",
+      "description": "T-16.1: redirects a non-admin away from the new member form",
+      "full_description": "Admin::Members GET /new T-16.1: redirects a non-admin away from the new member form",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/members_spec.rb",
+      "line_number": 28,
+      "run_time": 0.058258131,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/members_spec.rb[1:2:1]",
+      "description": "T-16.1: allows an admin to access a member edit form",
+      "full_description": "Admin::Members GET /edit T-16.1: allows an admin to access a member edit form",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/members_spec.rb",
+      "line_number": 39,
+      "run_time": 0.066062602,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/members_spec.rb[1:2:2]",
+      "description": "T-16.1: redirects a non-admin away from a member edit form",
+      "full_description": "Admin::Members GET /edit T-16.1: redirects a non-admin away from a member edit form",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/members_spec.rb",
+      "line_number": 47,
+      "run_time": 0.053645078,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/members_spec.rb[1:3:1]",
+      "description": "creates a member and assigns the Member role",
+      "full_description": "Admin::Members POST /admin/members creates a member and assigns the Member role",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/members_spec.rb",
+      "line_number": 58,
+      "run_time": 0.080079599,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/members_spec.rb[1:3:2]",
+      "description": "renders the new form when member data is invalid",
+      "full_description": "Admin::Members POST /admin/members renders the new form when member data is invalid",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/members_spec.rb",
+      "line_number": 71,
+      "run_time": 0.073263837,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/members_spec.rb[1:3:3]",
+      "description": "rejects a non-admin creating a member",
+      "full_description": "Admin::Members POST /admin/members rejects a non-admin creating a member",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/members_spec.rb",
+      "line_number": 82,
+      "run_time": 0.047108199,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/members_spec.rb[1:4:1]",
+      "description": "updates permitted member attributes without changing the role",
+      "full_description": "Admin::Members PATCH /admin/members/:id updates permitted member attributes without changing the role",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/members_spec.rb",
+      "line_number": 94,
+      "run_time": 0.060501734,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/members_spec.rb[1:4:2]",
+      "description": "renders the edit form when member data is invalid",
+      "full_description": "Admin::Members PATCH /admin/members/:id renders the edit form when member data is invalid",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/members_spec.rb",
+      "line_number": 109,
+      "run_time": 0.057780585,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/members_spec.rb[1:4:3]",
+      "description": "rejects a non-admin updating a member",
+      "full_description": "Admin::Members PATCH /admin/members/:id rejects a non-admin updating a member",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/members_spec.rb",
+      "line_number": 120,
+      "run_time": 0.039109024,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/members_spec.rb[1:5:1]",
+      "description": "deletes a member",
+      "full_description": "Admin::Members DELETE /admin/members/:id deletes a member",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/members_spec.rb",
+      "line_number": 132,
+      "run_time": 0.048392037,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/members_spec.rb[1:5:2]",
+      "description": "rejects a non-admin deleting a member",
+      "full_description": "Admin::Members DELETE /admin/members/:id rejects a non-admin deleting a member",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/members_spec.rb",
+      "line_number": 143,
+      "run_time": 0.06345998,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/roster_spec.rb[1:1:1]",
+      "description": "T-26.1: admin can access roster and receives HTTP 200",
+      "full_description": "Admin::Roster when logged in as admin T-26.1: admin can access roster and receives HTTP 200",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/roster_spec.rb",
+      "line_number": 22,
+      "run_time": 0.114072604,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/roster_spec.rb[1:1:2]",
+      "description": "T-26.1: displays all members in the table",
+      "full_description": "Admin::Roster when logged in as admin T-26.1: displays all members in the table",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/roster_spec.rb",
+      "line_number": 27,
+      "run_time": 0.09155223,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/roster_spec.rb[1:1:3]",
+      "description": "T-26.1: displays member names, emails, roles, majors, and classifications",
+      "full_description": "Admin::Roster when logged in as admin T-26.1: displays member names, emails, roles, majors, and classifications",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/roster_spec.rb",
+      "line_number": 33,
+      "run_time": 0.0773619,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/roster_spec.rb[1:1:4]",
+      "description": "T-26.2: filters by name returns only matching members",
+      "full_description": "Admin::Roster when logged in as admin T-26.2: filters by name returns only matching members",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/roster_spec.rb",
+      "line_number": 41,
+      "run_time": 0.069288817,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/roster_spec.rb[1:1:5]",
+      "description": "T-26.2: filters by major returns only matching members",
+      "full_description": "Admin::Roster when logged in as admin T-26.2: filters by major returns only matching members",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/roster_spec.rb",
+      "line_number": 47,
+      "run_time": 0.090844659,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/roster_spec.rb[1:1:6]",
+      "description": "T-26.2: filters by classification returns only matching members",
+      "full_description": "Admin::Roster when logged in as admin T-26.2: filters by classification returns only matching members",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/roster_spec.rb",
+      "line_number": 53,
+      "run_time": 0.106724984,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/roster_spec.rb[1:1:7]",
+      "description": "T-26.2: filters by role returns only matching members",
+      "full_description": "Admin::Roster when logged in as admin T-26.2: filters by role returns only matching members",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/roster_spec.rb",
+      "line_number": 59,
+      "run_time": 0.104968063,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/roster_spec.rb[1:1:8]",
+      "description": "T-26.2: sorting by last name reorders the table",
+      "full_description": "Admin::Roster when logged in as admin T-26.2: sorting by last name reorders the table",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/roster_spec.rb",
+      "line_number": 65,
+      "run_time": 0.102027889,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/roster_spec.rb[1:1:9]",
+      "description": "T-26.2: sorting by major reorders the table",
+      "full_description": "Admin::Roster when logged in as admin T-26.2: sorting by major reorders the table",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/roster_spec.rb",
+      "line_number": 70,
+      "run_time": 0.104486212,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/roster_spec.rb[1:1:10]",
+      "description": "T-26.2: filtering with no matches shows empty table body",
+      "full_description": "Admin::Roster when logged in as admin T-26.2: filtering with no matches shows empty table body",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/roster_spec.rb",
+      "line_number": 75,
+      "run_time": 0.104858596,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/roster_spec.rb[1:1:11]",
+      "description": "T-26.2: invalid sort column falls back to default sort by last name",
+      "full_description": "Admin::Roster when logged in as admin T-26.2: invalid sort column falls back to default sort by last name",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/roster_spec.rb",
+      "line_number": 81,
+      "run_time": 0.089972771,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/roster_spec.rb[1:2:1]",
+      "description": "T-26.1: blocks non-admin from accessing roster",
+      "full_description": "Admin::Roster when logged in as non-admin T-26.1: blocks non-admin from accessing roster",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/roster_spec.rb",
+      "line_number": 94,
+      "run_time": 0.080345755,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/admin/roster_spec.rb[1:3:1]",
+      "description": "T-26.1: redirects guest away from roster",
+      "full_description": "Admin::Roster when not logged in T-26.1: redirects guest away from roster",
+      "status": "passed",
+      "file_path": "./spec/requests/admin/roster_spec.rb",
+      "line_number": 102,
+      "run_time": 0.037799414,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/api/attendance_spec.rb[1:1:1]",
+      "description": "T-10.1: accepts a form submission and returns 200",
+      "full_description": "Api::Attendance POST /api/attendance T-10.1: accepts a form submission and returns 200",
+      "status": "passed",
+      "file_path": "./spec/requests/api/attendance_spec.rb",
+      "line_number": 41,
+      "run_time": 0.049068811,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/api/attendance_spec.rb[1:1:2]",
+      "description": "T-10.2/10.3: creates an attendance record for an existing member",
+      "full_description": "Api::Attendance POST /api/attendance T-10.2/10.3: creates an attendance record for an existing member",
+      "status": "passed",
+      "file_path": "./spec/requests/api/attendance_spec.rb",
+      "line_number": 47,
+      "run_time": 0.036506044,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/api/attendance_spec.rb[1:1:3]",
+      "description": "T-11.1/11.2: creates a new member profile when no match is found",
+      "full_description": "Api::Attendance POST /api/attendance T-11.1/11.2: creates a new member profile when no match is found",
+      "status": "passed",
+      "file_path": "./spec/requests/api/attendance_spec.rb",
+      "line_number": 54,
+      "run_time": 0.039418638,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/api/attendance_spec.rb[1:1:4]",
+      "description": "T-11.3: new member profile is accurately reflected in the database",
+      "full_description": "Api::Attendance POST /api/attendance T-11.3: new member profile is accurately reflected in the database",
+      "status": "passed",
+      "file_path": "./spec/requests/api/attendance_spec.rb",
+      "line_number": 64,
+      "run_time": 0.041523027,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/api/attendance_spec.rb[1:1:5]",
+      "description": "T-11.4: auto-created profiles are flagged for officer review",
+      "full_description": "Api::Attendance POST /api/attendance T-11.4: auto-created profiles are flagged for officer review",
+      "status": "passed",
+      "file_path": "./spec/requests/api/attendance_spec.rb",
+      "line_number": 78,
+      "run_time": 0.040949063,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/api/attendance_spec.rb[1:1:6]",
+      "description": "returns 404 for a nonexistent event",
+      "full_description": "Api::Attendance POST /api/attendance returns 404 for a nonexistent event",
+      "status": "passed",
+      "file_path": "./spec/requests/api/attendance_spec.rb",
+      "line_number": 86,
+      "run_time": 0.027511347,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/api/attendance_spec.rb[1:1:7]",
+      "description": "returns 401 for a missing API key",
+      "full_description": "Api::Attendance POST /api/attendance returns 401 for a missing API key",
+      "status": "passed",
+      "file_path": "./spec/requests/api/attendance_spec.rb",
+      "line_number": 93,
+      "run_time": 0.038077046,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/api/attendance_spec.rb[1:1:8]",
+      "description": "returns 401 for an incorrect API key",
+      "full_description": "Api::Attendance POST /api/attendance returns 401 for an incorrect API key",
+      "status": "passed",
+      "file_path": "./spec/requests/api/attendance_spec.rb",
+      "line_number": 100,
+      "run_time": 0.039508846,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/api/attendance_spec.rb[1:1:9]",
+      "description": "returns 422 for invalid member data",
+      "full_description": "Api::Attendance POST /api/attendance returns 422 for invalid member data",
+      "status": "passed",
+      "file_path": "./spec/requests/api/attendance_spec.rb",
+      "line_number": 107,
+      "run_time": 0.047123597,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/attendances_spec.rb[1:1:1]",
+      "description": "T-16.1: adds existing member to attendance",
+      "full_description": "Attendances POST /events/:event_id/attendances T-16.1: adds existing member to attendance",
+      "status": "passed",
+      "file_path": "./spec/requests/attendances_spec.rb",
+      "line_number": 23,
+      "run_time": 0.071377532,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/attendances_spec.rb[1:1:2]",
+      "description": "T-16.1: does not add duplicate attendance for same member and event",
+      "full_description": "Attendances POST /events/:event_id/attendances T-16.1: does not add duplicate attendance for same member and event",
+      "status": "passed",
+      "file_path": "./spec/requests/attendances_spec.rb",
+      "line_number": 31,
+      "run_time": 0.057901443,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/attendances_spec.rb[1:1:3]",
+      "description": "T-16.2: attendance immediately updates after being added",
+      "full_description": "Attendances POST /events/:event_id/attendances T-16.2: attendance immediately updates after being added",
+      "status": "passed",
+      "file_path": "./spec/requests/attendances_spec.rb",
+      "line_number": 41,
+      "run_time": 0.058369326,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/attendances_spec.rb[1:1:4]",
+      "description": "T-16.3/T-11.2: creates a new member profile when no match found",
+      "full_description": "Attendances POST /events/:event_id/attendances T-16.3/T-11.2: creates a new member profile when no match found",
+      "status": "passed",
+      "file_path": "./spec/requests/attendances_spec.rb",
+      "line_number": 47,
+      "run_time": 0.057180959,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/attendances_spec.rb[1:2:1]",
+      "description": "T-16.1: allows an admin to remove an attendee for an event",
+      "full_description": "Attendances DELETE /attendances/:id T-16.1: allows an admin to remove an attendee for an event",
+      "status": "passed",
+      "file_path": "./spec/requests/attendances_spec.rb",
+      "line_number": 61,
+      "run_time": 0.082651453,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/attendances_spec.rb[1:2:2]",
+      "description": "T-16.1: does not allow a non-admin to remove an attendee",
+      "full_description": "Attendances DELETE /attendances/:id T-16.1: does not allow a non-admin to remove an attendee",
+      "status": "passed",
+      "file_path": "./spec/requests/attendances_spec.rb",
+      "line_number": 72,
+      "run_time": 0.06987929,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/events_spec.rb[1:1:1:1]",
+      "description": "T-20.1: returns http success for a valid event",
+      "full_description": "Events GET /events/:id when logged in as a member T-20.1: returns http success for a valid event",
+      "status": "passed",
+      "file_path": "./spec/requests/events_spec.rb",
+      "line_number": 24,
+      "run_time": 0.074829259,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/events_spec.rb[1:1:1:2]",
+      "description": "T-20.1: displays the event name",
+      "full_description": "Events GET /events/:id when logged in as a member T-20.1: displays the event name",
+      "status": "passed",
+      "file_path": "./spec/requests/events_spec.rb",
+      "line_number": 29,
+      "run_time": 0.067281999,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/events_spec.rb[1:1:1:3]",
+      "description": "T-20.1: displays the event time",
+      "full_description": "Events GET /events/:id when logged in as a member T-20.1: displays the event time",
+      "status": "passed",
+      "file_path": "./spec/requests/events_spec.rb",
+      "line_number": 34,
+      "run_time": 0.061382525,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/events_spec.rb[1:1:1:4]",
+      "description": "T-20.1: displays the event location",
+      "full_description": "Events GET /events/:id when logged in as a member T-20.1: displays the event location",
+      "status": "passed",
+      "file_path": "./spec/requests/events_spec.rb",
+      "line_number": 39,
+      "run_time": 0.057646332,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/events_spec.rb[1:1:1:5]",
+      "description": "T-20.1: displays the event type",
+      "full_description": "Events GET /events/:id when logged in as a member T-20.1: displays the event type",
+      "status": "passed",
+      "file_path": "./spec/requests/events_spec.rb",
+      "line_number": 44,
+      "run_time": 0.076345234,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/events_spec.rb[1:1:1:6]",
+      "description": "T-20.1: displays the event description",
+      "full_description": "Events GET /events/:id when logged in as a member T-20.1: displays the event description",
+      "status": "passed",
+      "file_path": "./spec/requests/events_spec.rb",
+      "line_number": 49,
+      "run_time": 0.076319022,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/events_spec.rb[1:1:1:7]",
+      "description": "returns 404 for a nonexistent event",
+      "full_description": "Events GET /events/:id when logged in as a member returns 404 for a nonexistent event",
+      "status": "passed",
+      "file_path": "./spec/requests/events_spec.rb",
+      "line_number": 54,
+      "run_time": 0.044991185,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/events_spec.rb[1:1:1:8]",
+      "description": "T-20.1: hides attendance table from non-admin",
+      "full_description": "Events GET /events/:id when logged in as a member T-20.1: hides attendance table from non-admin",
+      "status": "passed",
+      "file_path": "./spec/requests/events_spec.rb",
+      "line_number": 59,
+      "run_time": 0.063334737,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/events_spec.rb[1:1:2:1]",
+      "description": "T-20.1: displays attendance table when admin is logged in",
+      "full_description": "Events GET /events/:id when admin is logged in T-20.1: displays attendance table when admin is logged in",
+      "status": "passed",
+      "file_path": "./spec/requests/events_spec.rb",
+      "line_number": 72,
+      "run_time": 0.073169907,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/help_spec.rb[1:1:1]",
+      "description": "T-HELP-1 (sunny): shows a Help link to every visitor",
+      "full_description": "In-app Help Help navigation T-HELP-1 (sunny): shows a Help link to every visitor",
+      "status": "passed",
+      "file_path": "./spec/requests/help_spec.rb",
+      "line_number": 8,
+      "run_time": 0.029640795,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/help_spec.rb[1:1:2]",
+      "description": "T-HELP-2 (sunny): routes guests to the member guide",
+      "full_description": "In-app Help Help navigation T-HELP-2 (sunny): routes guests to the member guide",
+      "status": "passed",
+      "file_path": "./spec/requests/help_spec.rb",
+      "line_number": 15,
+      "run_time": 0.03754712,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/help_spec.rb[1:1:3]",
+      "description": "T-HELP-3 (sunny): routes members to the member guide",
+      "full_description": "In-app Help Help navigation T-HELP-3 (sunny): routes members to the member guide",
+      "status": "passed",
+      "file_path": "./spec/requests/help_spec.rb",
+      "line_number": 21,
+      "run_time": 0.040925473,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/help_spec.rb[1:1:4]",
+      "description": "T-HELP-4 (sunny): routes administrators to the administrator guide",
+      "full_description": "In-app Help Help navigation T-HELP-4 (sunny): routes administrators to the administrator guide",
+      "status": "passed",
+      "file_path": "./spec/requests/help_spec.rb",
+      "line_number": 29,
+      "run_time": 0.037360236,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/help_spec.rb[1:2:1]",
+      "description": "T-HELP-5 (sunny): renders the user guide for unauthenticated visitors",
+      "full_description": "In-app Help Member user guide T-HELP-5 (sunny): renders the user guide for unauthenticated visitors",
+      "status": "passed",
+      "file_path": "./spec/requests/help_spec.rb",
+      "line_number": 39,
+      "run_time": 0.02738157,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/help_spec.rb[1:2:2]",
+      "description": "T-HELP-6 (rainy): does not expose the admin guide to a member",
+      "full_description": "In-app Help Member user guide T-HELP-6 (rainy): does not expose the admin guide to a member",
+      "status": "passed",
+      "file_path": "./spec/requests/help_spec.rb",
+      "line_number": 50,
+      "run_time": 0.031658164,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/help_spec.rb[1:2:3]",
+      "description": "T-HELP-7 (rainy): redirects guests who request the admin guide to sign in",
+      "full_description": "In-app Help Member user guide T-HELP-7 (rainy): redirects guests who request the admin guide to sign in",
+      "status": "passed",
+      "file_path": "./spec/requests/help_spec.rb",
+      "line_number": 59,
+      "run_time": 0.020548047,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/help_spec.rb[1:3:1]",
+      "description": "T-HELP-8 (sunny): renders the admin guide and a switch to the user guide",
+      "full_description": "In-app Help Administrator guide switching T-HELP-8 (sunny): renders the admin guide and a switch to the user guide",
+      "status": "passed",
+      "file_path": "./spec/requests/help_spec.rb",
+      "line_number": 70,
+      "run_time": 0.090807275,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/help_spec.rb[1:3:2]",
+      "description": "T-HELP-9 (sunny): lets an admin switch back from the user guide",
+      "full_description": "In-app Help Administrator guide switching T-HELP-9 (sunny): lets an admin switch back from the user guide",
+      "status": "passed",
+      "file_path": "./spec/requests/help_spec.rb",
+      "line_number": 81,
+      "run_time": 0.040300538,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/pages_spec.rb[1:1:1]",
+      "description": "returns http success",
+      "full_description": "Pages GET /home returns http success",
+      "status": "passed",
+      "file_path": "./spec/requests/pages_spec.rb",
+      "line_number": 5,
+      "run_time": 0.009214254,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/remove_member_roster_duplicate_spec.rb[1:1:1:1]",
+      "description": "T-DUP-1 (sunny): No longer shows a \"Member roster\" button",
+      "full_description": "Remove duplicate Member roster button when signed in as an administrator the admin dashboard T-DUP-1 (sunny): No longer shows a \"Member roster\" button",
+      "status": "passed",
+      "file_path": "./spec/requests/remove_member_roster_duplicate_spec.rb",
+      "line_number": 31,
+      "run_time": 0.041607964,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/remove_member_roster_duplicate_spec.rb[1:1:1:2]",
+      "description": "T-DUP-2 (sunny): Still shows the \"Manage members\" button, pointing to the roster",
+      "full_description": "Remove duplicate Member roster button when signed in as an administrator the admin dashboard T-DUP-2 (sunny): Still shows the \"Manage members\" button, pointing to the roster",
+      "status": "passed",
+      "file_path": "./spec/requests/remove_member_roster_duplicate_spec.rb",
+      "line_number": 39,
+      "run_time": 0.062740316,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/remove_member_roster_duplicate_spec.rb[1:1:1:3]",
+      "description": "T-DUP-3 (sunny): Has exactly one button to the roster page",
+      "full_description": "Remove duplicate Member roster button when signed in as an administrator the admin dashboard T-DUP-3 (sunny): Has exactly one button to the roster page",
+      "status": "passed",
+      "file_path": "./spec/requests/remove_member_roster_duplicate_spec.rb",
+      "line_number": 48,
+      "run_time": 0.049567084,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/remove_member_roster_duplicate_spec.rb[1:1:1:4]",
+      "description": "T-DUP-4 (sunny): The Manage members tooltip covers search, editing, and attendance",
+      "full_description": "Remove duplicate Member roster button when signed in as an administrator the admin dashboard T-DUP-4 (sunny): The Manage members tooltip covers search, editing, and attendance",
+      "status": "passed",
+      "file_path": "./spec/requests/remove_member_roster_duplicate_spec.rb",
+      "line_number": 54,
+      "run_time": 0.054811075,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/remove_member_roster_duplicate_spec.rb[1:1:1:5]",
+      "description": "T-DUP-5 (sunny): Keeps the other dashboard buttons, in the same order",
+      "full_description": "Remove duplicate Member roster button when signed in as an administrator the admin dashboard T-DUP-5 (sunny): Keeps the other dashboard buttons, in the same order",
+      "status": "passed",
+      "file_path": "./spec/requests/remove_member_roster_duplicate_spec.rb",
+      "line_number": 64,
+      "run_time": 0.037424774,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/remove_member_roster_duplicate_spec.rb[1:1:1:6]",
+      "description": "T-DUP-6 (rainy): Has no duplicate button labels or duplicate links",
+      "full_description": "Remove duplicate Member roster button when signed in as an administrator the admin dashboard T-DUP-6 (rainy): Has no duplicate button labels or duplicate links",
+      "status": "passed",
+      "file_path": "./spec/requests/remove_member_roster_duplicate_spec.rb",
+      "line_number": 72,
+      "run_time": 0.03763389,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/remove_member_roster_duplicate_spec.rb[1:1:2:1]",
+      "description": "T-DUP-7 (sunny): Following Manage members opens the Member Roster with every member",
+      "full_description": "Remove duplicate Member roster button when signed in as an administrator member management through Manage members T-DUP-7 (sunny): Following Manage members opens the Member Roster with every member",
+      "status": "passed",
+      "file_path": "./spec/requests/remove_member_roster_duplicate_spec.rb",
+      "line_number": 82,
+      "run_time": 0.060810533,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/remove_member_roster_duplicate_spec.rb[1:1:2:2]",
+      "description": "T-DUP-8 (sunny): The roster reached from Manage members still offers Add, Edit, and Delete",
+      "full_description": "Remove duplicate Member roster button when signed in as an administrator member management through Manage members T-DUP-8 (sunny): The roster reached from Manage members still offers Add, Edit, and Delete",
+      "status": "passed",
+      "file_path": "./spec/requests/remove_member_roster_duplicate_spec.rb",
+      "line_number": 92,
+      "run_time": 0.051056022,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/remove_member_roster_duplicate_spec.rb[1:1:2:3]",
+      "description": "T-DUP-9 (sunny): Search still works on the roster",
+      "full_description": "Remove duplicate Member roster button when signed in as an administrator member management through Manage members T-DUP-9 (sunny): Search still works on the roster",
+      "status": "passed",
+      "file_path": "./spec/requests/remove_member_roster_duplicate_spec.rb",
+      "line_number": 103,
+      "run_time": 0.058902175,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/remove_member_roster_duplicate_spec.rb[1:1:2:4]",
+      "description": "T-DUP-10 (sunny): A member's attendance page is still reachable from the roster",
+      "full_description": "Remove duplicate Member roster button when signed in as an administrator member management through Manage members T-DUP-10 (sunny): A member's attendance page is still reachable from the roster",
+      "status": "passed",
+      "file_path": "./spec/requests/remove_member_roster_duplicate_spec.rb",
+      "line_number": 109,
+      "run_time": 0.07412224,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/remove_member_roster_duplicate_spec.rb[1:1:2:5]",
+      "description": "T-DUP-11 (sunny): Adding a member still returns to the roster",
+      "full_description": "Remove duplicate Member roster button when signed in as an administrator member management through Manage members T-DUP-11 (sunny): Adding a member still returns to the roster",
+      "status": "passed",
+      "file_path": "./spec/requests/remove_member_roster_duplicate_spec.rb",
+      "line_number": 118,
+      "run_time": 0.048199981,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/remove_member_roster_duplicate_spec.rb[1:1:3:1]",
+      "description": "T-DUP-12 (sunny): Tells admins to use Manage members to reach the roster",
+      "full_description": "Remove duplicate Member roster button when signed in as an administrator the administrator guide (Help) T-DUP-12 (sunny): Tells admins to use Manage members to reach the roster",
+      "status": "passed",
+      "file_path": "./spec/requests/remove_member_roster_duplicate_spec.rb",
+      "line_number": 131,
+      "run_time": 0.033508146,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/remove_member_roster_duplicate_spec.rb[1:1:3:2]",
+      "description": "T-DUP-13 (rainy): No longer refers to a \"Member roster\" button",
+      "full_description": "Remove duplicate Member roster button when signed in as an administrator the administrator guide (Help) T-DUP-13 (rainy): No longer refers to a \"Member roster\" button",
+      "status": "passed",
+      "file_path": "./spec/requests/remove_member_roster_duplicate_spec.rb",
+      "line_number": 140,
+      "run_time": 0.046986343,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/remove_member_roster_duplicate_spec.rb[1:2:1]",
+      "description": "T-DUP-14 (rainy): A general member is still redirected away from the admin dashboard",
+      "full_description": "Remove duplicate Member roster button access control is unchanged T-DUP-14 (rainy): A general member is still redirected away from the admin dashboard",
+      "status": "passed",
+      "file_path": "./spec/requests/remove_member_roster_duplicate_spec.rb",
+      "line_number": 149,
+      "run_time": 0.047216698,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/remove_member_roster_duplicate_spec.rb[1:2:2]",
+      "description": "T-DUP-15 (rainy): A guest is still sent to the login page from the roster",
+      "full_description": "Remove duplicate Member roster button access control is unchanged T-DUP-15 (rainy): A guest is still sent to the login page from the roster",
+      "status": "passed",
+      "file_path": "./spec/requests/remove_member_roster_duplicate_spec.rb",
+      "line_number": 157,
+      "run_time": 0.030631503,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/sessions_spec.rb[1:1]",
+      "description": "signs the member out",
+      "full_description": "Sessions signs the member out",
+      "status": "passed",
+      "file_path": "./spec/requests/sessions_spec.rb",
+      "line_number": 8,
+      "run_time": 0.051055197,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/sessions_spec.rb[1:2]",
+      "description": "handles sign-out when nobody is signed in",
+      "full_description": "Sessions handles sign-out when nobody is signed in",
+      "status": "passed",
+      "file_path": "./spec/requests/sessions_spec.rb",
+      "line_number": 19,
+      "run_time": 0.020301595,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/sessions_spec.rb[1:3]",
+      "description": "redirects a signed-in member away from the login pages",
+      "full_description": "Sessions redirects a signed-in member away from the login pages",
+      "status": "passed",
+      "file_path": "./spec/requests/sessions_spec.rb",
+      "line_number": 26,
+      "run_time": 0.046918383,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/sessions_spec.rb[1:4]",
+      "description": "does not allow sign-out with GET",
+      "full_description": "Sessions does not allow sign-out with GET",
+      "status": "passed",
+      "file_path": "./spec/requests/sessions_spec.rb",
+      "line_number": 36,
+      "run_time": 0.140359418,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/sessions_spec.rb[1:5]",
+      "description": "clears the admin-portal flag when Google sign-in fails",
+      "full_description": "Sessions clears the admin-portal flag when Google sign-in fails",
+      "status": "passed",
+      "file_path": "./spec/requests/sessions_spec.rb",
+      "line_number": 43,
+      "run_time": 0.055305509,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us12_admin_privileges_spec.rb[1:1:1]",
+      "description": "grants admin status to the selected member",
+      "full_description": "US-12 Grant and revoke admin status AC-12.1: an existing officer with admin status can select a member and grant them admin privileges grants admin status to the selected member",
+      "status": "passed",
+      "file_path": "./spec/requests/us12_admin_privileges_spec.rb",
+      "line_number": 35,
+      "run_time": 0.10173836,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us12_admin_privileges_spec.rb[1:1:2]",
+      "description": "does not change a member who is already an admin",
+      "full_description": "US-12 Grant and revoke admin status AC-12.1: an existing officer with admin status can select a member and grant them admin privileges does not change a member who is already an admin",
+      "status": "passed",
+      "file_path": "./spec/requests/us12_admin_privileges_spec.rb",
+      "line_number": 48,
+      "run_time": 0.072640565,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us12_admin_privileges_spec.rb[1:2:1]",
+      "description": "shows other members' attendance after admin is granted",
+      "full_description": "US-12 Grant and revoke admin status AC-12.2: after receiving admin privileges, the member's login shows other members' attendance shows other members' attendance after admin is granted",
+      "status": "passed",
+      "file_path": "./spec/requests/us12_admin_privileges_spec.rb",
+      "line_number": 58,
+      "run_time": 0.114645295,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us12_admin_privileges_spec.rb[1:2:2]",
+      "description": "hides other members' attendance before admin is granted",
+      "full_description": "US-12 Grant and revoke admin status AC-12.2: after receiving admin privileges, the member's login shows other members' attendance hides other members' attendance before admin is granted",
+      "status": "passed",
+      "file_path": "./spec/requests/us12_admin_privileges_spec.rb",
+      "line_number": 70,
+      "run_time": 0.07887395,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us12_admin_privileges_spec.rb[1:3:1]",
+      "description": "hides other members' attendance after admin is revoked",
+      "full_description": "US-12 Grant and revoke admin status AC-12.3: after admin privileges are revoked, the member can no longer see other members' attendance hides other members' attendance after admin is revoked",
+      "status": "passed",
+      "file_path": "./spec/requests/us12_admin_privileges_spec.rb",
+      "line_number": 81,
+      "run_time": 0.129077165,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us12_admin_privileges_spec.rb[1:3:2]",
+      "description": "refuses to revoke your own admin status or a non-admin",
+      "full_description": "US-12 Grant and revoke admin status AC-12.3: after admin privileges are revoked, the member can no longer see other members' attendance refuses to revoke your own admin status or a non-admin",
+      "status": "passed",
+      "file_path": "./spec/requests/us12_admin_privileges_spec.rb",
+      "line_number": 94,
+      "run_time": 0.08505642,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us12_admin_privileges_spec.rb[1:4:1]",
+      "description": "lets any admin grant and revoke admin",
+      "full_description": "US-12 Grant and revoke admin status AC-12.4: only admins can grant or revoke admin privileges lets any admin grant and revoke admin",
+      "status": "passed",
+      "file_path": "./spec/requests/us12_admin_privileges_spec.rb",
+      "line_number": 109,
+      "run_time": 0.098915132,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us12_admin_privileges_spec.rb[1:4:2]",
+      "description": "blocks an officer without admin status from granting admin",
+      "full_description": "US-12 Grant and revoke admin status AC-12.4: only admins can grant or revoke admin privileges blocks an officer without admin status from granting admin",
+      "status": "passed",
+      "file_path": "./spec/requests/us12_admin_privileges_spec.rb",
+      "line_number": 122,
+      "run_time": 0.062756022,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:1:1]",
+      "description": "T-US13-2 (sunny): The roster shows a member/officer table with a sort button on every column",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.1 [1] T-US13-2 (sunny): The roster shows a member/officer table with a sort button on every column",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 68,
+      "run_time": 0.085761756,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:1:2]",
+      "description": "T-US13-3 (sunny): All members and officers are listed, and the member count matches",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.1 [1] T-US13-3 (sunny): All members and officers are listed, and the member count matches",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 76,
+      "run_time": 0.090994688,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:1:3]",
+      "description": "T-US13-4 (sunny): Each row shows the member's name, email, role, major, and classification",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.1 [1] T-US13-4 (sunny): Each row shows the member's name, email, role, major, and classification",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 83,
+      "run_time": 0.095366885,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:1:4]",
+      "description": "T-US13-5 (rainy): A missing major or classification is shown as \"—\" instead of a blank cell",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.1 [1] T-US13-5 (rainy): A missing major or classification is shown as \"—\" instead of a blank cell",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 89,
+      "run_time": 0.089086059,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:1:5]",
+      "description": "T-US13-6 (rainy): With only the admin in the system, the table still renders with one row",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.1 [1] T-US13-6 (rainy): With only the admin in the system, the table still renders with one row",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 95,
+      "run_time": 0.083932636,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:1:6]",
+      "description": "T-US13-7 (rainy): HTML in a member's name is escaped and shown as text",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.1 [1] T-US13-7 (rainy): HTML in a member's name is escaped and shown as text",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 103,
+      "run_time": 0.086131875,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:2:1]",
+      "description": "T-US13-8 (sunny): The roster has a search bar",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-8 (sunny): The roster has a search bar",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 113,
+      "run_time": 0.077964192,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:2:2]",
+      "description": "T-US13-9 (sunny): Searching a first name in lowercase finds the member",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-9 (sunny): Searching a first name in lowercase finds the member",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 119,
+      "run_time": 0.079546741,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:2:3]",
+      "description": "T-US13-10 (sunny): Searching a last name in capitals finds the member",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-10 (sunny): Searching a last name in capitals finds the member",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 124,
+      "run_time": 0.096217085,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:2:4]",
+      "description": "T-US13-11 (sunny): Search matches part of a name in mixed case",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-11 (sunny): Search matches part of a name in mixed case",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 129,
+      "run_time": 0.072607292,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:2:5]",
+      "description": "T-US13-12 (sunny): Searching a full name finds the member, ignoring case",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-12 (sunny): Searching a full name finds the member, ignoring case",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 134,
+      "run_time": 0.094275405,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:2:6]",
+      "description": "T-US13-13 (sunny): Searching an email finds the member, ignoring case",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-13 (sunny): Searching an email finds the member, ignoring case",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 139,
+      "run_time": 0.095969325,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:2:7]",
+      "description": "T-US13-14 (sunny): Spaces around the search term are ignored",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-14 (sunny): Spaces around the search term are ignored",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 144,
+      "run_time": 0.087232811,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:2:8]",
+      "description": "T-US13-15 (sunny): The search term stays in the search bar after searching",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-15 (sunny): The search term stays in the search bar after searching",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 149,
+      "run_time": 0.111253552,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:2:9]",
+      "description": "T-US13-16 (rainy): A search with no matches shows an empty-state message and a count of 0",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-16 (rainy): A search with no matches shows an empty-state message and a count of 0",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 154,
+      "run_time": 0.092509744,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:2:10]",
+      "description": "T-US13-17 (rainy): A blank (spaces-only) search shows all members",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-17 (rainy): A blank (spaces-only) search shows all members",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 163,
+      "run_time": 0.095107444,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:2:11]",
+      "description": "T-US13-18 (rainy): % and _ are searched literally, not as wildcards",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-18 (rainy): % and _ are searched literally, not as wildcards",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 168,
+      "run_time": 0.11463209,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:2:12]",
+      "description": "T-US13-19 (rainy): A SQL-injection search returns no rows and leaves the members table unchanged",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-19 (rainy): A SQL-injection search returns no rows and leaves the members table unchanged",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 176,
+      "run_time": 0.095973294,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:2:13]",
+      "description": "T-US13-20 (rainy): A malformed (array) search parameter is ignored and all members are shown",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.2 [1] T-US13-20 (rainy): A malformed (array) search parameter is ignored and all members are shown",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 184,
+      "run_time": 0.123400921,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:3:1]",
+      "description": "T-US13-21 (sunny): The classification dropdown lists \"All classifications\" plus Freshman through Graduate",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.3 [1] T-US13-21 (sunny): The classification dropdown lists \"All classifications\" plus Freshman through Graduate",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 193,
+      "run_time": 0.127457182,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:3:2]",
+      "description": "T-US13-22 (sunny): Filtering by one classification returns only matching members",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.3 [1] T-US13-22 (sunny): Filtering by one classification returns only matching members",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 199,
+      "run_time": 0.08466712,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:3:3]",
+      "description": "T-US13-23 (sunny): Filtering by Senior returns every senior, officers included",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.3 [1] T-US13-23 (sunny): Filtering by Senior returns every senior, officers included",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 204,
+      "run_time": 0.101484392,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:3:4]",
+      "description": "T-US13-24 (sunny): The classification filter combines with search",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.3 [1] T-US13-24 (sunny): The classification filter combines with search",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 209,
+      "run_time": 0.120026048,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:3:5]",
+      "description": "T-US13-25 (sunny): The chosen classification stays selected after filtering",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.3 [1] T-US13-25 (sunny): The chosen classification stays selected after filtering",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 214,
+      "run_time": 0.085784494,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:3:6]",
+      "description": "T-US13-26 (rainy): A blank classification shows all members, including unclassified ones",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.3 [1] T-US13-26 (rainy): A blank classification shows all members, including unclassified ones",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 219,
+      "run_time": 0.097257324,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:3:7]",
+      "description": "T-US13-27 (rainy): An unknown classification in the URL returns HTTP 200 with the empty-state message",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.3 [1] T-US13-27 (rainy): An unknown classification in the URL returns HTTP 200 with the empty-state message",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 224,
+      "run_time": 0.088630614,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:3:8]",
+      "description": "T-US13-28 (rainy): Classification matching ignores letter case",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.3 [1] T-US13-28 (rainy): Classification matching ignores letter case",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 231,
+      "run_time": 0.094579466,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:4:1]",
+      "description": "T-US13-29 (sunny): The role dropdown lists roles in order Member, Admin, Officer, President",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-29 (sunny): The role dropdown lists roles in order Member, Admin, Officer, President",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 238,
+      "run_time": 0.107699283,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:4:2]",
+      "description": "T-US13-30 (sunny): The major dropdown lists the 4-letter major codes on file, A→Z",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-30 (sunny): The major dropdown lists the 4-letter major codes on file, A→Z",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 243,
+      "run_time": 0.105872547,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:4:3]",
+      "description": "T-US13-31 (sunny): Filtering by Officer returns only officers",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-31 (sunny): Filtering by Officer returns only officers",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 248,
+      "run_time": 0.098996512,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:4:4]",
+      "description": "T-US13-32 (sunny): Filtering by Admin returns only members with the Admin role",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-32 (sunny): Filtering by Admin returns only members with the Admin role",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 253,
+      "run_time": 0.142438063,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:4:5]",
+      "description": "T-US13-33 (sunny): Filtering by major code returns only members in that major",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-33 (sunny): Filtering by major code returns only members in that major",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 258,
+      "run_time": 0.111157834,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:4:6]",
+      "description": "T-US13-34 (sunny): Role, major, classification, and search filters combine",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-34 (sunny): Role, major, classification, and search filters combine",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 263,
+      "run_time": 0.142771253,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:4:7]",
+      "description": "T-US13-35 (sunny): The member count updates with the filter, and \"Clear\" resets all filters",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-35 (sunny): The member count updates with the filter, and \"Clear\" resets all filters",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 268,
+      "run_time": 0.106677031,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:4:8]",
+      "description": "T-US13-36 (rainy): Major filtering ignores letter case",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-36 (rainy): Major filtering ignores letter case",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 276,
+      "run_time": 0.105011793,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:4:9]",
+      "description": "T-US13-37 (rainy): Role filtering ignores letter case",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-37 (rainy): Role filtering ignores letter case",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 281,
+      "run_time": 0.115549527,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:4:10]",
+      "description": "T-US13-38 (rainy): An unknown role or major returns HTTP 200 with the empty-state message",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-38 (rainy): An unknown role or major returns HTTP 200 with the empty-state message",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 286,
+      "run_time": 0.113658862,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:4:11]",
+      "description": "T-US13-39 (rainy): Filters that match no one together show the empty-state message",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator AC-13.4 [1] T-US13-39 (rainy): Filters that match no one together show the empty-state message",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 296,
+      "run_time": 0.128234846,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:5:1]",
+      "description": "T-US13-40 (sunny): The table is sorted by last name A→Z by default",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-40 (sunny): The table is sorted by last name A→Z by default",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 305,
+      "run_time": 0.104427932,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:5:2]",
+      "description": "T-US13-41 (sunny): Sorting by last name descending reverses the order",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-41 (sunny): Sorting by last name descending reverses the order",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 311,
+      "run_time": 0.10839791,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:5:3]",
+      "description": "T-US13-42 (sunny): Sorting by first name orders members A→Z by first name",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-42 (sunny): Sorting by first name orders members A→Z by first name",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 316,
+      "run_time": 0.104552722,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:5:4]",
+      "description": "T-US13-43 (sunny): Sorting by email orders members A→Z by email",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-43 (sunny): Sorting by email orders members A→Z by email",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 321,
+      "run_time": 0.094469866,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:5:5]",
+      "description": "T-US13-44 (sunny): Sorting by role orders Member → Admin → Officer → President",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-44 (sunny): Sorting by role orders Member → Admin → Officer → President",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 326,
+      "run_time": 0.083880264,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:5:6]",
+      "description": "T-US13-45 (sunny): Sorting by role descending orders President → Officer → Admin → Member",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-45 (sunny): Sorting by role descending orders President → Officer → Admin → Member",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 331,
+      "run_time": 0.106775825,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:5:7]",
+      "description": "T-US13-46 (sunny): Sorting by classification orders Freshman → Sophomore → Junior → Senior → Graduate",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-46 (sunny): Sorting by classification orders Freshman → Sophomore → Junior → Senior → Graduate",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 336,
+      "run_time": 0.13133093,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:5:8]",
+      "description": "T-US13-47 (sunny): Sorting by classification descending orders Graduate → Freshman, blanks still last",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-47 (sunny): Sorting by classification descending orders Graduate → Freshman, blanks still last",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 341,
+      "run_time": 0.100544288,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:5:9]",
+      "description": "T-US13-48 (sunny): Sorting by major orders codes A→Z, blanks last",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-48 (sunny): Sorting by major orders codes A→Z, blanks last",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 346,
+      "run_time": 0.128991669,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:5:10]",
+      "description": "T-US13-49 (sunny): Sorting by major descending orders codes Z→A, blanks still last",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-49 (sunny): Sorting by major descending orders codes Z→A, blanks still last",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 351,
+      "run_time": 0.11466656,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:5:11]",
+      "description": "T-US13-50 (sunny): A sort button flips direction when clicked again and keeps active filters",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-50 (sunny): A sort button flips direction when clicked again and keeps active filters",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 356,
+      "run_time": 0.124138425,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:5:12]",
+      "description": "T-US13-51 (sunny): Sorting works together with search and filters",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-51 (sunny): Sorting works together with search and filters",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 366,
+      "run_time": 0.081723352,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:5:13]",
+      "description": "T-US13-52 (rainy): Last-name sorting ignores capitalization",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-52 (rainy): Last-name sorting ignores capitalization",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 371,
+      "run_time": 0.095671364,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:5:14]",
+      "description": "T-US13-53 (rainy): An invalid sort column falls back to the default sort by last name",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-53 (rainy): An invalid sort column falls back to the default sort by last name",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 377,
+      "run_time": 0.081193633,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:5:15]",
+      "description": "T-US13-54 (rainy): SQL injected into the sort parameter is ignored and the table is unchanged",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-54 (rainy): SQL injected into the sort parameter is ignored and the table is unchanged",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 384,
+      "run_time": 0.123156496,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:5:16]",
+      "description": "T-US13-55 (rainy): An invalid sort direction falls back to ascending",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-55 (rainy): An invalid sort direction falls back to ascending",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 392,
+      "run_time": 0.112175333,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:5:17]",
+      "description": "T-US13-56 (rainy): A member with a role outside the standard list sorts after President",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Sorting [1] T-US13-56 (rainy): A member with a role outside the standard list sorts after President",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 397,
+      "run_time": 0.115753186,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:6:1]",
+      "description": "T-US13-57 (sunny): A 4-letter major code matches the major format and is accepted",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Major codes [1] T-US13-57 (sunny): A 4-letter major code matches the major format and is accepted",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 405,
+      "run_time": 0.06508802,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:6:2]",
+      "description": "T-US13-58 (sunny): A major is saved in capitals, ignoring case and surrounding spaces",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Major codes [1] T-US13-58 (sunny): A major is saved in capitals, ignoring case and surrounding spaces",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 410,
+      "run_time": 0.068550096,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:6:3]",
+      "description": "T-US13-59 (rainy): A spelled-out major is rejected with a clear error",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Major codes [1] T-US13-59 (rainy): A spelled-out major is rejected with a clear error",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 415,
+      "run_time": 0.08332093,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:6:4]",
+      "description": "T-US13-60 (rainy): A major shorter or longer than 4 letters, or with digits or symbols, is rejected",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Major codes [1] T-US13-60 (rainy): A major shorter or longer than 4 letters, or with digits or symbols, is rejected",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 423,
+      "run_time": 0.061614381,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:6:5]",
+      "description": "T-US13-61 (rainy): A blank major is allowed and stored as empty",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Major codes [1] T-US13-61 (rainy): A blank major is allowed and stored as empty",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 430,
+      "run_time": 0.077777258,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:6:6]",
+      "description": "T-US13-62 (sunny): Seed members use 4-letter major codes",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Major codes [1] T-US13-62 (sunny): Seed members use 4-letter major codes",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 435,
+      "run_time": 0.237303318,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:7:1]",
+      "description": "T-US13-63 (sunny): Each member's name in the roster links to their attendance page",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Attendance link [1] T-US13-63 (sunny): Each member's name in the roster links to their attendance page",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 453,
+      "run_time": 0.203045674,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:7:2]",
+      "description": "T-US13-64 (sunny): The attendance page shows the member's details and number of events attended",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Attendance link [1] T-US13-64 (sunny): The attendance page shows the member's details and number of events attended",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 460,
+      "run_time": 0.169851187,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:7:3]",
+      "description": "T-US13-65 (sunny): The attendance page lists each event attended, newest first, with date, role at check-in, and check-in time",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Attendance link [1] T-US13-65 (sunny): The attendance page lists each event attended, newest first, with date, role at check-in, and check-in time",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 469,
+      "run_time": 0.154328387,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:7:4]",
+      "description": "T-US13-66 (sunny): Each event on the attendance page links to that event's page",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Attendance link [1] T-US13-66 (sunny): Each event on the attendance page links to that event's page",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 477,
+      "run_time": 0.118113019,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:7:5]",
+      "description": "T-US13-67 (sunny): The attendance page links back to the roster",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Attendance link [1] T-US13-67 (sunny): The attendance page links back to the roster",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 483,
+      "run_time": 0.112901969,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:7:6]",
+      "description": "T-US13-68 (rainy): A member with no attendance sees an empty-state message and a count of 0",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Attendance link [1] T-US13-68 (rainy): A member with no attendance sees an empty-state message and a count of 0",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 489,
+      "run_time": 0.101988688,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:7:7]",
+      "description": "T-US13-69 (rainy): The attendance page only lists that member's own check-ins",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Attendance link [1] T-US13-69 (rainy): The attendance page only lists that member's own check-ins",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 497,
+      "run_time": 0.104179332,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:7:8]",
+      "description": "T-US13-70 (rainy): The role at check-in is kept even after the member's role changes",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Attendance link [1] T-US13-70 (rainy): The role at check-in is kept even after the member's role changes",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 504,
+      "run_time": 0.129966639,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:7:9]",
+      "description": "T-US13-71 (rainy): An unknown member id returns 404",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Attendance link [1] T-US13-71 (rainy): An unknown member id returns 404",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 511,
+      "run_time": 0.106312401,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:1:7:10]",
+      "description": "T-US13-72 (rainy): HTML in an event name is escaped on the attendance page",
+      "full_description": "US-13 Admin roster search, sort, and filter when signed in as an administrator Attendance link [1] T-US13-72 (rainy): HTML in an event name is escaped on the attendance page",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 517,
+      "run_time": 0.122841019,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:2:1]",
+      "description": "T-US13-73 (rainy): A general member is redirected away from the roster",
+      "full_description": "US-13 Admin roster search, sort, and filter Access control [1] T-US13-73 (rainy): A general member is redirected away from the roster",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 528,
+      "run_time": 0.08427707,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:2:2]",
+      "description": "T-US13-74 (rainy): An officer without admin status is redirected away from the roster",
+      "full_description": "US-13 Admin roster search, sort, and filter Access control [1] T-US13-74 (rainy): An officer without admin status is redirected away from the roster",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 535,
+      "run_time": 0.094558426,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:2:3]",
+      "description": "T-US13-75 (rainy): A non-admin cannot open another member's attendance page",
+      "full_description": "US-13 Admin roster search, sort, and filter Access control [1] T-US13-75 (rainy): A non-admin cannot open another member's attendance page",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 542,
+      "run_time": 0.074688577,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us13_admin_roster_spec.rb[1:2:4]",
+      "description": "T-US13-76 (rainy): A guest (not logged in) is redirected to the login page",
+      "full_description": "US-13 Admin roster search, sort, and filter Access control [1] T-US13-76 (rainy): A guest (not logged in) is redirected to the login page",
+      "status": "passed",
+      "file_path": "./spec/requests/us13_admin_roster_spec.rb",
+      "line_number": 549,
+      "run_time": 0.057477461,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:1:1]",
+      "description": "T-US15-1 (sunny): The admin dashboard links to the event summary page",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.1 [1] T-US15-1 (sunny): The admin dashboard links to the event summary page",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 135,
+      "run_time": 0.204443859,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:1:2]",
+      "description": "T-US15-2 (sunny): The summary shows the current school year's events held, member, officer, and total attendance",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.1 [1] T-US15-2 (sunny): The summary shows the current school year's events held, member, officer, and total attendance",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 142,
+      "run_time": 0.296776322,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:1:3]",
+      "description": "T-US15-3 (sunny): The running summary lists each held event in date order with running totals",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.1 [1] T-US15-3 (sunny): The running summary lists each held event in date order with running totals",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 151,
+      "run_time": 0.266611312,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:1:4]",
+      "description": "T-US15-4 (sunny): Officer titles like Treasurer or Vice President count as officer attendance",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.1 [1] T-US15-4 (sunny): Officer titles like Treasurer or Vice President count as officer attendance",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 169,
+      "run_time": 0.205970534,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:1:5]",
+      "description": "T-US15-5 (sunny): Each event name links to that event's page",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.1 [1] T-US15-5 (sunny): Each event name links to that event's page",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 177,
+      "run_time": 0.330256109,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:1:6]",
+      "description": "T-US15-6 (sunny): Choosing an earlier school year shows that year's events and totals",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.1 [1] T-US15-6 (sunny): Choosing an earlier school year shows that year's events and totals",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 185,
+      "run_time": 0.298351733,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:1:7]",
+      "description": "T-US15-7 (sunny): The year dropdown lists every school year with events, newest first, with the current year selected",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.1 [1] T-US15-7 (sunny): The year dropdown lists every school year with events, newest first, with the current year selected",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 195,
+      "run_time": 0.325445495,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:1:8]",
+      "description": "T-US15-8 (rainy): Upcoming events are not counted until they happen",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.1 [1] T-US15-8 (rainy): Upcoming events are not counted until they happen",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 203,
+      "run_time": 0.326703094,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:1:9]",
+      "description": "T-US15-9 (rainy): An event earlier today counts, but one later today does not",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.1 [1] T-US15-9 (rainy): An event earlier today counts, but one later today does not",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 210,
+      "run_time": 0.386158626,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:1:10]",
+      "description": "T-US15-10 (rainy): An event on July 31 belongs to the previous school year and one on August 1 to the new one",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.1 [1] T-US15-10 (rainy): An event on July 31 belongs to the previous school year and one on August 1 to the new one",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 220,
+      "run_time": 0.31845052,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:1:11]",
+      "description": "T-US15-11 (rainy): A held event with no check-ins is listed with zeros",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.1 [1] T-US15-11 (rainy): A held event with no check-ins is listed with zeros",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 233,
+      "run_time": 0.241945364,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:1:12]",
+      "description": "T-US15-12 (rainy): A role at check-in of lowercase \"member\" still counts as member attendance",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.1 [1] T-US15-12 (rainy): A role at check-in of lowercase \"member\" still counts as member attendance",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 240,
+      "run_time": 0.287045086,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:1:13]",
+      "description": "T-US15-13 (rainy): With no events held this year, totals are 0 and an empty-state message is shown",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.1 [1] T-US15-13 (rainy): With no events held this year, totals are 0 and an empty-state message is shown",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 251,
+      "run_time": 0.272663494,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:1:14]",
+      "description": "T-US15-14 (rainy): A school year with only upcoming events shows the empty-state message",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.1 [1] T-US15-14 (rainy): A school year with only upcoming events shows the empty-state message",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 263,
+      "run_time": 0.275575117,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:1:15]",
+      "description": "T-US15-15 (rainy): An unknown, future, or malformed year falls back to the current school year",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.1 [1] T-US15-15 (rainy): An unknown, future, or malformed year falls back to the current school year",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 274,
+      "run_time": 0.447371989,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:1:16]",
+      "description": "T-US15-16 (rainy): HTML in an event name is escaped and shown as text",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.1 [1] T-US15-16 (rainy): HTML in an event name is escaped and shown as text",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 290,
+      "run_time": 0.301968153,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:1:17]",
+      "description": "T-US15-45 (sunny): An attendance bar chart shows a Members/Officers legend and one bar per held event in date order",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.1 [1] T-US15-45 (sunny): An attendance bar chart shows a Members/Officers legend and one bar per held event in date order",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 298,
+      "run_time": 0.270955403,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:1:18]",
+      "description": "T-US15-46 (sunny): Bars are scaled to the busiest event and split into member and officer segments",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.1 [1] T-US15-46 (sunny): Bars are scaled to the busiest event and split into member and officer segments",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 308,
+      "run_time": 0.266829675,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:1:19]",
+      "description": "T-US15-47 (sunny): Hovering a bar segment names the event and its member or officer count",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.1 [1] T-US15-47 (sunny): Hovering a bar segment names the event and its member or officer count",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 323,
+      "run_time": 0.211174935,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:1:20]",
+      "description": "T-US15-48 (sunny): Clicking an event shows attendance by name, with members and officers listed separately by last name",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.1 [1] T-US15-48 (sunny): Clicking an event shows attendance by name, with members and officers listed separately by last name",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 334,
+      "run_time": 0.275784508,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:1:21]",
+      "description": "T-US15-49 (rainy): An event with no check-ins shows an empty bar and a \"No one checked in\" message when opened",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.1 [1] T-US15-49 (rainy): An event with no check-ins shows an empty bar and a \"No one checked in\" message when opened",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 348,
+      "run_time": 0.271380901,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:1:22]",
+      "description": "T-US15-50 (rainy): An event with only members or only officers shows \"None\" for the empty list",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.1 [1] T-US15-50 (rainy): An event with only members or only officers shows \"None\" for the empty list",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 359,
+      "run_time": 0.313719919,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:1:23]",
+      "description": "T-US15-51 (rainy): When no held event has any check-ins, every bar is empty instead of erroring",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.1 [1] T-US15-51 (rainy): When no held event has any check-ins, every bar is empty instead of erroring",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 375,
+      "run_time": 0.256497524,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:1:24]",
+      "description": "T-US15-52 (rainy): The chart is not shown when no events have been held",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.1 [1] T-US15-52 (rainy): The chart is not shown when no events have been held",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 384,
+      "run_time": 0.253024811,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:1:25]",
+      "description": "T-US15-53 (rainy): HTML in an attendee's name is escaped in the attendance list",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.1 [1] T-US15-53 (rainy): HTML in an attendee's name is escaped in the attendance list",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 391,
+      "run_time": 0.315173611,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:2:1]",
+      "description": "T-US15-17 (sunny): Events are grouped by the officer leading them, sorted by name, with unassigned events last",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.2 [1] T-US15-17 (sunny): Events are grouped by the officer leading them, sorted by name, with unassigned events last",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 403,
+      "run_time": 0.265225382,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:2:2]",
+      "description": "T-US15-18 (sunny): Each officer's group lists that officer's held events in date order",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.2 [1] T-US15-18 (sunny): Each officer's group lists that officer's held events in date order",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 411,
+      "run_time": 0.23987862,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:2:3]",
+      "description": "T-US15-19 (sunny): Each officer's group shows its event count, member, officer, total, and average attendance",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.2 [1] T-US15-19 (sunny): Each officer's group shows its event count, member, officer, total, and average attendance",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 421,
+      "run_time": 0.256121513,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:2:4]",
+      "description": "T-US15-20 (sunny): An event led by two officers is listed under both, so group totals can exceed the yearly total",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.2 [1] T-US15-20 (sunny): An event led by two officers is listed under both, so group totals can exceed the yearly total",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 433,
+      "run_time": 0.318120587,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:2:5]",
+      "description": "T-US15-21 (rainy): Events with no officer assigned are grouped under \"No officer assigned\"",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.2 [1] T-US15-21 (rainy): Events with no officer assigned are grouped under \"No officer assigned\"",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 447,
+      "run_time": 0.298948357,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:2:6]",
+      "description": "T-US15-22 (rainy): An officer whose only event is upcoming has no group yet",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.2 [1] T-US15-22 (rainy): An officer whose only event is upcoming has no group yet",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 456,
+      "run_time": 0.27898547,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:2:7]",
+      "description": "T-US15-23 (rainy): The \"No officer assigned\" group is left out when every event has an officer",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.2 [1] T-US15-23 (rainy): The \"No officer assigned\" group is left out when every event has an officer",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 463,
+      "run_time": 0.260979093,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:3:1]",
+      "description": "T-US15-24 (sunny): Events are grouped by repeating series (event type), sorted by name",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.3 [1] T-US15-24 (sunny): Events are grouped by repeating series (event type), sorted by name",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 474,
+      "run_time": 0.22553762,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:3:2]",
+      "description": "T-US15-25 (sunny): Each series lists its held events in date order",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.3 [1] T-US15-25 (sunny): Each series lists its held events in date order",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 482,
+      "run_time": 0.190105436,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:3:3]",
+      "description": "T-US15-26 (sunny): Each series shows its event count, member, officer, total, and average attendance",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.3 [1] T-US15-26 (sunny): Each series shows its event count, member, officer, total, and average attendance",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 489,
+      "run_time": 0.168010942,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:3:4]",
+      "description": "T-US15-27 (rainy): A series with only upcoming events is not listed",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.3 [1] T-US15-27 (rainy): A series with only upcoming events is not listed",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 501,
+      "run_time": 0.205193745,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:1:3:5]",
+      "description": "T-US15-28 (rainy): Past-year events are not mixed into this year's series",
+      "full_description": "US-15 Total event summary when signed in as an administrator AC-15.3 [1] T-US15-28 (rainy): Past-year events are not mixed into this year's series",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 507,
+      "run_time": 0.282179736,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:2:1]",
+      "description": "T-US15-29 (sunny): Every school-year classification is accepted",
+      "full_description": "US-15 Total event summary AC-15.4 [1] T-US15-29 (sunny): Every school-year classification is accepted",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 516,
+      "run_time": 0.064539697,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:2:2]",
+      "description": "T-US15-30 (sunny): Classification is saved in standard form, ignoring case and spaces",
+      "full_description": "US-15 Total event summary AC-15.4 [1] T-US15-30 (sunny): Classification is saved in standard form, ignoring case and spaces",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 522,
+      "run_time": 0.058583882,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:2:3]",
+      "description": "T-US15-31 (rainy): An unknown classification is rejected with a clear error",
+      "full_description": "US-15 Total event summary AC-15.4 [1] T-US15-31 (rainy): An unknown classification is rejected with a clear error",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 529,
+      "run_time": 0.054904956,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:2:4]",
+      "description": "T-US15-32 (rainy): Abbreviations and misspellings are rejected",
+      "full_description": "US-15 Total event summary AC-15.4 [1] T-US15-32 (rainy): Abbreviations and misspellings are rejected",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 537,
+      "run_time": 0.078012843,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:2:5]",
+      "description": "T-US15-33 (rainy): Changing a member to an invalid classification is refused and the saved value is kept",
+      "full_description": "US-15 Total event summary AC-15.4 [1] T-US15-33 (rainy): Changing a member to an invalid classification is refused and the saved value is kept",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 543,
+      "run_time": 0.067195714,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:2:6]",
+      "description": "T-US15-34 (rainy): A blank classification is allowed and stored as empty",
+      "full_description": "US-15 Total event summary AC-15.4 [1] T-US15-34 (rainy): A blank classification is allowed and stored as empty",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 549,
+      "run_time": 0.073437887,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:3:1]",
+      "description": "T-US15-35 (sunny): A 4-letter major code is accepted",
+      "full_description": "US-15 Total event summary AC-15.5 [1] T-US15-35 (sunny): A 4-letter major code is accepted",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 556,
+      "run_time": 0.068661632,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:3:2]",
+      "description": "T-US15-36 (sunny): Major is saved in capitals, ignoring case and spaces",
+      "full_description": "US-15 Total event summary AC-15.5 [1] T-US15-36 (sunny): Major is saved in capitals, ignoring case and spaces",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 562,
+      "run_time": 0.054350437,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:3:3]",
+      "description": "T-US15-37 (rainy): A major shorter or longer than 4 letters is rejected with a clear error",
+      "full_description": "US-15 Total event summary AC-15.5 [1] T-US15-37 (rainy): A major shorter or longer than 4 letters is rejected with a clear error",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 566,
+      "run_time": 0.055943348,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:3:4]",
+      "description": "T-US15-38 (rainy): A 4-character major with digits, spaces, or symbols is rejected",
+      "full_description": "US-15 Total event summary AC-15.5 [1] T-US15-38 (rainy): A 4-character major with digits, spaces, or symbols is rejected",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 576,
+      "run_time": 0.049909738,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:3:5]",
+      "description": "T-US15-39 (rainy): Changing a member to an invalid major is refused and the saved value is kept",
+      "full_description": "US-15 Total event summary AC-15.5 [1] T-US15-39 (rainy): Changing a member to an invalid major is refused and the saved value is kept",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 582,
+      "run_time": 0.037884924,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:3:6]",
+      "description": "T-US15-40 (rainy): A blank major is allowed and stored as empty",
+      "full_description": "US-15 Total event summary AC-15.5 [1] T-US15-40 (rainy): A blank major is allowed and stored as empty",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 588,
+      "run_time": 0.048916597,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:3:7]",
+      "description": "T-US15-41 (sunny): Seed members follow the classification and major rules",
+      "full_description": "US-15 Total event summary AC-15.5 [1] T-US15-41 (sunny): Seed members follow the classification and major rules",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 592,
+      "run_time": 0.167702208,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:4:1]",
+      "description": "T-US15-42 (rainy): A general member is redirected away from the event summary",
+      "full_description": "US-15 Total event summary Access control T-US15-42 (rainy): A general member is redirected away from the event summary",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 603,
+      "run_time": 0.075640582,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:4:2]",
+      "description": "T-US15-43 (rainy): An officer without admin status is redirected away from the event summary",
+      "full_description": "US-15 Total event summary Access control T-US15-43 (rainy): An officer without admin status is redirected away from the event summary",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 610,
+      "run_time": 0.094355382,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us15_event_summary_spec.rb[1:4:3]",
+      "description": "T-US15-44 (rainy): A guest (not logged in) is redirected to the login page",
+      "full_description": "US-15 Total event summary Access control T-US15-44 (rainy): A guest (not logged in) is redirected to the login page",
+      "status": "passed",
+      "file_path": "./spec/requests/us15_event_summary_spec.rb",
+      "line_number": 618,
+      "run_time": 0.05138546,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us1_events_gui_spec.rb[1:1:1]",
+      "description": "shows the AIChE logo",
+      "full_description": "US-1 Events graphical interface AC-1.1: application shows AIChE logo on Events page shows the AIChE logo",
+      "status": "passed",
+      "file_path": "./spec/requests/us1_events_gui_spec.rb",
+      "line_number": 15,
+      "run_time": 0.037530206,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us1_events_gui_spec.rb[1:1:2]",
+      "description": "requires login",
+      "full_description": "US-1 Events graphical interface AC-1.1: application shows AIChE logo on Events page requires login",
+      "status": "passed",
+      "file_path": "./spec/requests/us1_events_gui_spec.rb",
+      "line_number": 24,
+      "run_time": 0.015887225,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us1_events_gui_spec.rb[1:2:1]",
+      "description": "shows date/time, location, and description first",
+      "full_description": "US-1 Events graphical interface AC-1.2: date/time, location, and description are clearly marked and seen first shows date/time, location, and description first",
+      "status": "passed",
+      "file_path": "./spec/requests/us1_events_gui_spec.rb",
+      "line_number": 35,
+      "run_time": 0.056162517,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us1_events_gui_spec.rb[1:2:2]",
+      "description": "shows a dash for missing fields",
+      "full_description": "US-1 Events graphical interface AC-1.2: date/time, location, and description are clearly marked and seen first shows a dash for missing fields",
+      "status": "passed",
+      "file_path": "./spec/requests/us1_events_gui_spec.rb",
+      "line_number": 46,
+      "run_time": 0.061003699,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us1_events_gui_spec.rb[1:3:1]",
+      "description": "shows 20 events per page",
+      "full_description": "US-1 Events graphical interface AC-1.3: able to show 20 events at a time shows 20 events per page",
+      "status": "passed",
+      "file_path": "./spec/requests/us1_events_gui_spec.rb",
+      "line_number": 61,
+      "run_time": 0.209224651,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us1_events_gui_spec.rb[1:3:2]",
+      "description": "handles invalid page numbers",
+      "full_description": "US-1 Events graphical interface AC-1.3: able to show 20 events at a time handles invalid page numbers",
+      "status": "passed",
+      "file_path": "./spec/requests/us1_events_gui_spec.rb",
+      "line_number": 71,
+      "run_time": 0.259989492,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us1_events_gui_spec.rb[1:4:1]",
+      "description": "sorts by event date",
+      "full_description": "US-1 Events graphical interface AC-1.4: able to organize events by date, type, and officer in charge sorts by event date",
+      "status": "passed",
+      "file_path": "./spec/requests/us1_events_gui_spec.rb",
+      "line_number": 95,
+      "run_time": 0.08748157,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us1_events_gui_spec.rb[1:4:2]",
+      "description": "sorts by type",
+      "full_description": "US-1 Events graphical interface AC-1.4: able to organize events by date, type, and officer in charge sorts by type",
+      "status": "passed",
+      "file_path": "./spec/requests/us1_events_gui_spec.rb",
+      "line_number": 102,
+      "run_time": 0.094698082,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us1_events_gui_spec.rb[1:4:3]",
+      "description": "filters by type and by officer in charge",
+      "full_description": "US-1 Events graphical interface AC-1.4: able to organize events by date, type, and officer in charge filters by type and by officer in charge",
+      "status": "passed",
+      "file_path": "./spec/requests/us1_events_gui_spec.rb",
+      "line_number": 109,
+      "run_time": 0.119811416,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us1_events_gui_spec.rb[1:4:4]",
+      "description": "explains when no events match",
+      "full_description": "US-1 Events graphical interface AC-1.4: able to organize events by date, type, and officer in charge explains when no events match",
+      "status": "passed",
+      "file_path": "./spec/requests/us1_events_gui_spec.rb",
+      "line_number": 120,
+      "run_time": 0.081449543,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us23_admin_login_spec.rb[1:1:1]",
+      "description": "links to the shared login page from the homepage, with no separate admin login",
+      "full_description": "US-23 Administrator login AC-23.1: from the homepage I can access the login portal links to the shared login page from the homepage, with no separate admin login",
+      "status": "passed",
+      "file_path": "./spec/requests/us23_admin_login_spec.rb",
+      "line_number": 16,
+      "run_time": 0.034631556,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us23_admin_login_spec.rb[1:1:2]",
+      "description": "tells administrators the shared login takes them to the admin dashboard",
+      "full_description": "US-23 Administrator login AC-23.1: from the homepage I can access the login portal tells administrators the shared login takes them to the admin dashboard",
+      "status": "passed",
+      "file_path": "./spec/requests/us23_admin_login_spec.rb",
+      "line_number": 24,
+      "run_time": 0.03812845,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us23_admin_login_spec.rb[1:1:3]",
+      "description": "skips the login page for an admin who is already signed in",
+      "full_description": "US-23 Administrator login AC-23.1: from the homepage I can access the login portal skips the login page for an admin who is already signed in",
+      "status": "passed",
+      "file_path": "./spec/requests/us23_admin_login_spec.rb",
+      "line_number": 33,
+      "run_time": 0.038367947,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us23_admin_login_spec.rb[1:2:1]",
+      "description": "redirects a President to the admin dashboard",
+      "full_description": "US-23 Administrator login AC-23.2: I enter unique credentials and, as an admin, am redirected to an admin page redirects a President to the admin dashboard",
+      "status": "passed",
+      "file_path": "./spec/requests/us23_admin_login_spec.rb",
+      "line_number": 43,
+      "run_time": 0.054128658,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us23_admin_login_spec.rb[1:2:2]",
+      "description": "redirects an Admin-role member to the admin dashboard",
+      "full_description": "US-23 Administrator login AC-23.2: I enter unique credentials and, as an admin, am redirected to an admin page redirects an Admin-role member to the admin dashboard",
+      "status": "passed",
+      "file_path": "./spec/requests/us23_admin_login_spec.rb",
+      "line_number": 54,
+      "run_time": 0.040490839,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us23_admin_login_spec.rb[1:2:3]",
+      "description": "sends an Officer to the member dashboard and blocks the admin dashboard",
+      "full_description": "US-23 Administrator login AC-23.2: I enter unique credentials and, as an admin, am redirected to an admin page sends an Officer to the member dashboard and blocks the admin dashboard",
+      "status": "passed",
+      "file_path": "./spec/requests/us23_admin_login_spec.rb",
+      "line_number": 64,
+      "run_time": 0.041139822,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us23_admin_login_spec.rb[1:2:4]",
+      "description": "sends a regular member to the member dashboard and blocks the admin dashboard",
+      "full_description": "US-23 Administrator login AC-23.2: I enter unique credentials and, as an admin, am redirected to an admin page sends a regular member to the member dashboard and blocks the admin dashboard",
+      "status": "passed",
+      "file_path": "./spec/requests/us23_admin_login_spec.rb",
+      "line_number": 75,
+      "run_time": 0.050296332,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us23_admin_login_spec.rb[1:2:5]",
+      "description": "rejects an unregistered Google account",
+      "full_description": "US-23 Administrator login AC-23.2: I enter unique credentials and, as an admin, am redirected to an admin page rejects an unregistered Google account",
+      "status": "passed",
+      "file_path": "./spec/requests/us23_admin_login_spec.rb",
+      "line_number": 87,
+      "run_time": 0.037298248,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us23_admin_login_spec.rb[1:2:6]",
+      "description": "requires login to view the admin dashboard",
+      "full_description": "US-23 Administrator login AC-23.2: I enter unique credentials and, as an admin, am redirected to an admin page requires login to view the admin dashboard",
+      "status": "passed",
+      "file_path": "./spec/requests/us23_admin_login_spec.rb",
+      "line_number": 96,
+      "run_time": 0.026652219,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us23_admin_login_spec.rb[1:3:1]",
+      "description": "signs an admin in from the direct admin login URL",
+      "full_description": "US-23 Administrator login Direct /admin/login URL (no longer linked from the UI, still handled by SessionsController) signs an admin in from the direct admin login URL",
+      "status": "passed",
+      "file_path": "./spec/requests/us23_admin_login_spec.rb",
+      "line_number": 105,
+      "run_time": 0.038790986,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us23_admin_login_spec.rb[1:3:2]",
+      "description": "refuses a non-admin at the direct admin login URL without logging them in",
+      "full_description": "US-23 Administrator login Direct /admin/login URL (no longer linked from the UI, still handled by SessionsController) refuses a non-admin at the direct admin login URL without logging them in",
+      "status": "passed",
+      "file_path": "./spec/requests/us23_admin_login_spec.rb",
+      "line_number": 113,
+      "run_time": 0.044827949,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us23_admin_login_spec.rb[1:4:1]",
+      "description": "shows the Manage events and Manage members links",
+      "full_description": "US-23 Administrator login AC-23.3: from the admin page I can manage events and add members/officers shows the Manage events and Manage members links",
+      "status": "passed",
+      "file_path": "./spec/requests/us23_admin_login_spec.rb",
+      "line_number": 128,
+      "run_time": 0.040968073,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us23_admin_login_spec.rb[1:4:2]",
+      "description": "provides an Add New Member action on the roster",
+      "full_description": "US-23 Administrator login AC-23.3: from the admin page I can manage events and add members/officers provides an Add New Member action on the roster",
+      "status": "passed",
+      "file_path": "./spec/requests/us23_admin_login_spec.rb",
+      "line_number": 137,
+      "run_time": 0.045725951,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us23_admin_login_spec.rb[1:4:3]",
+      "description": "shows admin navigation links",
+      "full_description": "US-23 Administrator login AC-23.3: from the admin page I can manage events and add members/officers shows admin navigation links",
+      "status": "passed",
+      "file_path": "./spec/requests/us23_admin_login_spec.rb",
+      "line_number": 145,
+      "run_time": 0.04078589,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us27_admin_member_profiles_spec.rb[1:1:1]",
+      "description": "T-US27-1 (sunny): links a roster member's name to their profile",
+      "full_description": "US-27 Admin member profiles AC-27.1: access a profile through the roster T-US27-1 (sunny): links a roster member's name to their profile",
+      "status": "passed",
+      "file_path": "./spec/requests/us27_admin_member_profiles_spec.rb",
+      "line_number": 24,
+      "run_time": 0.049054283,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us27_admin_member_profiles_spec.rb[1:1:2]",
+      "description": "T-US27-2 (sunny): opens the selected member's profile",
+      "full_description": "US-27 Admin member profiles AC-27.1: access a profile through the roster T-US27-2 (sunny): opens the selected member's profile",
+      "status": "passed",
+      "file_path": "./spec/requests/us27_admin_member_profiles_spec.rb",
+      "line_number": 38,
+      "run_time": 0.088184573,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us27_admin_member_profiles_spec.rb[1:1:3]",
+      "description": "T-US27-3 (rainy): returns not found for an unknown member",
+      "full_description": "US-27 Admin member profiles AC-27.1: access a profile through the roster T-US27-3 (rainy): returns not found for an unknown member",
+      "status": "passed",
+      "file_path": "./spec/requests/us27_admin_member_profiles_spec.rb",
+      "line_number": 47,
+      "run_time": 0.044100166,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us27_admin_member_profiles_spec.rb[1:1:4]",
+      "description": "T-US27-4 (rainy): prevents a non-admin from opening a member profile",
+      "full_description": "US-27 Admin member profiles AC-27.1: access a profile through the roster T-US27-4 (rainy): prevents a non-admin from opening a member profile",
+      "status": "passed",
+      "file_path": "./spec/requests/us27_admin_member_profiles_spec.rb",
+      "line_number": 55,
+      "run_time": 0.035389181,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us27_admin_member_profiles_spec.rb[1:1:5]",
+      "description": "T-US27-5 (rainy): redirects a guest away from a member profile",
+      "full_description": "US-27 Admin member profiles AC-27.1: access a profile through the roster T-US27-5 (rainy): redirects a guest away from a member profile",
+      "status": "passed",
+      "file_path": "./spec/requests/us27_admin_member_profiles_spec.rb",
+      "line_number": 63,
+      "run_time": 0.023474691,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us27_admin_member_profiles_spec.rb[1:2:1]",
+      "description": "T-US27-6 (sunny): displays contact and academic details and member attendance",
+      "full_description": "US-27 Admin member profiles AC-27.2: view information associated with a member T-US27-6 (sunny): displays contact and academic details and member attendance",
+      "status": "passed",
+      "file_path": "./spec/requests/us27_admin_member_profiles_spec.rb",
+      "line_number": 73,
+      "run_time": 0.069264195,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us27_admin_member_profiles_spec.rb[1:2:2]",
+      "description": "T-US27-7 (rainy): explains missing optional profile and attendance information",
+      "full_description": "US-27 Admin member profiles AC-27.2: view information associated with a member T-US27-7 (rainy): explains missing optional profile and attendance information",
+      "status": "passed",
+      "file_path": "./spec/requests/us27_admin_member_profiles_spec.rb",
+      "line_number": 99,
+      "run_time": 0.070686843,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us27_admin_member_profiles_spec.rb[1:3:1]",
+      "description": "T-US27-8 (sunny): filters attendances inclusively by event date",
+      "full_description": "US-27 Admin member profiles AC-27.3: filter a member's attendances T-US27-8 (sunny): filters attendances inclusively by event date",
+      "status": "passed",
+      "file_path": "./spec/requests/us27_admin_member_profiles_spec.rb",
+      "line_number": 144,
+      "run_time": 0.103063193,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us27_admin_member_profiles_spec.rb[1:3:2]",
+      "description": "T-US27-9 (rainy): shows a filtered empty state when no attendances match",
+      "full_description": "US-27 Admin member profiles AC-27.3: filter a member's attendances T-US27-9 (rainy): shows a filtered empty state when no attendances match",
+      "status": "passed",
+      "file_path": "./spec/requests/us27_admin_member_profiles_spec.rb",
+      "line_number": 153,
+      "run_time": 0.080539977,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us2_events_table_spec.rb[1:1:1]",
+      "description": "shows events in a scrolling table",
+      "full_description": "US-2 Scrolling events table AC-2.1: user can view all events without scrolling through an extremely long webpage shows events in a scrolling table",
+      "status": "passed",
+      "file_path": "./spec/requests/us2_events_table_spec.rb",
+      "line_number": 17,
+      "run_time": 0.063974018,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us2_events_table_spec.rb[1:1:2]",
+      "description": "never renders more than 20 rows",
+      "full_description": "US-2 Scrolling events table AC-2.1: user can view all events without scrolling through an extremely long webpage never renders more than 20 rows",
+      "status": "passed",
+      "file_path": "./spec/requests/us2_events_table_spec.rb",
+      "line_number": 26,
+      "run_time": 0.29810278,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us2_events_table_spec.rb[1:2:1]",
+      "description": "lists the newest event first",
+      "full_description": "US-2 Scrolling events table AC-2.2: events are sorted by date added, newest first lists the newest event first",
+      "status": "passed",
+      "file_path": "./spec/requests/us2_events_table_spec.rb",
+      "line_number": 41,
+      "run_time": 0.06856688,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us2_events_table_spec.rb[1:2:2]",
+      "description": "falls back to newest first for an unknown sort",
+      "full_description": "US-2 Scrolling events table AC-2.2: events are sorted by date added, newest first falls back to newest first for an unknown sort",
+      "status": "passed",
+      "file_path": "./spec/requests/us2_events_table_spec.rb",
+      "line_number": 48,
+      "run_time": 0.064690415,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us2_events_table_spec.rb[1:3:1]",
+      "description": "shows every event across the pages",
+      "full_description": "US-2 Scrolling events table AC-2.3: all events added by an officer are displayed accurately shows every event across the pages",
+      "status": "passed",
+      "file_path": "./spec/requests/us2_events_table_spec.rb",
+      "line_number": 58,
+      "run_time": 0.240355858,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us2_events_table_spec.rb[1:3:2]",
+      "description": "escapes HTML in event fields",
+      "full_description": "US-2 Scrolling events table AC-2.3: all events added by an officer are displayed accurately escapes HTML in event fields",
+      "status": "passed",
+      "file_path": "./spec/requests/us2_events_table_spec.rb",
+      "line_number": 71,
+      "run_time": 0.053903658,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us2_events_table_spec.rb[1:4:1]",
+      "description": "shows the event's details",
+      "full_description": "US-2 Scrolling events table AC-2.4: complete description of each event including Date & Time, Event, Location, and Description shows the event's details",
+      "status": "passed",
+      "file_path": "./spec/requests/us2_events_table_spec.rb",
+      "line_number": 81,
+      "run_time": 0.060790547,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us2_events_table_spec.rb[1:4:2]",
+      "description": "shows a long description in full",
+      "full_description": "US-2 Scrolling events table AC-2.4: complete description of each event including Date & Time, Event, Location, and Description shows a long description in full",
+      "status": "passed",
+      "file_path": "./spec/requests/us2_events_table_spec.rb",
+      "line_number": 91,
+      "run_time": 0.052824678,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us3_member_attendance_spec.rb[1:1:1]",
+      "description": "T-3.1.1 lists two attended events with accurate information, newest first",
+      "full_description": "US-3 Member attendance history AC-3.1: I can view a full list of everything I've been to T-3.1.1 lists two attended events with accurate information, newest first",
+      "status": "passed",
+      "file_path": "./spec/requests/us3_member_attendance_spec.rb",
+      "line_number": 24,
+      "run_time": 0.077852511,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us3_member_attendance_spec.rb[1:1:2]",
+      "description": "T-3.1.2 shows the count and each event's own check-in time",
+      "full_description": "US-3 Member attendance history AC-3.1: I can view a full list of everything I've been to T-3.1.2 shows the count and each event's own check-in time",
+      "status": "passed",
+      "file_path": "./spec/requests/us3_member_attendance_spec.rb",
+      "line_number": 39,
+      "run_time": 0.072554348,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us3_member_attendance_spec.rb[1:1:3]",
+      "description": "T-3.1.3 shows a zero count and the empty message when the member has no attendance",
+      "full_description": "US-3 Member attendance history AC-3.1: I can view a full list of everything I've been to T-3.1.3 shows a zero count and the empty message when the member has no attendance",
+      "status": "passed",
+      "file_path": "./spec/requests/us3_member_attendance_spec.rb",
+      "line_number": 51,
+      "run_time": 0.0919438,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us3_member_attendance_spec.rb[1:2:1]",
+      "description": "T-3.2.1 shows only the signed-in member's attendance",
+      "full_description": "US-3 Member attendance history AC-3.2: I cannot view another member's individual attendance (privacy) T-3.2.1 shows only the signed-in member's attendance",
+      "status": "passed",
+      "file_path": "./spec/requests/us3_member_attendance_spec.rb",
+      "line_number": 64,
+      "run_time": 0.0868207,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us3_member_attendance_spec.rb[1:2:2]",
+      "description": "T-3.2.2 updates the attendance history when a different member signs in",
+      "full_description": "US-3 Member attendance history AC-3.2: I cannot view another member's individual attendance (privacy) T-3.2.2 updates the attendance history when a different member signs in",
+      "status": "passed",
+      "file_path": "./spec/requests/us3_member_attendance_spec.rb",
+      "line_number": 78,
+      "run_time": 0.125393091,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us3_member_attendance_spec.rb[1:3:1]",
+      "description": "T-3.3.1 filters attended events inclusively by date",
+      "full_description": "US-3 Member attendance history AC-3.3: I can filter past events by date T-3.3.1 filters attended events inclusively by date",
+      "status": "passed",
+      "file_path": "./spec/requests/us3_member_attendance_spec.rb",
+      "line_number": 99,
+      "run_time": 0.116465806,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us3_member_attendance_spec.rb[1:3:2]",
+      "description": "T-3.3.2 shows no events for a range entirely in the future",
+      "full_description": "US-3 Member attendance history AC-3.3: I can filter past events by date T-3.3.2 shows no events for a range entirely in the future",
+      "status": "passed",
+      "file_path": "./spec/requests/us3_member_attendance_spec.rb",
+      "line_number": 118,
+      "run_time": 0.110398726,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us3_member_attendance_spec.rb[1:3:3]",
+      "description": "T-3.3.3 applies start-only and end-only date filters",
+      "full_description": "US-3 Member attendance history AC-3.3: I can filter past events by date T-3.3.3 applies start-only and end-only date filters",
+      "status": "passed",
+      "file_path": "./spec/requests/us3_member_attendance_spec.rb",
+      "line_number": 133,
+      "run_time": 0.145990733,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us3_member_attendance_spec.rb[1:3:4]",
+      "description": "T-3.3.4 shows no events when the start is after the end",
+      "full_description": "US-3 Member attendance history AC-3.3: I can filter past events by date T-3.3.4 shows no events when the start is after the end",
+      "status": "passed",
+      "file_path": "./spec/requests/us3_member_attendance_spec.rb",
+      "line_number": 151,
+      "run_time": 0.10816842,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us3_member_attendance_spec.rb[1:4:1]",
+      "description": "T-3.4.1 links to a page that displays the event's information",
+      "full_description": "US-3 Member attendance history AC-3.4: I can click an event in my history to see its information T-3.4.1 links to a page that displays the event's information",
+      "status": "passed",
+      "file_path": "./spec/requests/us3_member_attendance_spec.rb",
+      "line_number": 167,
+      "run_time": 0.110756483,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us4_member_login_spec.rb[1:1:1]",
+      "description": "links to the member login page from the homepage",
+      "full_description": "US-4 Member login AC-4.1: from the homepage I can access a login page and enter my credentials links to the member login page from the homepage",
+      "status": "passed",
+      "file_path": "./spec/requests/us4_member_login_spec.rb",
+      "line_number": 11,
+      "run_time": 0.024794985,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us4_member_login_spec.rb[1:1:2]",
+      "description": "shows a Google sign-in form on the login page",
+      "full_description": "US-4 Member login AC-4.1: from the homepage I can access a login page and enter my credentials shows a Google sign-in form on the login page",
+      "status": "passed",
+      "file_path": "./spec/requests/us4_member_login_spec.rb",
+      "line_number": 20,
+      "run_time": 0.02837383,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us4_member_login_spec.rb[1:1:3]",
+      "description": "refuses to start Google sign-in with a GET request",
+      "full_description": "US-4 Member login AC-4.1: from the homepage I can access a login page and enter my credentials refuses to start Google sign-in with a GET request",
+      "status": "passed",
+      "file_path": "./spec/requests/us4_member_login_spec.rb",
+      "line_number": 30,
+      "run_time": 0.189789691,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us4_member_login_spec.rb[1:1:4]",
+      "description": "rejects a Google account that is not a registered member",
+      "full_description": "US-4 Member login AC-4.1: from the homepage I can access a login page and enter my credentials rejects a Google account that is not a registered member",
+      "status": "passed",
+      "file_path": "./spec/requests/us4_member_login_spec.rb",
+      "line_number": 37,
+      "run_time": 0.034351702,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us4_member_login_spec.rb[1:1:5]",
+      "description": "shows an error when Google sign-in is cancelled",
+      "full_description": "US-4 Member login AC-4.1: from the homepage I can access a login page and enter my credentials shows an error when Google sign-in is cancelled",
+      "status": "passed",
+      "file_path": "./spec/requests/us4_member_login_spec.rb",
+      "line_number": 48,
+      "run_time": 0.034821801,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us4_member_login_spec.rb[1:2:1]",
+      "description": "redirects a member to their dashboard after Google sign-in",
+      "full_description": "US-4 Member login AC-4.2: after logging in I'm redirected to my member page with my attendance and a list of events redirects a member to their dashboard after Google sign-in",
+      "status": "passed",
+      "file_path": "./spec/requests/us4_member_login_spec.rb",
+      "line_number": 62,
+      "run_time": 0.080137239,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us4_member_login_spec.rb[1:2:2]",
+      "description": "lists my attended events and upcoming events",
+      "full_description": "US-4 Member login AC-4.2: after logging in I'm redirected to my member page with my attendance and a list of events lists my attended events and upcoming events",
+      "status": "passed",
+      "file_path": "./spec/requests/us4_member_login_spec.rb",
+      "line_number": 72,
+      "run_time": 0.067826259,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us4_member_login_spec.rb[1:2:3]",
+      "description": "logs in regardless of email capitalization",
+      "full_description": "US-4 Member login AC-4.2: after logging in I'm redirected to my member page with my attendance and a list of events logs in regardless of email capitalization",
+      "status": "passed",
+      "file_path": "./spec/requests/us4_member_login_spec.rb",
+      "line_number": 86,
+      "run_time": 0.023083213,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us4_member_login_spec.rb[1:2:4]",
+      "description": "shows empty states when there is no attendance or upcoming events",
+      "full_description": "US-4 Member login AC-4.2: after logging in I'm redirected to my member page with my attendance and a list of events shows empty states when there is no attendance or upcoming events",
+      "status": "passed",
+      "file_path": "./spec/requests/us4_member_login_spec.rb",
+      "line_number": 93,
+      "run_time": 0.040853875,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us4_member_login_spec.rb[1:2:5]",
+      "description": "requires login to view the member dashboard",
+      "full_description": "US-4 Member login AC-4.2: after logging in I'm redirected to my member page with my attendance and a list of events requires login to view the member dashboard",
+      "status": "passed",
+      "file_path": "./spec/requests/us4_member_login_spec.rb",
+      "line_number": 101,
+      "run_time": 0.017176108,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us4_member_login_spec.rb[1:2:6]",
+      "description": "rejects a session whose member record was deleted",
+      "full_description": "US-4 Member login AC-4.2: after logging in I'm redirected to my member page with my attendance and a list of events rejects a session whose member record was deleted",
+      "status": "passed",
+      "file_path": "./spec/requests/us4_member_login_spec.rb",
+      "line_number": 109,
+      "run_time": 0.026655808,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us4_member_login_spec.rb[1:2:7]",
+      "description": "lets a member sign in after switching from the admin portal to the member login",
+      "full_description": "US-4 Member login AC-4.2: after logging in I'm redirected to my member page with my attendance and a list of events lets a member sign in after switching from the admin portal to the member login",
+      "status": "passed",
+      "file_path": "./spec/requests/us4_member_login_spec.rb",
+      "line_number": 118,
+      "run_time": 0.030092289,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us4_member_login_spec.rb[1:3:1]",
+      "description": "shows only my own attendance",
+      "full_description": "US-4 Member login AC-4.3: my login has fewer privileges than an admin and cannot access other members' data shows only my own attendance",
+      "status": "passed",
+      "file_path": "./spec/requests/us4_member_login_spec.rb",
+      "line_number": 129,
+      "run_time": 0.058372465,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us4_member_login_spec.rb[1:3:2]",
+      "description": "ignores attempts to view another member's dashboard by id",
+      "full_description": "US-4 Member login AC-4.3: my login has fewer privileges than an admin and cannot access other members' data ignores attempts to view another member's dashboard by id",
+      "status": "passed",
+      "file_path": "./spec/requests/us4_member_login_spec.rb",
+      "line_number": 143,
+      "run_time": 0.063638581,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us4_member_login_spec.rb[1:3:3]",
+      "description": "blocks a member from the admin dashboard",
+      "full_description": "US-4 Member login AC-4.3: my login has fewer privileges than an admin and cannot access other members' data blocks a member from the admin dashboard",
+      "status": "passed",
+      "file_path": "./spec/requests/us4_member_login_spec.rb",
+      "line_number": 157,
+      "run_time": 0.042812263,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us4_member_login_spec.rb[1:3:4]",
+      "description": "hides the admin dashboard link from members",
+      "full_description": "US-4 Member login AC-4.3: my login has fewer privileges than an admin and cannot access other members' data hides the admin dashboard link from members",
+      "status": "passed",
+      "file_path": "./spec/requests/us4_member_login_spec.rb",
+      "line_number": 166,
+      "run_time": 0.053243619,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/admin/members/edit.html.erb_spec.rb[1:1]",
+      "description": "add some examples to (or delete) /home/claude/app2/spec/views/admin/members/edit.html.erb_spec.rb",
+      "full_description": "members/edit.html.erb add some examples to (or delete) /home/claude/app2/spec/views/admin/members/edit.html.erb_spec.rb",
+      "status": "pending",
+      "file_path": "./spec/views/admin/members/edit.html.erb_spec.rb",
+      "line_number": 4,
+      "run_time": 1.5951e-05,
+      "pending_message": "Not yet implemented"
+    },
+    {
+      "id": "./spec/views/admin/members/new.html.erb_spec.rb[1:1]",
+      "description": "add some examples to (or delete) /home/claude/app2/spec/views/admin/members/new.html.erb_spec.rb",
+      "full_description": "members/new.html.erb add some examples to (or delete) /home/claude/app2/spec/views/admin/members/new.html.erb_spec.rb",
+      "status": "pending",
+      "file_path": "./spec/views/admin/members/new.html.erb_spec.rb",
+      "line_number": 4,
+      "run_time": 7.464e-06,
+      "pending_message": "Not yet implemented"
+    },
+    {
+      "id": "./spec/views/admin/roster/index.html.erb_spec.rb[1:1]",
+      "description": "T-26.1: displays the roster heading",
+      "full_description": "admin/roster/index T-26.1: displays the roster heading",
+      "status": "passed",
+      "file_path": "./spec/views/admin/roster/index.html.erb_spec.rb",
+      "line_number": 20,
+      "run_time": 0.035631333,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/admin/roster/index.html.erb_spec.rb[1:2]",
+      "description": "T-26.1: displays member names",
+      "full_description": "admin/roster/index T-26.1: displays member names",
+      "status": "passed",
+      "file_path": "./spec/views/admin/roster/index.html.erb_spec.rb",
+      "line_number": 25,
+      "run_time": 0.027724281,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/admin/roster/index.html.erb_spec.rb[1:3]",
+      "description": "T-26.1: displays member emails",
+      "full_description": "admin/roster/index T-26.1: displays member emails",
+      "status": "passed",
+      "file_path": "./spec/views/admin/roster/index.html.erb_spec.rb",
+      "line_number": 31,
+      "run_time": 0.027612084,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/admin/roster/index.html.erb_spec.rb[1:4]",
+      "description": "T-26.1: displays member roles",
+      "full_description": "admin/roster/index T-26.1: displays member roles",
+      "status": "passed",
+      "file_path": "./spec/views/admin/roster/index.html.erb_spec.rb",
+      "line_number": 37,
+      "run_time": 0.026864962,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/admin/roster/index.html.erb_spec.rb[1:5]",
+      "description": "T-26.1: displays member majors",
+      "full_description": "admin/roster/index T-26.1: displays member majors",
+      "status": "passed",
+      "file_path": "./spec/views/admin/roster/index.html.erb_spec.rb",
+      "line_number": 43,
+      "run_time": 0.041684001,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/admin/roster/index.html.erb_spec.rb[1:6]",
+      "description": "T-26.1: displays member classifications",
+      "full_description": "admin/roster/index T-26.1: displays member classifications",
+      "status": "passed",
+      "file_path": "./spec/views/admin/roster/index.html.erb_spec.rb",
+      "line_number": 49,
+      "run_time": 0.034505992,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/admin/roster/index.html.erb_spec.rb[1:7]",
+      "description": "T-26.2: renders a filter form",
+      "full_description": "admin/roster/index T-26.2: renders a filter form",
+      "status": "passed",
+      "file_path": "./spec/views/admin/roster/index.html.erb_spec.rb",
+      "line_number": 56,
+      "run_time": 0.033227431,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/admin/roster/index.html.erb_spec.rb[1:8]",
+      "description": "T-26.2: renders sortable column headers",
+      "full_description": "admin/roster/index T-26.2: renders sortable column headers",
+      "status": "passed",
+      "file_path": "./spec/views/admin/roster/index.html.erb_spec.rb",
+      "line_number": 62,
+      "run_time": 0.029993655,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/api/attendance/create.html.erb_spec.rb[1:1]",
+      "description": "add some examples to (or delete) /home/claude/app2/spec/views/api/attendance/create.html.erb_spec.rb",
+      "full_description": "attendance/create.html.erb add some examples to (or delete) /home/claude/app2/spec/views/api/attendance/create.html.erb_spec.rb",
+      "status": "pending",
+      "file_path": "./spec/views/api/attendance/create.html.erb_spec.rb",
+      "line_number": 4,
+      "run_time": 9.644e-06,
+      "pending_message": "Not yet implemented"
+    },
+    {
+      "id": "./spec/views/attendances/create.html.erb_spec.rb[1:1]",
+      "description": "add some examples to (or delete) /home/claude/app2/spec/views/attendances/create.html.erb_spec.rb",
+      "full_description": "attendances/create.html.erb add some examples to (or delete) /home/claude/app2/spec/views/attendances/create.html.erb_spec.rb",
+      "status": "pending",
+      "file_path": "./spec/views/attendances/create.html.erb_spec.rb",
+      "line_number": 4,
+      "run_time": 5.023e-06,
+      "pending_message": "Not yet implemented"
+    },
+    {
+      "id": "./spec/views/attendances/destroy.html.erb_spec.rb[1:1]",
+      "description": "add some examples to (or delete) /home/claude/app2/spec/views/attendances/destroy.html.erb_spec.rb",
+      "full_description": "attendances/destroy.html.erb add some examples to (or delete) /home/claude/app2/spec/views/attendances/destroy.html.erb_spec.rb",
+      "status": "pending",
+      "file_path": "./spec/views/attendances/destroy.html.erb_spec.rb",
+      "line_number": 4,
+      "run_time": 6.586e-06,
+      "pending_message": "Not yet implemented"
+    },
+    {
+      "id": "./spec/views/dashboards/show.html.erb_spec.rb[1:1]",
+      "description": "displays attendance count and event details in the specified columns",
+      "full_description": "dashboards/show displays attendance count and event details in the specified columns",
+      "status": "passed",
+      "file_path": "./spec/views/dashboards/show.html.erb_spec.rb",
+      "line_number": 34,
+      "run_time": 0.046365755,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/dashboards/show.html.erb_spec.rb[1:2]",
+      "description": "shows the newest attended event before older events",
+      "full_description": "dashboards/show shows the newest attended event before older events",
+      "status": "passed",
+      "file_path": "./spec/views/dashboards/show.html.erb_spec.rb",
+      "line_number": 45,
+      "run_time": 0.045391606,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/dashboards/show.html.erb_spec.rb[1:3]",
+      "description": "links each attended event to its event details page",
+      "full_description": "dashboards/show links each attended event to its event details page",
+      "status": "passed",
+      "file_path": "./spec/views/dashboards/show.html.erb_spec.rb",
+      "line_number": 51,
+      "run_time": 0.050853558,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/dashboards/show.html.erb_spec.rb[1:4]",
+      "description": "provides date-only range filters and help text",
+      "full_description": "dashboards/show provides date-only range filters and help text",
+      "status": "passed",
+      "file_path": "./spec/views/dashboards/show.html.erb_spec.rb",
+      "line_number": 58,
+      "run_time": 0.074879332,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/dashboards/show.html.erb_spec.rb[1:5]",
+      "description": "T-3.4.2 does not link an event that has no event page",
+      "full_description": "dashboards/show T-3.4.2 does not link an event that has no event page",
+      "status": "passed",
+      "file_path": "./spec/views/dashboards/show.html.erb_spec.rb",
+      "line_number": 73,
+      "run_time": 0.039671182,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/dashboards/show.html.erb_spec.rb[1:6:1]",
+      "description": "shows an empty attendance message and a zero count",
+      "full_description": "dashboards/show when the member has no attendance shows an empty attendance message and a zero count",
+      "status": "passed",
+      "file_path": "./spec/views/dashboards/show.html.erb_spec.rb",
+      "line_number": 89,
+      "run_time": 0.03601815,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/dashboards/show.html.erb_spec.rb[1:6:2]",
+      "description": "shows a filter-specific message when a date range is active",
+      "full_description": "dashboards/show when the member has no attendance shows a filter-specific message when a date range is active",
+      "status": "passed",
+      "file_path": "./spec/views/dashboards/show.html.erb_spec.rb",
+      "line_number": 96,
+      "run_time": 0.038866753,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/events/index.html.erb_spec.rb[1:1]",
+      "description": "add some examples to (or delete) /home/claude/app2/spec/views/events/index.html.erb_spec.rb",
+      "full_description": "events/index.html.erb add some examples to (or delete) /home/claude/app2/spec/views/events/index.html.erb_spec.rb",
+      "status": "pending",
+      "file_path": "./spec/views/events/index.html.erb_spec.rb",
+      "line_number": 4,
+      "run_time": 1.0608e-05,
+      "pending_message": "Not yet implemented"
+    },
+    {
+      "id": "./spec/views/events/show.html.erb_spec.rb[1:1]",
+      "description": "T-20.1: displays the event name",
+      "full_description": "events/show T-20.1: displays the event name",
+      "status": "passed",
+      "file_path": "./spec/views/events/show.html.erb_spec.rb",
+      "line_number": 27,
+      "run_time": 0.01247857,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/events/show.html.erb_spec.rb[1:2]",
+      "description": "T-20.1: displays the date and time label",
+      "full_description": "events/show T-20.1: displays the date and time label",
+      "status": "passed",
+      "file_path": "./spec/views/events/show.html.erb_spec.rb",
+      "line_number": 33,
+      "run_time": 0.012458987,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/events/show.html.erb_spec.rb[1:3]",
+      "description": "T-20.1: displays the location",
+      "full_description": "events/show T-20.1: displays the location",
+      "status": "passed",
+      "file_path": "./spec/views/events/show.html.erb_spec.rb",
+      "line_number": 39,
+      "run_time": 0.013394552,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/events/show.html.erb_spec.rb[1:4]",
+      "description": "T-20.1: displays the event type",
+      "full_description": "events/show T-20.1: displays the event type",
+      "status": "passed",
+      "file_path": "./spec/views/events/show.html.erb_spec.rb",
+      "line_number": 45,
+      "run_time": 0.011864465,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/events/show.html.erb_spec.rb[1:5]",
+      "description": "T-20.1: displays the description",
+      "full_description": "events/show T-20.1: displays the description",
+      "status": "passed",
+      "file_path": "./spec/views/events/show.html.erb_spec.rb",
+      "line_number": 51,
+      "run_time": 0.011960292,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/events/show.html.erb_spec.rb[1:6:1]",
+      "description": "T-20.1: displays the attendance table",
+      "full_description": "events/show when current_member is an admin T-20.1: displays the attendance table",
+      "status": "passed",
+      "file_path": "./spec/views/events/show.html.erb_spec.rb",
+      "line_number": 73,
+      "run_time": 0.029017096,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/events/show.html.erb_spec.rb[1:6:2]",
+      "description": "T-20.1: displays attendance count",
+      "full_description": "events/show when current_member is an admin T-20.1: displays attendance count",
+      "status": "passed",
+      "file_path": "./spec/views/events/show.html.erb_spec.rb",
+      "line_number": 81,
+      "run_time": 0.027061947,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/events/show.html.erb_spec.rb[1:6:3]",
+      "description": "T-16.1: displays remove button for each attendee",
+      "full_description": "events/show when current_member is an admin T-16.1: displays remove button for each attendee",
+      "status": "passed",
+      "file_path": "./spec/views/events/show.html.erb_spec.rb",
+      "line_number": 87,
+      "run_time": 0.025133776,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/events/show.html.erb_spec.rb[1:6:4]",
+      "description": "T-16.1: displays add attendee form",
+      "full_description": "events/show when current_member is an admin T-16.1: displays add attendee form",
+      "status": "passed",
+      "file_path": "./spec/views/events/show.html.erb_spec.rb",
+      "line_number": 93,
+      "run_time": 0.033773659,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/views/events/show.html.erb_spec.rb[1:7:1]",
+      "description": "T-20.1: does not display the attendance table",
+      "full_description": "events/show when current_member is not an admin T-20.1: does not display the attendance table",
+      "status": "passed",
+      "file_path": "./spec/views/events/show.html.erb_spec.rb",
+      "line_number": 109,
+      "run_time": 0.017057616,
+      "pending_message": null
+    }
+  ],
+  "summary": {
+    "duration": 33.249437526,
+    "example_count": 355,
+    "failure_count": 0,
+    "pending_count": 11,
+    "errors_outside_of_examples_count": 0
+  },
+  "summary_line": "355 examples, 0 failures, 11 pending"
+}
