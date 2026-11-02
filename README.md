@@ -30,8 +30,8 @@ The current interface does not provide member or officer creation/profile editin
 
 ## User Guides
 
-- [Member User Guide](./AIChE_Attendance_User_Guide.md)
-- [Administrator Guide](./AIChE_Attendance_Admin_Guide.md)
+- [Member User Guide](./docs/user_guide.md)
+- [Administrator Guide](./docs/admin_guide.md)
 
 ## Requirements
 
