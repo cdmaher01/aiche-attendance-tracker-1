@@ -42,6 +42,9 @@ RUN bundle install && \
 # Copy application code
 COPY . .
 
+# Windows checkouts may use CRLF line endings, which Linux shebangs cannot execute.
+RUN sed -i 's/\r$//' bin/*
+
 # Precompile bootsnap code for faster boot times
 RUN bundle exec bootsnap precompile app/ lib/
 

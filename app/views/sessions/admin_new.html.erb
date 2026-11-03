@@ -1,0 +1,8 @@
+<% content_for :title, "Administrator Login" %>
+
+<section class="card">
+  <h1>Administrator Login</h1>
+  <p>Only accounts with an administrator role can access the admin dashboard.</p>
+  <%= render "sessions/google_button" %>
+  <p class="muted">Not an administrator? <%= link_to "Use the member login", login_path %>.</p>
+</section>

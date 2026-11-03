@@ -1,0 +1,14 @@
+
+admin/roster/index
+[32m  T-26.1: displays the roster heading[0m
+[32m  T-26.1: displays member names[0m
+[32m  T-26.1: displays member emails[0m
+[32m  T-26.1: displays member roles[0m
+[32m  T-26.1: displays member majors[0m
+[32m  T-26.1: displays member classifications[0m
+[32m  T-26.2: renders a filter form[0m
+[32m  T-26.2: renders sortable column headers[0m
+
+Finished in 2.15 seconds (files took 4.57 seconds to load)
+[32m8 examples, 0 failures[0m
+

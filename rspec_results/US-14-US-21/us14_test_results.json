@@ -1,0 +1,346 @@
+{
+  "version": "3.13.6",
+  "messages": [
+    "Run options: include {:full_description=>/T\\-US14/}"
+  ],
+  "examples": [
+    {
+      "id": "./spec/requests/us14_classification_chart_spec.rb[1:1:1:1]",
+      "description": "T-US14-1 (sunny): The event summary shows an \"Attendance by classification\" chart",
+      "full_description": "US-14 Attendance by classification chart when signed in as an administrator AC-14.1 [1]: the chart is shown on the event summary T-US14-1 (sunny): The event summary shows an \"Attendance by classification\" chart",
+      "status": "passed",
+      "file_path": "./spec/requests/us14_classification_chart_spec.rb",
+      "line_number": 113,
+      "run_time": 0.365301986,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us14_classification_chart_spec.rb[1:1:1:2]",
+      "description": "T-US14-2 (sunny): The chart has one bar per classification, Freshman through Senior in school-year order",
+      "full_description": "US-14 Attendance by classification chart when signed in as an administrator AC-14.1 [1]: the chart is shown on the event summary T-US14-2 (sunny): The chart has one bar per classification, Freshman through Senior in school-year order",
+      "status": "passed",
+      "file_path": "./spec/requests/us14_classification_chart_spec.rb",
+      "line_number": 122,
+      "run_time": 0.115919467,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us14_classification_chart_spec.rb[1:1:1:3]",
+      "description": "T-US14-3 (sunny): Each bar shows its check-in count and share of all check-ins",
+      "full_description": "US-14 Attendance by classification chart when signed in as an administrator AC-14.1 [1]: the chart is shown on the event summary T-US14-3 (sunny): Each bar shows its check-in count and share of all check-ins",
+      "status": "passed",
+      "file_path": "./spec/requests/us14_classification_chart_spec.rb",
+      "line_number": 130,
+      "run_time": 0.155561333,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us14_classification_chart_spec.rb[1:1:1:4]",
+      "description": "T-US14-4 (sunny): Officer check-ins are included under the officer's classification",
+      "full_description": "US-14 Attendance by classification chart when signed in as an administrator AC-14.1 [1]: the chart is shown on the event summary T-US14-4 (sunny): Officer check-ins are included under the officer's classification",
+      "status": "passed",
+      "file_path": "./spec/requests/us14_classification_chart_spec.rb",
+      "line_number": 141,
+      "run_time": 0.174085216,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us14_classification_chart_spec.rb[1:1:1:5]",
+      "description": "T-US14-5 (sunny): The bars add up to the page's total attendance",
+      "full_description": "US-14 Attendance by classification chart when signed in as an administrator AC-14.1 [1]: the chart is shown on the event summary T-US14-5 (sunny): The bars add up to the page's total attendance",
+      "status": "passed",
+      "file_path": "./spec/requests/us14_classification_chart_spec.rb",
+      "line_number": 151,
+      "run_time": 0.196696816,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us14_classification_chart_spec.rb[1:1:1:6]",
+      "description": "T-US14-6 (sunny): Bars are scaled to the largest classification",
+      "full_description": "US-14 Attendance by classification chart when signed in as an administrator AC-14.1 [1]: the chart is shown on the event summary T-US14-6 (sunny): Bars are scaled to the largest classification",
+      "status": "passed",
+      "file_path": "./spec/requests/us14_classification_chart_spec.rb",
+      "line_number": 158,
+      "run_time": 0.159638221,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us14_classification_chart_spec.rb[1:1:1:7]",
+      "description": "T-US14-7 (sunny): Hovering a bar names the classification, check-ins, members, and share",
+      "full_description": "US-14 Attendance by classification chart when signed in as an administrator AC-14.1 [1]: the chart is shown on the event summary T-US14-7 (sunny): Hovering a bar names the classification, check-ins, members, and share",
+      "status": "passed",
+      "file_path": "./spec/requests/us14_classification_chart_spec.rb",
+      "line_number": 168,
+      "run_time": 0.11756203,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us14_classification_chart_spec.rb[1:1:1:8]",
+      "description": "T-US14-8 (sunny): A table view lists check-ins, distinct members, and share for each classification",
+      "full_description": "US-14 Attendance by classification chart when signed in as an administrator AC-14.1 [1]: the chart is shown on the event summary T-US14-8 (sunny): A table view lists check-ins, distinct members, and share for each classification",
+      "status": "passed",
+      "file_path": "./spec/requests/us14_classification_chart_spec.rb",
+      "line_number": 181,
+      "run_time": 0.123353513,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us14_classification_chart_spec.rb[1:1:1:9]",
+      "description": "T-US14-9 (sunny): Choosing an earlier school year charts that year's attendance",
+      "full_description": "US-14 Attendance by classification chart when signed in as an administrator AC-14.1 [1]: the chart is shown on the event summary T-US14-9 (sunny): Choosing an earlier school year charts that year's attendance",
+      "status": "passed",
+      "file_path": "./spec/requests/us14_classification_chart_spec.rb",
+      "line_number": 195,
+      "run_time": 0.125386834,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us14_classification_chart_spec.rb[1:1:1:10]",
+      "description": "T-US14-10 (sunny): Each event's drill-down shows that event's attendance by classification",
+      "full_description": "US-14 Attendance by classification chart when signed in as an administrator AC-14.1 [1]: the chart is shown on the event summary T-US14-10 (sunny): Each event's drill-down shows that event's attendance by classification",
+      "status": "passed",
+      "file_path": "./spec/requests/us14_classification_chart_spec.rb",
+      "line_number": 204,
+      "run_time": 0.137225625,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us14_classification_chart_spec.rb[1:1:1:11]",
+      "description": "T-US14-11 (sunny): A Graduate bar appears once a graduate student attends",
+      "full_description": "US-14 Attendance by classification chart when signed in as an administrator AC-14.1 [1]: the chart is shown on the event summary T-US14-11 (sunny): A Graduate bar appears once a graduate student attends",
+      "status": "passed",
+      "file_path": "./spec/requests/us14_classification_chart_spec.rb",
+      "line_number": 217,
+      "run_time": 0.125092187,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us14_classification_chart_spec.rb[1:1:1:12]",
+      "description": "T-US14-12 (sunny): The chart sits on the same page as the year's totals and bar chart",
+      "full_description": "US-14 Attendance by classification chart when signed in as an administrator AC-14.1 [1]: the chart is shown on the event summary T-US14-12 (sunny): The chart sits on the same page as the year's totals and bar chart",
+      "status": "passed",
+      "file_path": "./spec/requests/us14_classification_chart_spec.rb",
+      "line_number": 228,
+      "run_time": 0.128560564,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us14_classification_chart_spec.rb[1:1:1:13]",
+      "description": "T-US14-13 (rainy): Graduate and \"Not listed\" bars are left out when no one in them attended, but Freshman–Senior always show",
+      "full_description": "US-14 Attendance by classification chart when signed in as an administrator AC-14.1 [1]: the chart is shown on the event summary T-US14-13 (rainy): Graduate and \"Not listed\" bars are left out when no one in them attended, but Freshman–Senior always show",
+      "status": "passed",
+      "file_path": "./spec/requests/us14_classification_chart_spec.rb",
+      "line_number": 239,
+      "run_time": 0.115278867,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us14_classification_chart_spec.rb[1:1:1:14]",
+      "description": "T-US14-14 (rainy): A member with no classification is counted as \"Not listed\" and the chart explains it",
+      "full_description": "US-14 Attendance by classification chart when signed in as an administrator AC-14.1 [1]: the chart is shown on the event summary T-US14-14 (rainy): A member with no classification is counted as \"Not listed\" and the chart explains it",
+      "status": "passed",
+      "file_path": "./spec/requests/us14_classification_chart_spec.rb",
+      "line_number": 248,
+      "run_time": 0.124455654,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us14_classification_chart_spec.rb[1:1:1:15]",
+      "description": "T-US14-15 (rainy): Older records with odd casing or an unknown classification are still grouped correctly",
+      "full_description": "US-14 Attendance by classification chart when signed in as an administrator AC-14.1 [1]: the chart is shown on the event summary T-US14-15 (rainy): Older records with odd casing or an unknown classification are still grouped correctly",
+      "status": "passed",
+      "file_path": "./spec/requests/us14_classification_chart_spec.rb",
+      "line_number": 258,
+      "run_time": 0.122907231,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us14_classification_chart_spec.rb[1:1:1:16]",
+      "description": "T-US14-16 (rainy): A member attending several events is counted once per check-in but once in the Members column",
+      "full_description": "US-14 Attendance by classification chart when signed in as an administrator AC-14.1 [1]: the chart is shown on the event summary T-US14-16 (rainy): A member attending several events is counted once per check-in but once in the Members column",
+      "status": "passed",
+      "file_path": "./spec/requests/us14_classification_chart_spec.rb",
+      "line_number": 269,
+      "run_time": 0.121845148,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us14_classification_chart_spec.rb[1:1:1:17]",
+      "description": "T-US14-17 (rainy): Check-ins at upcoming events are not charted",
+      "full_description": "US-14 Attendance by classification chart when signed in as an administrator AC-14.1 [1]: the chart is shown on the event summary T-US14-17 (rainy): Check-ins at upcoming events are not charted",
+      "status": "passed",
+      "file_path": "./spec/requests/us14_classification_chart_spec.rb",
+      "line_number": 277,
+      "run_time": 0.120867429,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us14_classification_chart_spec.rb[1:1:1:18]",
+      "description": "T-US14-18 (rainy): An event with no check-ins has no classification list in its drill-down",
+      "full_description": "US-14 Attendance by classification chart when signed in as an administrator AC-14.1 [1]: the chart is shown on the event summary T-US14-18 (rainy): An event with no check-ins has no classification list in its drill-down",
+      "status": "passed",
+      "file_path": "./spec/requests/us14_classification_chart_spec.rb",
+      "line_number": 284,
+      "run_time": 0.151945382,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us14_classification_chart_spec.rb[1:1:1:19]",
+      "description": "T-US14-19 (rainy): When held events have no check-ins, every bar is empty and a message says so",
+      "full_description": "US-14 Attendance by classification chart when signed in as an administrator AC-14.1 [1]: the chart is shown on the event summary T-US14-19 (rainy): When held events have no check-ins, every bar is empty and a message says so",
+      "status": "passed",
+      "file_path": "./spec/requests/us14_classification_chart_spec.rb",
+      "line_number": 291,
+      "run_time": 0.17222816,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us14_classification_chart_spec.rb[1:1:1:20]",
+      "description": "T-US14-20 (rainy): The empty-state message is not shown when there are check-ins",
+      "full_description": "US-14 Attendance by classification chart when signed in as an administrator AC-14.1 [1]: the chart is shown on the event summary T-US14-20 (rainy): The empty-state message is not shown when there are check-ins",
+      "status": "passed",
+      "file_path": "./spec/requests/us14_classification_chart_spec.rb",
+      "line_number": 306,
+      "run_time": 0.255404369,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us14_classification_chart_spec.rb[1:1:1:21]",
+      "description": "T-US14-21 (rainy): The chart is not shown when no events have been held",
+      "full_description": "US-14 Attendance by classification chart when signed in as an administrator AC-14.1 [1]: the chart is shown on the event summary T-US14-21 (rainy): The chart is not shown when no events have been held",
+      "status": "passed",
+      "file_path": "./spec/requests/us14_classification_chart_spec.rb",
+      "line_number": 313,
+      "run_time": 0.241148516,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us14_classification_chart_spec.rb[1:1:1:22]",
+      "description": "T-US14-22 (rainy): Classification comes from the member's current record, so a member who moves up a year is charted under the new classification",
+      "full_description": "US-14 Attendance by classification chart when signed in as an administrator AC-14.1 [1]: the chart is shown on the event summary T-US14-22 (rainy): Classification comes from the member's current record, so a member who moves up a year is charted under the new classification",
+      "status": "passed",
+      "file_path": "./spec/requests/us14_classification_chart_spec.rb",
+      "line_number": 321,
+      "run_time": 0.189483124,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us14_classification_chart_spec.rb[1:1:1:23]",
+      "description": "T-US14-23 (rainy): A malformed year still shows the current year's chart",
+      "full_description": "US-14 Attendance by classification chart when signed in as an administrator AC-14.1 [1]: the chart is shown on the event summary T-US14-23 (rainy): A malformed year still shows the current year's chart",
+      "status": "passed",
+      "file_path": "./spec/requests/us14_classification_chart_spec.rb",
+      "line_number": 329,
+      "run_time": 0.213896006,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us14_classification_chart_spec.rb[1:2:1]",
+      "description": "T-US14-24 (rainy): A general member is redirected away and sees no chart",
+      "full_description": "US-14 Attendance by classification chart AC-14.1 [2]: only administrators can see the chart T-US14-24 (rainy): A general member is redirected away and sees no chart",
+      "status": "passed",
+      "file_path": "./spec/requests/us14_classification_chart_spec.rb",
+      "line_number": 341,
+      "run_time": 0.157301028,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us14_classification_chart_spec.rb[1:2:2]",
+      "description": "T-US14-25 (rainy): A guest is sent to the login page",
+      "full_description": "US-14 Attendance by classification chart AC-14.1 [2]: only administrators can see the chart T-US14-25 (rainy): A guest is sent to the login page",
+      "status": "passed",
+      "file_path": "./spec/requests/us14_classification_chart_spec.rb",
+      "line_number": 349,
+      "run_time": 0.155324456,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/us14_us21_reports_spec.rb[1:1:1]",
+      "description": "T-US14-26 (sunny): Returns the standard classification name",
+      "full_description": "US-14 / US-21 report models US-14 EventSummary.classification_of T-US14-26 (sunny): Returns the standard classification name",
+      "status": "passed",
+      "file_path": "./spec/models/us14_us21_reports_spec.rb",
+      "line_number": 28,
+      "run_time": 0.002575116,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/us14_us21_reports_spec.rb[1:1:2]",
+      "description": "T-US14-27 (rainy): Ignores case and surrounding spaces on older records",
+      "full_description": "US-14 / US-21 report models US-14 EventSummary.classification_of T-US14-27 (rainy): Ignores case and surrounding spaces on older records",
+      "status": "passed",
+      "file_path": "./spec/models/us14_us21_reports_spec.rb",
+      "line_number": 33,
+      "run_time": 0.001765385,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/us14_us21_reports_spec.rb[1:1:3]",
+      "description": "T-US14-28 (rainy): Blank, missing, and unknown classifications are \"Not listed\"",
+      "full_description": "US-14 / US-21 report models US-14 EventSummary.classification_of T-US14-28 (rainy): Blank, missing, and unknown classifications are \"Not listed\"",
+      "status": "passed",
+      "file_path": "./spec/models/us14_us21_reports_spec.rb",
+      "line_number": 39,
+      "run_time": 0.001433794,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/us14_us21_reports_spec.rb[1:2:1]",
+      "description": "T-US14-29 (sunny): Counts check-ins and distinct members per classification",
+      "full_description": "US-14 / US-21 report models US-14 EventSummary.classification_breakdown T-US14-29 (sunny): Counts check-ins and distinct members per classification",
+      "status": "passed",
+      "file_path": "./spec/models/us14_us21_reports_spec.rb",
+      "line_number": 49,
+      "run_time": 0.034556885,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/us14_us21_reports_spec.rb[1:2:2]",
+      "description": "T-US14-30 (sunny): all: true keeps every group, including Graduate and Not listed",
+      "full_description": "US-14 / US-21 report models US-14 EventSummary.classification_breakdown T-US14-30 (sunny): all: true keeps every group, including Graduate and Not listed",
+      "status": "passed",
+      "file_path": "./spec/models/us14_us21_reports_spec.rb",
+      "line_number": 71,
+      "run_time": 0.001545419,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/us14_us21_reports_spec.rb[1:2:3]",
+      "description": "T-US14-31 (rainy): With no check-ins, the four core groups are all zero",
+      "full_description": "US-14 / US-21 report models US-14 EventSummary.classification_breakdown T-US14-31 (rainy): With no check-ins, the four core groups are all zero",
+      "status": "passed",
+      "file_path": "./spec/models/us14_us21_reports_spec.rb",
+      "line_number": 76,
+      "run_time": 0.001255611,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/us14_us21_reports_spec.rb[1:2:4]",
+      "description": "T-US14-32 (sunny): EventSummary#by_classification covers only held events of the year",
+      "full_description": "US-14 / US-21 report models US-14 EventSummary.classification_breakdown T-US14-32 (sunny): EventSummary#by_classification covers only held events of the year",
+      "status": "passed",
+      "file_path": "./spec/models/us14_us21_reports_spec.rb",
+      "line_number": 84,
+      "run_time": 0.044127756,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/models/us14_us21_reports_spec.rb[1:2:5]",
+      "description": "T-US14-33 (sunny): A Row's breakdown covers just that event",
+      "full_description": "US-14 / US-21 report models US-14 EventSummary.classification_breakdown T-US14-33 (sunny): A Row's breakdown covers just that event",
+      "status": "passed",
+      "file_path": "./spec/models/us14_us21_reports_spec.rb",
+      "line_number": 98,
+      "run_time": 0.028350416,
+      "pending_message": null
+    }
+  ],
+  "summary": {
+    "duration": 4.189603506,
+    "example_count": 33,
+    "failure_count": 0,
+    "pending_count": 0,
+    "errors_outside_of_examples_count": 0
+  },
+  "summary_line": "33 examples, 0 failures"
+}

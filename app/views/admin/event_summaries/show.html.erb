@@ -1,0 +1,168 @@
+<% content_for :title, "Event Summary" %>
+
+<div class="page-header">
+  <h1>Event summary <%= @summary.label %></h1>
+</div>
+<p class="muted">
+  Attendance for events held so far in the <%= @summary.label %> school year (Aug 1 – Jul 31).
+  Upcoming events are not counted until they happen.
+</p>
+
+<%= form_with url: admin_event_summary_path, method: :get, class: "events-filters" do %>
+  <label>
+    School year
+    <%= select_tag :year, options_for_select(@years.map { |year| [ EventSummary.label(year), year ] }, @summary.school_year) %>
+  </label>
+  <%= submit_tag "Show", name: nil, class: "button button--small" %>
+  <%= link_to "Year-end report", admin_year_end_report_path(year: @summary.school_year),
+              id: "year-end-report-link", class: "button button--small" %>
+<% end %>
+
+<section class="card" aria-labelledby="totals-heading">
+  <h2 id="totals-heading">Year to date</h2>
+  <dl class="summary-stats" id="summary-totals">
+    <div><dt>Events held</dt><dd id="events-held"><%= @summary.events_held %></dd></div>
+    <div><dt>Member attendance</dt><dd id="member-attendance"><%= @summary.member_attendance %></dd></div>
+    <div><dt>Officer attendance</dt><dd id="officer-attendance"><%= @summary.officer_attendance %></dd></div>
+    <div><dt>Total attendance</dt><dd id="total-attendance"><%= @summary.total_attendance %></dd></div>
+    <div>
+      <dt>Average per event</dt>
+      <dd id="average-attendance"><%= number_with_precision(@summary.average_attendance, precision: 1, strip_insignificant_zeros: true) %></dd>
+    </div>
+  </dl>
+</section>
+
+<% if @summary.rows.empty? %>
+  <section class="card">
+    <p id="no-events" class="muted">No events have been held yet in the <%= @summary.label %> school year.</p>
+  </section>
+<% else %>
+  <section class="card" id="attendance-chart" aria-labelledby="chart-heading">
+    <h2 id="chart-heading">Attendance by event</h2>
+    <ul class="chart-legend">
+      <li><span class="chart-swatch chart-swatch--members" aria-hidden="true"></span>Members</li>
+      <li><span class="chart-swatch chart-swatch--officers" aria-hidden="true"></span>Officers</li>
+    </ul>
+    <p class="muted">Click an event to see who attended. Bars are scaled to the busiest event; the running summary below has the same numbers as a table.</p>
+    <ol class="bar-chart">
+      <% @summary.rows.each do |row| %>
+        <% name = row.event.event_name %>
+        <% fraction = @summary.bar_fraction(row) %>
+        <li data-event="<%= name %>">
+          <details class="bar-chart__item">
+            <summary class="bar-chart__row"
+                     aria-label="<%= name %>: <%= row.member_count %> members, <%= row.officer_count %> officers, <%= row.total %> total. Show who attended.">
+              <span class="bar-chart__label"><%= row.event.event_time.strftime("%b %-d") %> · <%= name %></span>
+              <span class="bar-chart__area">
+                <span class="bar-chart__bars" data-fraction="<%= fraction %>"
+                      style="width: calc((100% - 2.75rem) * <%= fraction %>)">
+                  <% if row.member_count.positive? %>
+                    <span class="bar-chart__segment bar-chart__segment--members" style="flex-grow: <%= row.member_count %>"
+                          title="<%= name %>: <%= pluralize(row.member_count, 'member') %>"></span>
+                  <% end %>
+                  <% if row.officer_count.positive? %>
+                    <span class="bar-chart__segment bar-chart__segment--officers" style="flex-grow: <%= row.officer_count %>"
+                          title="<%= name %>: <%= pluralize(row.officer_count, 'officer') %>"></span>
+                  <% end %>
+                </span>
+                <span class="bar-chart__value"><%= row.total %></span>
+              </span>
+            </summary>
+            <div class="attendee-list">
+              <% if row.total.zero? %>
+                <p class="muted">No one checked in to this event.</p>
+              <% else %>
+                <div data-attendees="members">
+                  <h3>Members (<%= row.member_count %>)</h3>
+                  <% if row.member_check_ins.any? %>
+                    <ul>
+                      <% row.member_check_ins.each do |check_in| %>
+                        <li><%= check_in.member.full_name %></li>
+                      <% end %>
+                    </ul>
+                  <% else %>
+                    <p class="muted">None</p>
+                  <% end %>
+                </div>
+                <div data-attendees="officers">
+                  <h3>Officers (<%= row.officer_count %>)</h3>
+                  <% if row.officer_check_ins.any? %>
+                    <ul>
+                      <% row.officer_check_ins.each do |check_in| %>
+                        <li><%= check_in.member.full_name %> <span class="muted">(<%= check_in.role_at_time_of_check_in %>)</span></li>
+                      <% end %>
+                    </ul>
+                  <% else %>
+                    <p class="muted">None</p>
+                  <% end %>
+                </div>
+                <div class="attendee-breakdown" data-breakdown="classification">
+                  <h3>By classification</h3>
+                  <ul>
+                    <% row.by_classification.each do |group| %>
+                      <li data-classification="<%= group.name %>"><%= group.name %>: <%= group.check_ins %></li>
+                    <% end %>
+                  </ul>
+                </div>
+              <% end %>
+            </div>
+          </details>
+        </li>
+      <% end %>
+    </ol>
+  </section>
+
+  <%= render "admin/event_summaries/classification_chart",
+             breakdown: @summary.by_classification, total: @summary.total_attendance,
+             label: @summary.label %>
+
+  <section class="card" id="running-summary" aria-labelledby="running-heading">
+    <h2 id="running-heading">Running summary</h2>
+    <div class="table-scroll" role="region" aria-label="Running attendance summary" tabindex="0">
+      <table class="events-table summary-table">
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Event</th>
+            <th scope="col">Series</th>
+            <th scope="col" class="num">Members</th>
+            <th scope="col" class="num">Officers</th>
+            <th scope="col" class="num">Total</th>
+            <th scope="col" class="num">Events so far</th>
+            <th scope="col" class="num">Members so far</th>
+            <th scope="col" class="num">Officers so far</th>
+            <th scope="col" class="num">Total so far</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @summary.rows.each do |row| %>
+            <tr>
+              <td><%= row.event.event_time.strftime("%b %-d, %Y") %></td>
+              <td><%= link_to row.event.event_name, event_path(row.event) %></td>
+              <td><%= row.event.event_type.event_type %></td>
+              <td class="num"><%= row.member_count %></td>
+              <td class="num"><%= row.officer_count %></td>
+              <td class="num"><%= row.total %></td>
+              <td class="num"><%= row.events_so_far %></td>
+              <td class="num"><%= row.running_members %></td>
+              <td class="num"><%= row.running_officers %></td>
+              <td class="num"><%= row.running_total %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="by-officer" aria-labelledby="by-officer-heading">
+    <h2 id="by-officer-heading">By officer in charge</h2>
+    <p class="muted">An event led by more than one officer appears under each of them, so these groups can add up to more than the yearly total.</p>
+    <%= render partial: "group", collection: @summary.by_officer %>
+  </section>
+
+  <section class="card" id="by-series" aria-labelledby="by-series-heading">
+    <h2 id="by-series-heading">By event series</h2>
+    <p class="muted">Repeating events are grouped by their event type, such as General Meeting.</p>
+    <%= render partial: "group", collection: @summary.by_series %>
+  </section>
+<% end %>

@@ -1,0 +1,43 @@
+<% content_for :title, "Manage Events" %>
+
+<div class="page-header">
+  <h1>Manage events</h1>
+  <%= link_to "Add event", new_admin_event_path, class: "button" %>
+</div>
+
+<section class="card">
+  <% if @events.any? %>
+    <div class="table-scroll" role="region" aria-label="Manage events table" tabindex="0">
+      <table class="events-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Event</th>
+            <th>Date &amp; Time</th>
+            <th>Type</th>
+            <th>Officer lead</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @events.each do |event| %>
+            <tr id="event_<%= event.id %>">
+              <td><%= event.id %></td>
+              <td><%= link_to event.event_name, event_path(event) %></td>
+              <td><%= event_time_label(event) %></td>
+              <td><%= event.event_type.event_type %></td>
+              <td><%= officers_in_charge_label(event) %></td>
+              <td class="actions">
+                <%= link_to "Edit", edit_admin_event_path(event), class: "button button--small button--secondary" %>
+                <%= button_to "Delete", admin_event_path(event), method: :delete, class: "button button--small",
+                              data: { turbo_confirm: "Delete #{event.event_name}? This cannot be undone." } %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <p class="muted">No events have been posted yet.</p>
+  <% end %>
+</section>

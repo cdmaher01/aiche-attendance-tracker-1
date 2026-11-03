@@ -1,0 +1,93 @@
+{
+  "version": "3.13.6",
+  "examples": [
+    {
+      "id": "./spec/requests/us12_admin_privileges_spec.rb[1:1:1]",
+      "description": "grants admin status to the selected member",
+      "full_description": "US-12 Grant and revoke admin status AC-12.1: an existing officer with admin status can select a member and grant them admin privileges grants admin status to the selected member",
+      "status": "passed",
+      "file_path": "./spec/requests/us12_admin_privileges_spec.rb",
+      "line_number": 25,
+      "run_time": 0.278089833,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us12_admin_privileges_spec.rb[1:1:2]",
+      "description": "does not change a member who is already an admin",
+      "full_description": "US-12 Grant and revoke admin status AC-12.1: an existing officer with admin status can select a member and grant them admin privileges does not change a member who is already an admin",
+      "status": "passed",
+      "file_path": "./spec/requests/us12_admin_privileges_spec.rb",
+      "line_number": 37,
+      "run_time": 0.06133625,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us12_admin_privileges_spec.rb[1:2:1]",
+      "description": "shows other members' attendance after admin is granted",
+      "full_description": "US-12 Grant and revoke admin status AC-12.2: after receiving admin privileges, the member's login shows other members' attendance shows other members' attendance after admin is granted",
+      "status": "passed",
+      "file_path": "./spec/requests/us12_admin_privileges_spec.rb",
+      "line_number": 47,
+      "run_time": 0.102445958,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us12_admin_privileges_spec.rb[1:2:2]",
+      "description": "hides other members' attendance before admin is granted",
+      "full_description": "US-12 Grant and revoke admin status AC-12.2: after receiving admin privileges, the member's login shows other members' attendance hides other members' attendance before admin is granted",
+      "status": "passed",
+      "file_path": "./spec/requests/us12_admin_privileges_spec.rb",
+      "line_number": 59,
+      "run_time": 0.059361292,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us12_admin_privileges_spec.rb[1:3:1]",
+      "description": "hides other members' attendance after admin is revoked",
+      "full_description": "US-12 Grant and revoke admin status AC-12.3: after admin privileges are revoked, the member can no longer see other members' attendance hides other members' attendance after admin is revoked",
+      "status": "passed",
+      "file_path": "./spec/requests/us12_admin_privileges_spec.rb",
+      "line_number": 70,
+      "run_time": 0.056680417,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us12_admin_privileges_spec.rb[1:3:2]",
+      "description": "refuses to revoke your own admin status or a non-admin",
+      "full_description": "US-12 Grant and revoke admin status AC-12.3: after admin privileges are revoked, the member can no longer see other members' attendance refuses to revoke your own admin status or a non-admin",
+      "status": "passed",
+      "file_path": "./spec/requests/us12_admin_privileges_spec.rb",
+      "line_number": 83,
+      "run_time": 0.044800459,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us12_admin_privileges_spec.rb[1:4:1]",
+      "description": "lets any admin grant and revoke admin",
+      "full_description": "US-12 Grant and revoke admin status AC-12.4: only admins can grant or revoke admin privileges lets any admin grant and revoke admin",
+      "status": "passed",
+      "file_path": "./spec/requests/us12_admin_privileges_spec.rb",
+      "line_number": 98,
+      "run_time": 0.058729166,
+      "pending_message": null
+    },
+    {
+      "id": "./spec/requests/us12_admin_privileges_spec.rb[1:4:2]",
+      "description": "blocks an officer without admin status from granting admin",
+      "full_description": "US-12 Grant and revoke admin status AC-12.4: only admins can grant or revoke admin privileges blocks an officer without admin status from granting admin",
+      "status": "passed",
+      "file_path": "./spec/requests/us12_admin_privileges_spec.rb",
+      "line_number": 111,
+      "run_time": 0.079186042,
+      "pending_message": null
+    }
+  ],
+  "summary": {
+    "duration": 0.747037584,
+    "example_count": 8,
+    "failure_count": 0,
+    "pending_count": 0,
+    "errors_outside_of_examples_count": 0
+  },
+  "summary_line": "8 examples, 0 failures"
+}

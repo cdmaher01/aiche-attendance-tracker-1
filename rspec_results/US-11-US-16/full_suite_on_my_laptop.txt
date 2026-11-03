@@ -1,0 +1,414 @@
+﻿docker : /rails/spec/rails_helper.rb:4:in 'block in <top (required)>': [DEPRECATION] `SimpleCov.add_filter` is deprecated. Replace with `SimpleCov.skip` 
+(same arguments, same behavior). Example: `SimpleCov.skip "/spec/"`.
+At line:1 char:1
++ docker compose exec -T -e RAILS_ENV=test web bundle exec rspec --no-c ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (/rails/spec/rai...skip "/spec/"`.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+/rails/spec/rails_helper.rb:5:in 'block in <top (required)>': [DEPRECATION] `SimpleCov.add_filter` is deprecated. Replace with `SimpleCov.skip` (same 
+arguments, same behavior). Example: `SimpleCov.skip "app/jobs/application_job.rb"`.
+/rails/spec/rails_helper.rb:6:in 'block in <top (required)>': [DEPRECATION] `SimpleCov.add_filter` is deprecated. Replace with `SimpleCov.skip` (same 
+arguments, same behavior). Example: `SimpleCov.skip "app/mailers/application_mailer.rb"`.
+
+Admin::MembersHelper
+  add some examples to (or delete) /rails/spec/helpers/admin/members_helper_spec.rb (PENDING: Not yet implemented)
+
+Admin::RosterHelper
+  add some examples to (or delete) /rails/spec/helpers/admin/roster_helper_spec.rb (PENDING: Not yet implemented)
+
+Api::AttendanceHelper
+  add some examples to (or delete) /rails/spec/helpers/api/attendance_helper_spec.rb (PENDING: Not yet implemented)
+
+AttendancesHelper
+  add some examples to (or delete) /rails/spec/helpers/attendances_helper_spec.rb (PENDING: Not yet implemented)
+
+EventsHelper
+  add some examples to (or delete) /rails/spec/helpers/events_helper_spec.rb (PENDING: Not yet implemented)
+
+Core models
+  requires the fields mandated for members and events
+  enforces unique member email addresses
+  associates check-ins with members and events
+  requires a check-in timestamp
+  allows only one attendance per member and event
+  associates event officers with members and events
+  connects members, events, and check-ins to their lookup records
+
+Event
+  orders events newest added first
+  keeps a fixed order for events added at the same time
+
+Member
+  #admin?
+    is true for each admin role
+    is false for non-admin, misspelled, and missing roles
+  email normalization
+    stores emails lowercase and trimmed
+    treats differently-cased emails as duplicates
+  .find_for_google
+    finds the member for a registered email
+    matches emails case-insensitively
+    returns nil for an unregistered email
+    returns nil when Google sends no auth data or no email
+  #full_name
+    combines first and last name
+
+Seed data
+  creates the expected records and is idempotent
+
+Admin event management
+  creates an event with all six data items
+  rejects an event with a missing name
+  shows a newly created event on the main events page
+  does not show an invalid event on the main events page
+  allows an admin to submit event creation
+  rejects non-admin event creation
+  updates all six event data items
+  preserves an event when its update is invalid
+  shows updated event data on the main events page
+  shows original event data after a rejected update
+  allows an admin to submit an event update
+  rejects non-admin event updates
+  deletes an event
+  does not delete a nonexistent event
+  allows an admin to submit event deletion
+  rejects non-admin event deletion
+  renders a confirmation prompt for deletion
+  does not delete an event until the delete request is submitted
+
+Admin::Members
+  GET /new
+    T-16.1: allows an admin to access the new member form
+    T-16.1: redirects a non-admin away from the new member form
+  GET /edit
+    T-16.1: allows an admin to access a member edit form
+    T-16.1: redirects a non-admin away from a member edit form
+  POST /admin/members
+    creates a member and assigns the Member role
+    renders the new form when member data is invalid
+    rejects a non-admin creating a member
+  PATCH /admin/members/:id
+    updates permitted member attributes without changing the role
+    renders the edit form when member data is invalid
+    rejects a non-admin updating a member
+  DELETE /admin/members/:id
+    deletes a member
+    rejects a non-admin deleting a member
+
+Admin::Rosters
+  GET /admin/roster
+    returns http success
+    displays all members
+    filters by name
+    filters by major
+    filters by classification
+    filters by role
+
+Api::Attendance
+  POST /api/attendance
+    T-10.1: accepts a form submission and returns 200
+    T-10.2/10.3: creates an attendance record for an existing member
+    T-11.1/11.2: creates a new member profile when no match is found
+    T-11.3: new member profile is accurately reflected in the database
+    T-11.4: auto-created profiles are flagged for officer review
+    returns 404 for a nonexistent event
+    returns 401 for a missing API key
+    returns 401 for an incorrect API key
+/usr/local/bundle/gems/rspec-rails-8.0.4/lib/rspec/rails/matchers/have_http_status.rb:219: warning: Status code :unprocessable_entity is deprecated and 
+will be removed in a future version of Rack. Please use :unprocessable_content instead.
+    returns 422 for invalid member data
+
+Attendances
+  POST /events/:event_id/attendances
+    T-16.1: adds existing member to attendance
+    T-16.1: does not add duplicate attendance for same member and event
+    T-16.2: attendance immediately updates after being added
+    T-16.3/T-11.2: creates a new member profile when no match found
+  DELETE /attendances/:id
+    T-16.1: allows an admin to remove an attendee for an event
+    T-16.1: does not allow a non-admin to remove an attendee
+
+Events
+  GET /events/:id
+    returns http success
+    displays the event name
+    returns 404 for a nonexistent event
+    when admin is logged in
+      displays the attendance table (PENDING: Temporarily skipped with xcontext)
+    when not logged in
+      does not display the attendance table (PENDING: Temporarily skipped with xcontext)
+
+Pages
+  GET /home
+    returns http success
+
+Sessions
+  signs the member out
+  handles sign-out when nobody is signed in
+  redirects a signed-in member away from the login pages
+  does not allow sign-out with GET
+  clears the admin-portal flag when Google sign-in fails
+
+US-1 Events graphical interface
+  AC-1.1: application shows AIChE logo on Events page
+    shows the AIChE logo
+    requires login
+  AC-1.2: date/time, location, and description are clearly marked and seen first
+    shows date/time, location, and description first
+    shows a dash for missing fields
+  AC-1.3: able to show 20 events at a time
+    shows 20 events per page
+    handles invalid page numbers
+  AC-1.4: able to organize events by date, type, and officer in charge
+    sorts by event date
+    sorts by type
+    filters by type and by officer in charge
+    explains when no events match
+
+US-23 Administrator login
+  AC-23.1: from the homepage I can access the login portal
+    links to the shared login page from the homepage, with no separate admin login
+    tells administrators the shared login takes them to the admin dashboard
+    skips the login page for an admin who is already signed in
+  AC-23.2: I enter unique credentials and, as an admin, am redirected to an admin page
+    redirects a President to the admin dashboard
+    redirects an Admin-role member to the admin dashboard
+    sends an Officer to the member dashboard and blocks the admin dashboard
+    sends a regular member to the member dashboard and blocks the admin dashboard
+    rejects an unregistered Google account
+    requires login to view the admin dashboard
+  Direct /admin/login URL (no longer linked from the UI, still handled by SessionsController)
+    signs an admin in from the direct admin login URL
+    refuses a non-admin at the direct admin login URL without logging them in
+  AC-23.3: from the admin page I can manage events and add members/officers
+    shows the Manage events link and Add member / officer button (FAILED - 1)
+    disables the Add member / officer button until its feature exists (FAILED - 2)
+    shows admin navigation links
+
+US-2 Scrolling events table
+  AC-2.1: user can view all events without scrolling through an extremely long webpage
+    shows events in a scrolling table
+    never renders more than 20 rows
+  AC-2.2: events are sorted by date added, newest first
+    lists the newest event first
+    falls back to newest first for an unknown sort
+  AC-2.3: all events added by an officer are displayed accurately
+    shows every event across the pages
+    escapes HTML in event fields
+  AC-2.4: complete description of each event including Date & Time, Event, Location, and Description
+    shows the event's details
+    shows a long description in full
+
+US-4 Member login
+  AC-4.1: from the homepage I can access a login page and enter my credentials
+    links to the member login page from the homepage
+    shows a Google sign-in form on the login page
+    refuses to start Google sign-in with a GET request
+    rejects a Google account that is not a registered member
+    shows an error when Google sign-in is cancelled
+  AC-4.2: after logging in I'm redirected to my member page with my attendance and a list of events
+    redirects a member to their dashboard after Google sign-in
+    lists my attended events and upcoming events
+    logs in regardless of email capitalization
+    shows empty states when there is no attendance or upcoming events
+    requires login to view the member dashboard
+    rejects a session whose member record was deleted
+    lets a member sign in after switching from the admin portal to the member login
+  AC-4.3: my login has fewer privileges than an admin and cannot access other members' data
+    shows only my own attendance
+    ignores attempts to view another member's dashboard by id
+    blocks a member from the admin dashboard
+    hides the admin dashboard link from members
+
+members/edit.html.erb
+  add some examples to (or delete) /rails/spec/views/admin/members/edit.html.erb_spec.rb (PENDING: Not yet implemented)
+
+members/new.html.erb
+  add some examples to (or delete) /rails/spec/views/admin/members/new.html.erb_spec.rb (PENDING: Not yet implemented)
+
+admin/roster/index
+  displays the roster heading
+  displays member names
+  displays member emails
+  displays member roles
+  displays member majors
+  displays member classifications
+  renders a filter form
+
+attendance/create.html.erb
+  add some examples to (or delete) /rails/spec/views/api/attendance/create.html.erb_spec.rb (PENDING: Not yet implemented)
+
+attendances/create.html.erb
+  add some examples to (or delete) /rails/spec/views/attendances/create.html.erb_spec.rb (PENDING: Not yet implemented)
+
+attendances/destroy.html.erb
+  add some examples to (or delete) /rails/spec/views/attendances/destroy.html.erb_spec.rb (PENDING: Not yet implemented)
+
+events/index.html.erb
+  add some examples to (or delete) /rails/spec/views/events/index.html.erb_spec.rb (PENDING: Not yet implemented)
+
+events/show
+  T-20.1: displays the event name
+  T-20.1: displays the date and time label
+  T-20.1: displays the location
+  T-20.1: displays the event type
+  T-20.1: displays the description
+  when current_member is an admin
+    T-20.1: displays the attendance table
+    T-20.1: displays attendance count
+    T-16.1: displays remove button for each attendee
+    T-16.1: displays add attendee form
+  when current_member is not an admin
+    does not display attendance or attendee controls
+
+Pending: (Failures listed here are expected and do not affect your suite's status)
+
+  1) Admin::MembersHelper add some examples to (or delete) /rails/spec/helpers/admin/members_helper_spec.rb
+     # Not yet implemented
+     # ./spec/helpers/admin/members_helper_spec.rb:14
+
+  2) Admin::RosterHelper add some examples to (or delete) /rails/spec/helpers/admin/roster_helper_spec.rb
+     # Not yet implemented
+     # ./spec/helpers/admin/roster_helper_spec.rb:14
+
+  3) Api::AttendanceHelper add some examples to (or delete) /rails/spec/helpers/api/attendance_helper_spec.rb
+     # Not yet implemented
+     # ./spec/helpers/api/attendance_helper_spec.rb:14
+
+  4) AttendancesHelper add some examples to (or delete) /rails/spec/helpers/attendances_helper_spec.rb
+     # Not yet implemented
+     # ./spec/helpers/attendances_helper_spec.rb:14
+
+  5) EventsHelper add some examples to (or delete) /rails/spec/helpers/events_helper_spec.rb
+     # Not yet implemented
+     # ./spec/helpers/events_helper_spec.rb:14
+
+  6) Events GET /events/:id when admin is logged in displays the attendance table
+     # Temporarily skipped with xcontext
+     # ./spec/requests/events_spec.rb:30
+
+  7) Events GET /events/:id when not logged in does not display the attendance table
+     # Temporarily skipped with xcontext
+     # ./spec/requests/events_spec.rb:39
+
+  8) members/edit.html.erb add some examples to (or delete) /rails/spec/views/admin/members/edit.html.erb_spec.rb
+     # Not yet implemented
+     # ./spec/views/admin/members/edit.html.erb_spec.rb:4
+
+  9) members/new.html.erb add some examples to (or delete) /rails/spec/views/admin/members/new.html.erb_spec.rb
+     # Not yet implemented
+     # ./spec/views/admin/members/new.html.erb_spec.rb:4
+
+  10) attendance/create.html.erb add some examples to (or delete) /rails/spec/views/api/attendance/create.html.erb_spec.rb
+     # Not yet implemented
+     # ./spec/views/api/attendance/create.html.erb_spec.rb:4
+
+  11) attendances/create.html.erb add some examples to (or delete) /rails/spec/views/attendances/create.html.erb_spec.rb
+     # Not yet implemented
+     # ./spec/views/attendances/create.html.erb_spec.rb:4
+
+  12) attendances/destroy.html.erb add some examples to (or delete) /rails/spec/views/attendances/destroy.html.erb_spec.rb
+     # Not yet implemented
+     # ./spec/views/attendances/destroy.html.erb_spec.rb:4
+
+  13) events/index.html.erb add some examples to (or delete) /rails/spec/views/events/index.html.erb_spec.rb
+     # Not yet implemented
+     # ./spec/views/events/index.html.erb_spec.rb:4
+
+Failures:
+
+  1) US-23 Administrator login AC-23.3: from the admin page I can manage events and add members/officers shows the Manage events link and Add member / officer button
+     Failure/Error: expect(response.body).to include(%(href="#{admin_events_path}"), "Manage events", "Add member / officer")
+       expected "<!DOCTYPE html>\n<html>\n  <head>\n    <title>Admin Dashboard</title>\n    <meta name=\"viewport\" c...officer management is coming in a future sprint.</p>\n</section>\n    </main>\n  </body>\n</html>\n" to include "Add member / officer"
+     # ./spec/requests/us23_admin_login_spec.rb:129:in 'block (3 levels) in <top (required)>'
+
+  2) US-23 Administrator login AC-23.3: from the admin page I can manage events and add members/officers disables the Add member / officer button until its feature exists
+     Failure/Error: expect(response.body).to match(%r{<button[^>]*disabled[^>]*>Add member / officer</button>})
+
+       expected "<!DOCTYPE html>\n<html>\n  <head>\n    <title>Admin Dashboard</title>\n    <meta name=\"viewport\" c...officer management is coming in a future sprint.</p>\n</section>\n    </main>\n  </body>\n</html>\n" to match /<button[^>]*disabled[^>]*>Add member \/ officer<\/button>/
+       Diff:
+       @@ -1 +1,69 @@
+       -/<button[^>]*disabled[^>]*>Add member \/ officer<\/button>/
+       +<!DOCTYPE html>
+       +<html>
+       +  <head>
+       +    <title>Admin Dashboard</title>
+       +    <meta name="viewport" content="width=device-width,initial-scale=1">
+       +    <meta name="apple-mobile-web-app-capable" content="yes">
+       +    <meta name="mobile-web-app-capable" content="yes">
+       +    
+       +    
+       +
+       +    
+       +
+       +
+       +    <link rel="icon" href="/icon.png" type="image/png">
+       +    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+       +    <link rel="apple-touch-icon" href="/icon.png">
+       +
+       +    <link rel="stylesheet" href="/assets/application-0a4ce035.css" data-turbo-track="reload" />
+       +    <script type="importmap" data-turbo-track="reload">{
+       +  "imports": {
+       +    "application": "/assets/application-bfcdf840.js",
+       +    "@hotwired/turbo-rails": "/assets/turbo.min-9fd88cd5.js",
+       +    "@hotwired/stimulus": "/assets/stimulus.min-4b1e420e.js",
+       +    "@hotwired/stimulus-loading": "/assets/stimulus-loading-1fc53fe7.js",
+       +    "controllers/application": "/assets/controllers/application-3affb389.js",
+       +    "controllers/hello_controller": "/assets/controllers/hello_controller-708796bd.js",
+       +    "controllers": "/assets/controllers/index-ee64e1f1.js"
+       +  }
+       +}</script>
+       +<link rel="modulepreload" href="/assets/application-bfcdf840.js">
+       +<link rel="modulepreload" href="/assets/turbo.min-9fd88cd5.js">
+       +<link rel="modulepreload" href="/assets/stimulus.min-4b1e420e.js">
+       +<link rel="modulepreload" href="/assets/stimulus-loading-1fc53fe7.js">
+       +<link rel="modulepreload" href="/assets/controllers/application-3affb389.js">
+       +<link rel="modulepreload" href="/assets/controllers/hello_controller-708796bd.js">
+       +<link rel="modulepreload" href="/assets/controllers/index-ee64e1f1.js">
+       +<script type="module">import "application"</script>
+       +  </head>
+       +
+       +  <body>
+       +    <header class="site-header">
+       +  <a class="site-header__brand" href="/">AIChE Attendance</a>
+       +  <nav class="site-header__nav" aria-label="Account">
+       +      <span class="muted">Signed in as jordan@example.com</span>
+       +      <a href="/dashboard">My attendance</a>
+       +      <a href="/events">Events</a>
+       +        <a href="/admin/dashboard">Admin dashboard</a>
+       +      <form class="button_to" method="post" action="/logout"><input type="hidden" name="_method" value="delete" autocomplete="off" /><button class="button button--small" type="submit">Sign out</button></form>
+       +  </nav>
+       +</header>
+       +    <main class="container">
+       +        <div class="flash flash--notice" role="status">
+       +    Welcome, Jordan!
+       +  </div>
+       +
+       +      
+       +<h1>Admin dashboard</h1>
+       +
+       +<section class="card">
+       +  <h2>Manage chapter</h2>
+       +  <div class="actions">
+       +    <a class="button" href="/admin/events">Manage events</a>
+       +    <a class="button" href="/admin/roster">Manage members</a>
+       +  </div>
+       +  <p id="coming-soon" class="muted">Member and officer management is coming in a future sprint.</p>
+       +</section>
+       +    </main>
+       +  </body>
+       +</html>
+     # ./spec/requests/us23_admin_login_spec.rb:136:in 'block (3 levels) in <top (required)>'
+
+Finished in 10.2 seconds (files took 14.77 seconds to load)
+157 examples, 2 failures, 13 pending
+
+Failed examples:
+
+rspec ./spec/requests/us23_admin_login_spec.rb:125 # US-23 Administrator login AC-23.3: from the admin page I can manage events and add members/officers shows the Manage events link and Add member / officer button
+rspec ./spec/requests/us23_admin_login_spec.rb:133 # US-23 Administrator login AC-23.3: from the admin page I can manage events and add members/officers disables the Add member / officer button until its feature exists
+
+Coverage report generated for RSpec to coverage/index.html
+Line coverage: 271 / 273 (99.26%)
+Stopped processing SimpleCov as a previous error not related to SimpleCov has been detected

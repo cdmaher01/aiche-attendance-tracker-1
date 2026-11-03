@@ -1,0 +1,472 @@
+Inspecting 75 files
+C....C.RCRCR..R.C..........C.............CCC..C......CCC.CCCCC........C....
+
+Offenses:
+
+Gemfile:25:101: C: Layout/LineLength: Line is too long. [111/100]
+# Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
+                                                                                                    ^^^^^^^^^^^
+Gemfile:45:101: C: Layout/LineLength: Line is too long. [111/100]
+# Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
+                                                                                                    ^^^^^^^^^^^
+app/controllers/admin/events_controller.rb:53:101: C: Layout/LineLength: Line is too long. [118/100]
+                 params.require(:event).permit(:event_name, :event_time, :event_location, :event_info, :event_type_id,
+                                                                                                    ^^^^^^^^^^^^^^^^^^
+app/controllers/admin/privileges_controller.rb:29:11: R: Metrics/MethodLength: Method has too many lines. [11/10]
+          def revoke ...
+          ^^^^^^^^^^
+app/controllers/admin/roster_controller.rb:33:101: C: Layout/LineLength: Line is too long. [101/100]
+            # Read-only filter values; anything that isn't a plain string (e.g. name[]=x) is ignored.
+                                                                                                    ^
+app/controllers/api/attendance_controller.rb:5:6: R: Metrics/MethodLength: Method has too many lines. [22/10]
+     def create ...
+     ^^^^^^^^^^
+app/controllers/application_controller.rb:3:101: C: Layout/LineLength: Line is too long. [112/100]
+  # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
+                                                                                                    ^^^^^^^^^^^^
+app/controllers/attendances_controller.rb:4:6: R: Metrics/MethodLength: Method has too many lines. [25/10]
+     def create ...
+     ^^^^^^^^^^
+app/controllers/events_controller.rb:10:6: R: Metrics/MethodLength: Method has too many lines. [27/10]
+     def index ...
+     ^^^^^^^^^
+app/controllers/sessions_controller.rb:18:6: R: Metrics/MethodLength: Method has too many lines. [12/10]
+     def create ...
+     ^^^^^^^^^^
+app/controllers/sessions_controller.rb:24:101: C: Layout/LineLength: Line is too long. [118/100]
+                           alert: "That Google account isn't registered with AIChE. Ask an officer to add your email."
+                                                                                                    ^^^^^^^^^^^^^^^^^^
+app/controllers/sessions_controller.rb:27:101: C: Layout/LineLength: Line is too long. [120/100]
+                           alert: "That account doesn't have administrator access. Please use the member login instead."
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^
+app/models/attendance.rb:15:101: C: Layout/LineLength: Line is too long. [105/100]
+          self.role_at_check_in = value.is_a?(String) ? Role.find_or_create_by!(role_name: value) : value
+                                                                                                    ^^^^^
+spec/models/core_models_spec.rb:12:101: C: Layout/LineLength: Line is too long. [123/100]
+     # T-database_setup-1: Empty member and event records should fail validation because their required fields are missing.
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^
+spec/models/core_models_spec.rb:18:101: C: Layout/LineLength: Line is too long. [122/100]
+     # T-database_setup-2: A second member using an existing email should be invalid and report an email uniqueness error.
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^
+spec/models/core_models_spec.rb:28:101: C: Layout/LineLength: Line is too long. [119/100]
+     # T-database_setup-3: A saved check-in should persist and be reachable through both member and event associations.
+                                                                                                    ^^^^^^^^^^^^^^^^^^^
+spec/models/core_models_spec.rb:46:101: C: Layout/LineLength: Line is too long. [127/100]
+     # T-database_setup-5: A duplicate check-in for the same member and event should be invalid with a member uniqueness error.
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/models/core_models_spec.rb:57:101: C: Layout/LineLength: Line is too long. [137/100]
+     # T-database_setup-6: An officer assignment should make the event reachable from the member and the member reachable from the event.
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/models/event_spec.rb:6:101: C: Layout/LineLength: Line is too long. [101/100]
+          Event.create!(event_name: name, event_time: 1.week.from_now, event_type: "General Meeting",
+                                                                                                    ^
+spec/models/event_spec.rb:18:101: C: Layout/LineLength: Line is too long. [104/100]
+     # T-EVT-2 (rainy): Events added at the exact same time still have a fixed order (last saved first).
+                                                                                                    ^^^^
+spec/models/member_auth_spec.rb:12:101: C: Layout/LineLength: Line is too long. [110/100]
+          # T-MEM-2 (rainy): Officer, Member, wrong-case, blank, and missing roles never get admin privileges.
+                                                                                                    ^^^^^^^^^^
+spec/models/member_auth_spec.rb:20:101: C: Layout/LineLength: Line is too long. [102/100]
+          # T-MEM-3 (sunny): Emails are saved trimmed and lowercase so they match what Google returns.
+                                                                                                    ^^
+spec/models/member_auth_spec.rb:57:101: C: Layout/LineLength: Line is too long. [106/100]
+          # T-MEM-8 (rainy): Missing auth data or a missing email returns nil instead of raising an error.
+                                                                                                    ^^^^^^
+spec/requests/admin/events_spec.rb:13:101: C: Layout/LineLength: Line is too long. [104/100]
+          Event.create!(event_name: "Existing Event", event_time: Time.zone.local(2026, 10, 15, 17, 30),
+                                                                                                    ^^^^
+spec/requests/admin/events_spec.rb:14:101: C: Layout/LineLength: Line is too long. [111/100]
+                        event_location: "ZACH 102", event_info: "Original description", event_type: event_type,
+                                                                                                    ^^^^^^^^^^^
+spec/requests/admin/events_spec.rb:19:101: C: Layout/LineLength: Line is too long. [108/100]
+          { event_name: "Resume Workshop", event_time: "2026-11-05T18:30", event_location: "Rudder Theatre",
+                                                                                                    ^^^^^^^^
+spec/requests/admin/events_spec.rb:20:101: C: Layout/LineLength: Line is too long. [105/100]
+            event_info: "Bring your resume.", event_type_id: event_type.id, officer_ids: [ officer.id ] }
+                                                                                                    ^^^^^
+spec/requests/admin/events_spec.rb:32:101: C: Layout/LineLength: Line is too long. [118/100]
+                                                   event_location: "Rudder Theatre", event_info: "Bring your resume.",
+                                                                                                    ^^^^^^^^^^^^^^^^^^
+spec/requests/admin/events_spec.rb:96:101: C: Layout/LineLength: Line is too long. [130/100]
+          expect(event.reload).to have_attributes(event_name: "Updated Workshop", event_time: Time.zone.parse("2026-11-05 18:30"),
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/admin/events_spec.rb:97:101: C: Layout/LineLength: Line is too long. [118/100]
+                                                   event_location: "Rudder Theatre", event_info: "Bring your resume.",
+                                                                                                    ^^^^^^^^^^^^^^^^^^
+spec/requests/admin/events_spec.rb:109:101: C: Layout/LineLength: Line is too long. [130/100]
+          expect(event.reload).to have_attributes(event_name: "Existing Event", event_time: Time.zone.local(2026, 10, 15, 17, 30),
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/admin/events_spec.rb:110:101: C: Layout/LineLength: Line is too long. [114/100]
+                                                   event_location: "ZACH 102", event_info: "Original description",
+                                                                                                    ^^^^^^^^^^^^^^
+spec/requests/sessions_spec.rb:25:101: C: Layout/LineLength: Line is too long. [133/100]
+     # T-SESS-3 (rainy): A signed-in member who opens either login page again is sent to their dashboard instead of logging in twice.
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/sessions_spec.rb:35:101: C: Layout/LineLength: Line is too long. [108/100]
+     # T-SESS-4 (rainy): Sign-out is not available via GET, so a link on another site can't sign a user out.
+                                                                                                    ^^^^^^^^
+spec/requests/sessions_spec.rb:42:101: C: Layout/LineLength: Line is too long. [123/100]
+     # T-SESS-5 (rainy): A cancelled sign-in at the admin portal doesn't carry the admin-portal flag into the next attempt.
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us12_admin_privileges_spec.rb:27:101: C: Layout/LineLength: Line is too long. [101/100]
+          Attendance.create!(member: other_member, event: event, role_at_check_in: other_member.role,
+                                                                                                    ^
+spec/requests/us12_admin_privileges_spec.rb:31:101: C: Layout/LineLength: Line is too long. [117/100]
+     describe "AC-12.1: an existing officer with admin status can select a member and grant them admin privileges" do
+                                                                                                    ^^^^^^^^^^^^^^^^^
+spec/requests/us12_admin_privileges_spec.rb:34:101: C: Layout/LineLength: Line is too long. [107/100]
+          # T-US12-1-1 (sunny): An admin selects an officer from the privileges page and grants them admin.
+                                                                                                    ^^^^^^^
+spec/requests/us12_admin_privileges_spec.rb:56:101: C: Layout/LineLength: Line is too long. [112/100]
+     describe "AC-12.2: after receiving admin privileges, the member's login shows other members' attendance" do
+                                                                                                    ^^^^^^^^^^^^
+spec/requests/us12_admin_privileges_spec.rb:57:101: C: Layout/LineLength: Line is too long. [126/100]
+          # T-US12-2-1 (sunny): After the grant, the member logs in to the admin dashboard and sees other members' attendance.
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us12_admin_privileges_spec.rb:69:101: C: Layout/LineLength: Line is too long. [103/100]
+          # T-US12-2-2 (rainy): Before the grant, the same member cannot see other members' attendance.
+                                                                                                    ^^^
+spec/requests/us12_admin_privileges_spec.rb:79:101: C: Layout/LineLength: Line is too long. [118/100]
+     describe "AC-12.3: after admin privileges are revoked, the member can no longer see other members' attendance" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^
+spec/requests/us12_admin_privileges_spec.rb:80:101: C: Layout/LineLength: Line is too long. [123/100]
+          # T-US12-3-1 (sunny): After the revoke, the former admin's login hides other members' attendance and admin pages.
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us12_admin_privileges_spec.rb:93:101: C: Layout/LineLength: Line is too long. [111/100]
+          # T-US12-3-2 (rainy): An admin can't revoke their own admin status, and a non-admin can't be revoked.
+                                                                                                    ^^^^^^^^^^^
+spec/requests/us12_admin_privileges_spec.rb:108:101: C: Layout/LineLength: Line is too long. [101/100]
+          # T-US12-4-1 (sunny): Any admin, not just the President, can grant and revoke admin status.
+                                                                                                    ^
+spec/requests/us13_admin_roster_spec.rb:35:101: C: Layout/LineLength: Line is too long. [105/100]
+          Member.create!(first_name: first, last_name: last, email: "#{first}.#{last}@tamu.edu".downcase,
+                                                                                                    ^^^^^
+spec/requests/us13_admin_roster_spec.rb:55:80: C: Naming/BlockParameterName: Block parameter must be at least 2 characters long.
+     def option_texts(name) = html.css("select[name='#{name}'] option").map { |o| o.text.strip }
+                                                                               ^
+spec/requests/us13_admin_roster_spec.rb:67:36: C: Naming/BlockParameterName: Block parameter must be at least 2 characters long.
+          row = table_rows.find { |r| r.at_css("td").text.strip == last_name }
+                                   ^
+spec/requests/us13_admin_roster_spec.rb:78:101: C: Layout/LineLength: Line is too long. [113/100]
+                    expect(html.at_css("a[href='#{admin_roster_index_path}']")&.text).to include("Member roster")
+                                                                                                    ^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:81:101: C: Layout/LineLength: Line is too long. [115/100]
+               it "T-US13-2 (sunny): The roster shows a member/officer table with a sort button on every column" do
+                                                                                                    ^^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:91:101: C: Layout/LineLength: Line is too long. [106/100]
+               it "T-US13-3 (sunny): All members and officers are listed, and the member count matches" do
+                                                                                                    ^^^^^^
+spec/requests/us13_admin_roster_spec.rb:98:101: C: Layout/LineLength: Line is too long. [113/100]
+               it "T-US13-4 (sunny): Each row shows the member's name, email, role, major, and classification" do
+                                                                                                    ^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:101:101: C: Layout/LineLength: Line is too long. [103/100]
+                    expect(row_cells("Patel").first(6)).to eq([ "Patel", "Maya", "maya.patel@tamu.edu",
+                                                                                                    ^^^
+spec/requests/us13_admin_roster_spec.rb:105:101: C: Layout/LineLength: Line is too long. [116/100]
+               it "T-US13-5 (rainy): A missing major or classification is shown as \"—\" instead of a blank cell" do
+                                                                                                    ^^^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:108:101: C: Layout/LineLength: Line is too long. [104/100]
+                    expect(row_cells("Brooks").first(6)).to eq([ "Brooks", "Zoe", "zoe.brooks@tamu.edu",
+                                                                                                    ^^^^
+spec/requests/us13_admin_roster_spec.rb:112:101: C: Layout/LineLength: Line is too long. [112/100]
+               it "T-US13-6 (rainy): With only the admin in the system, the table still renders with one row" do
+                                                                                                    ^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:133:101: C: Layout/LineLength: Line is too long. [110/100]
+                    expect(html.at_css("form#roster-filters input[type='search'][name='name']")).not_to be_nil
+                                                                                                    ^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:171:101: C: Layout/LineLength: Line is too long. [112/100]
+               it "T-US13-16 (rainy): A search with no matches shows an empty-state message and a count of 0" do
+                                                                                                    ^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:193:101: C: Layout/LineLength: Line is too long. [119/100]
+               it "T-US13-19 (rainy): A SQL-injection search returns no rows and leaves the members table unchanged" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:201:101: C: Layout/LineLength: Line is too long. [115/100]
+               it "T-US13-20 (rainy): A malformed (array) search parameter is ignored and all members are shown" do
+                                                                                                    ^^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:210:101: C: Layout/LineLength: Line is too long. [130/100]
+               it "T-US13-21 (sunny): The classification dropdown lists \"All classifications\" plus Freshman through Graduate" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:217:101: C: Layout/LineLength: Line is too long. [103/100]
+               it "T-US13-22 (sunny): Filtering by one classification returns only matching members" do
+                                                                                                    ^^^
+spec/requests/us13_admin_roster_spec.rb:222:101: C: Layout/LineLength: Line is too long. [101/100]
+               it "T-US13-23 (sunny): Filtering by Senior returns every senior, officers included" do
+                                                                                                    ^
+spec/requests/us13_admin_roster_spec.rb:237:101: C: Layout/LineLength: Line is too long. [111/100]
+               it "T-US13-26 (rainy): A blank classification shows all members, including unclassified ones" do
+                                                                                                    ^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:242:101: C: Layout/LineLength: Line is too long. [124/100]
+               it "T-US13-27 (rainy): An unknown classification in the URL returns HTTP 200 with the empty-state message" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:256:101: C: Layout/LineLength: Line is too long. [114/100]
+               it "T-US13-29 (sunny): The role dropdown lists roles in order Member, Admin, Officer, President" do
+                                                                                                    ^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:262:101: C: Layout/LineLength: Line is too long. [104/100]
+               it "T-US13-30 (sunny): The major dropdown lists the 4-letter major codes on file, A→Z" do
+                                                                                                    ^^^^
+spec/requests/us13_admin_roster_spec.rb:273:101: C: Layout/LineLength: Line is too long. [101/100]
+               it "T-US13-32 (sunny): Filtering by Admin returns only members with the Admin role" do
+                                                                                                    ^
+spec/requests/us13_admin_roster_spec.rb:288:101: C: Layout/LineLength: Line is too long. [116/100]
+               it "T-US13-35 (sunny): The member count updates with the filter, and \"Clear\" resets all filters" do
+                                                                                                    ^^^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:306:101: C: Layout/LineLength: Line is too long. [112/100]
+               it "T-US13-38 (rainy): An unknown role or major returns HTTP 200 with the empty-state message" do
+                                                                                                    ^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:316:101: C: Layout/LineLength: Line is too long. [105/100]
+               it "T-US13-39 (rainy): Filters that match no one together show the empty-state message" do
+                                                                                                    ^^^^^
+spec/requests/us13_admin_roster_spec.rb:348:101: C: Layout/LineLength: Line is too long. [101/100]
+               it "T-US13-44 (sunny): Sorting by role orders Member → Admin → Officer → President" do
+                                                                                                    ^
+spec/requests/us13_admin_roster_spec.rb:354:101: C: Layout/LineLength: Line is too long. [112/100]
+               it "T-US13-45 (sunny): Sorting by role descending orders President → Officer → Admin → Member" do
+                                                                                                    ^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:360:101: C: Layout/LineLength: Line is too long. [124/100]
+               it "T-US13-46 (sunny): Sorting by classification orders Freshman → Sophomore → Junior → Senior → Graduate" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:366:101: C: Layout/LineLength: Line is too long. [124/100]
+               it "T-US13-47 (sunny): Sorting by classification descending orders Graduate → Freshman, blanks still last" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:378:101: C: Layout/LineLength: Line is too long. [105/100]
+               it "T-US13-49 (sunny): Sorting by major descending orders codes Z→A, blanks still last" do
+                                                                                                    ^^^^^
+spec/requests/us13_admin_roster_spec.rb:384:101: C: Layout/LineLength: Line is too long. [115/100]
+               it "T-US13-50 (sunny): A sort button flips direction when clicked again and keeps active filters" do
+                                                                                                    ^^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:386:101: C: Layout/LineLength: Line is too long. [105/100]
+                    expect(sort_link("last_name")["href"]).to include("sort=last_name", "direction=desc",
+                                                                                                    ^^^^^
+spec/requests/us13_admin_roster_spec.rb:407:101: C: Layout/LineLength: Line is too long. [108/100]
+               it "T-US13-53 (rainy): An invalid sort column falls back to the default sort by last name" do
+                                                                                                    ^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:414:101: C: Layout/LineLength: Line is too long. [116/100]
+               it "T-US13-54 (rainy): SQL injected into the sort parameter is ignored and the table is unchanged" do
+                                                                                                    ^^^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:427:101: C: Layout/LineLength: Line is too long. [110/100]
+               it "T-US13-56 (rainy): A member with a role outside the standard list sorts after President" do
+                                                                                                    ^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:435:101: C: Layout/LineLength: Line is too long. [104/100]
+               it "T-US13-57 (sunny): A 4-letter major code matches the major format and is accepted" do
+                                                                                                    ^^^^
+spec/requests/us13_admin_roster_spec.rb:437:101: C: Layout/LineLength: Line is too long. [108/100]
+                    expect(Member.new(first_name: "A", last_name: "B", email: "ab@tamu.edu", role: "Member",
+                                                                                                    ^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:441:101: C: Layout/LineLength: Line is too long. [108/100]
+               it "T-US13-58 (sunny): A major is saved in capitals, ignoring case and surrounding spaces" do
+                                                                                                    ^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:447:101: C: Layout/LineLength: Line is too long. [110/100]
+                    member = Member.new(first_name: "A", last_name: "B", email: "ab@tamu.edu", role: "Member",
+                                                                                                    ^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:454:101: C: Layout/LineLength: Line is too long. [122/100]
+               it "T-US13-60 (rainy): A major shorter or longer than 4 letters, or with digits or symbols, is rejected" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:488:101: C: Layout/LineLength: Line is too long. [105/100]
+               it "T-US13-63 (sunny): Each member's name in the roster links to their attendance page" do
+                                                                                                    ^^^^^
+spec/requests/us13_admin_roster_spec.rb:490:48: C: Naming/BlockParameterName: Block parameter must be at least 2 characters long.
+                    links = table_rows.find { |r|
+                                               ^
+spec/requests/us13_admin_roster_spec.rb:491:69: C: Naming/BlockParameterName: Block parameter must be at least 2 characters long.
+             r.at_css("td").text.strip == "Patel" }.css("a").map { |a| a["href"] }
+                                                                    ^
+spec/requests/us13_admin_roster_spec.rb:496:101: C: Layout/LineLength: Line is too long. [118/100]
+               it "T-US13-64 (sunny): The attendance page shows the member's details and number of events attended" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:506:101: C: Layout/LineLength: Line is too long. [149/100]
+               it "T-US13-65 (sunny): The attendance page lists each event attended, newest first, with date, role at check-in, and check-in time" do
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:512:101: C: Layout/LineLength: Line is too long. [102/100]
+                    expect(cells).to eq([ "Resume Workshop", "Thu, Sep 24, 2026 · 5:30 PM", "Officer",
+                                                                                                    ^^
+spec/requests/us13_admin_roster_spec.rb:516:101: C: Layout/LineLength: Line is too long. [102/100]
+               it "T-US13-66 (sunny): Each event on the attendance page links to that event's page" do
+                                                                                                    ^^
+spec/requests/us13_admin_roster_spec.rb:519:101: C: Layout/LineLength: Line is too long. [130/100]
+                    expect(html.at_css("table.attendance-table a[href='#{event_path(workshop)}']")&.text).to eq("Resume Workshop")
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:528:101: C: Layout/LineLength: Line is too long. [114/100]
+               it "T-US13-68 (rainy): A member with no attendance sees an empty-state message and a count of 0" do
+                                                                                                    ^^^^^^^^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:543:101: C: Layout/LineLength: Line is too long. [107/100]
+               it "T-US13-70 (rainy): The role at check-in is kept even after the member's role changes" do
+                                                                                                    ^^^^^^^
+spec/requests/us13_admin_roster_spec.rb:576:101: C: Layout/LineLength: Line is too long. [103/100]
+          it "T-US13-74 (rainy): An officer without admin status is redirected away from the roster" do
+                                                                                                    ^^^
+spec/requests/us1_events_gui_spec.rb:9:101: C: Layout/LineLength: Line is too long. [101/100]
+          Event.create!(event_name: name, event_time: 1.week.from_now, event_type: "General Meeting",
+                                                                                                    ^
+spec/requests/us1_events_gui_spec.rb:34:101: C: Layout/LineLength: Line is too long. [118/100]
+          # T-US1-3 (sunny): Date & Time, Location, and Description are the first columns and show the event's values.
+                                                                                                    ^^^^^^^^^^^^^^^^^^
+spec/requests/us1_events_gui_spec.rb:37:101: C: Layout/LineLength: Line is too long. [109/100]
+                                               event_location: "ZACH 102", event_info: "Peer resume review.")
+                                                                                                    ^^^^^^^^^
+spec/requests/us1_events_gui_spec.rb:45:101: C: Layout/LineLength: Line is too long. [108/100]
+          # T-US1-4 (rainy): An event with no location or description shows a dash instead of an empty cell.
+                                                                                                    ^^^^^^^^
+spec/requests/us1_events_gui_spec.rb:56:28: C: Naming/BlockParameterName: Block parameter must be at least 2 characters long.
+               25.times { |i| create_event("Event #{i}") }
+                           ^
+spec/requests/us1_events_gui_spec.rb:98:101: C: Layout/LineLength: Line is too long. [109/100]
+               expect(response.body.index("Resume Workshop")).to be < response.body.index("Networking Night")
+                                                                                                    ^^^^^^^^^
+spec/requests/us1_events_gui_spec.rb:105:101: C: Layout/LineLength: Line is too long. [109/100]
+               expect(response.body.index("Networking Night")).to be < response.body.index("Resume Workshop")
+                                                                                                    ^^^^^^^^^
+spec/requests/us23_admin_login_spec.rb:7:101: C: Layout/LineLength: Line is too long. [101/100]
+# admin roles (Member::ADMIN_ROLES) to the admin dashboard and everyone else to the member dashboard.
+                                                                                                    ^
+spec/requests/us23_admin_login_spec.rb:15:101: C: Layout/LineLength: Line is too long. [137/100]
+          # T-US23-1 (sunny): The homepage has a single login button shared by members and administrators (no separate admin login link).
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us23_admin_login_spec.rb:23:101: C: Layout/LineLength: Line is too long. [134/100]
+          # T-US23-2 (sunny): The shared login page offers Google sign-in and tells administrators they'll be taken to the admin view.
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us23_admin_login_spec.rb:32:101: C: Layout/LineLength: Line is too long. [127/100]
+          # T-US23-3 (rainy): An admin who is already signed in and opens the login page again goes straight to the admin page.
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us23_admin_login_spec.rb:41:101: C: Layout/LineLength: Line is too long. [103/100]
+     describe "AC-23.2: I enter unique credentials and, as an admin, am redirected to an admin page" do
+                                                                                                    ^^^
+spec/requests/us23_admin_login_spec.rb:42:101: C: Layout/LineLength: Line is too long. [110/100]
+          # T-US23-4 (sunny): A President who signs in on the login page is redirected to the admin dashboard.
+                                                                                                    ^^^^^^^^^^
+spec/requests/us23_admin_login_spec.rb:53:101: C: Layout/LineLength: Line is too long. [110/100]
+          # T-US23-5 (sunny): Every role in Member::ADMIN_ROLES (e.g. "Admin") is sent to the admin dashboard.
+                                                                                                    ^^^^^^^^^^
+spec/requests/us23_admin_login_spec.rb:63:101: C: Layout/LineLength: Line is too long. [111/100]
+          # T-US23-6 (rainy): An Officer who signs in gets the member view and cannot open the admin dashboard.
+                                                                                                    ^^^^^^^^^^^
+spec/requests/us23_admin_login_spec.rb:74:101: C: Layout/LineLength: Line is too long. [117/100]
+          # T-US23-7 (rainy): A regular Member who signs in gets the member view and cannot open the admin dashboard.
+                                                                                                    ^^^^^^^^^^^^^^^^^
+spec/requests/us23_admin_login_spec.rb:95:101: C: Layout/LineLength: Line is too long. [102/100]
+          # T-US23-9 (rainy): A signed-out visitor who opens the admin page directly is sent to login.
+                                                                                                    ^^
+spec/requests/us23_admin_login_spec.rb:103:101: C: Layout/LineLength: Line is too long. [110/100]
+     describe "Direct /admin/login URL (no longer linked from the UI, still handled by SessionsController)" do
+                                                                                                    ^^^^^^^^^^
+spec/requests/us23_admin_login_spec.rb:104:101: C: Layout/LineLength: Line is too long. [120/100]
+          # T-US23-10 (sunny): An admin who opens /admin/login directly can still sign in and reach the admin dashboard.
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^
+spec/requests/us23_admin_login_spec.rb:112:101: C: Layout/LineLength: Line is too long. [127/100]
+          # T-US23-11 (rainy): A non-admin who opens /admin/login directly is refused, sent to the homepage, and NOT logged in.
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us23_admin_login_spec.rb:118:101: C: Layout/LineLength: Line is too long. [130/100]
+               expect(flash[:alert]).to eq("That account doesn't have administrator access. Please use the member login instead.")
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us23_admin_login_spec.rb:127:101: C: Layout/LineLength: Line is too long. [106/100]
+          # T-US23-12 (sunny): The admin dashboard provides entry points for events and member management.
+                                                                                                    ^^^^^^
+spec/requests/us23_admin_login_spec.rb:145:101: C: Layout/LineLength: Line is too long. [118/100]
+          # T-US23-14 (sunny): The admin's navigation links to both the admin dashboard and their own attendance page.
+                                                                                                    ^^^^^^^^^^^^^^^^^^
+spec/requests/us2_events_table_spec.rb:11:101: C: Layout/LineLength: Line is too long. [101/100]
+          Event.create!(event_name: name, event_time: 1.week.from_now, event_type: "General Meeting",
+                                                                                                    ^
+spec/requests/us2_events_table_spec.rb:15:101: C: Layout/LineLength: Line is too long. [103/100]
+     describe "AC-2.1: user can view all events without scrolling through an extremely long webpage" do
+                                                                                                    ^^^
+spec/requests/us2_events_table_spec.rb:16:101: C: Layout/LineLength: Line is too long. [107/100]
+          # T-US2-1 (sunny): Events are shown in a table inside a scrolling box, reachable from the header.
+                                                                                                    ^^^^^^^
+spec/requests/us2_events_table_spec.rb:21:101: C: Layout/LineLength: Line is too long. [103/100]
+               expect(response.body).to include('class="table-scroll"', '<table class="events-table">',
+                                                                                                    ^^^
+spec/requests/us2_events_table_spec.rb:27:28: C: Naming/BlockParameterName: Block parameter must be at least 2 characters long.
+               45.times { |i| create_event("Event #{i}") }
+                           ^
+spec/requests/us2_events_table_spec.rb:60:28: C: Naming/BlockParameterName: Block parameter must be at least 2 characters long.
+               24.times { |i| create_event("Event #{i}") }
+                           ^
+spec/requests/us2_events_table_spec.rb:79:101: C: Layout/LineLength: Line is too long. [117/100]
+     describe "AC-2.4: complete description of each event including Date & Time, Event, Location, and Description" do
+                                                                                                    ^^^^^^^^^^^^^^^^^
+spec/requests/us2_events_table_spec.rb:80:101: C: Layout/LineLength: Line is too long. [102/100]
+          # T-US2-7 (sunny): Date & Time, Event, Location, and Description are all shown for an event.
+                                                                                                    ^^
+spec/requests/us2_events_table_spec.rb:83:101: C: Layout/LineLength: Line is too long. [112/100]
+                                                event_location: "Rudder Theatre", event_info: "Meet employers.")
+                                                                                                    ^^^^^^^^^^^^
+spec/requests/us3_member_attendance_spec.rb:25:101: C: Layout/LineLength: Line is too long. [122/100]
+          # T-3.1.1 (sunny): Two historical events show the count and accurate Event, Location, Date & Time, newest first.
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us3_member_attendance_spec.rb:38:101: C: Layout/LineLength: Line is too long. [104/100]
+               expect(response.body.index("Newer Meeting")).to be < response.body.index("Older Meeting")
+                                                                                                    ^^^^
+spec/requests/us3_member_attendance_spec.rb:54:101: C: Layout/LineLength: Line is too long. [103/100]
+          # T-3.1.3 (rainy): A member with no attendance sees a zero count and the encouraging message.
+                                                                                                    ^^^
+spec/requests/us3_member_attendance_spec.rb:63:101: C: Layout/LineLength: Line is too long. [107/100]
+                                                "No attendance recorded yet. Check in at your next event!")
+                                                                                                    ^^^^^^^
+spec/requests/us3_member_attendance_spec.rb:138:101: C: Layout/LineLength: Line is too long. [111/100]
+               expect(response.body).not_to include("No attendance recorded yet. Check in at your next event!")
+                                                                                                    ^^^^^^^^^^^
+spec/requests/us3_member_attendance_spec.rb:142:101: C: Layout/LineLength: Line is too long. [113/100]
+          # T-3.3.3 (sunny, extra edge case): A start-only filter and an end-only filter each apply on their own.
+                                                                                                    ^^^^^^^^^^^^^
+spec/requests/us3_member_attendance_spec.rb:184:101: C: Layout/LineLength: Line is too long. [101/100]
+               expect(response.body).to include(%(<a href="#{event_path(event)}">Linked Meeting</a>))
+                                                                                                    ^
+spec/requests/us4_member_login_spec.rb:18:101: C: Layout/LineLength: Line is too long. [101/100]
+          # T-US4-2 (sunny): The login page shows a "Sign in with Google" form that POSTs to OmniAuth
+                                                                                                    ^
+spec/requests/us4_member_login_spec.rb:25:101: C: Layout/LineLength: Line is too long. [118/100]
+                                                'action="/auth/google_oauth2"', 'method="post"', 'data-turbo="false"')
+                                                                                                    ^^^^^^^^^^^^^^^^^^
+spec/requests/us4_member_login_spec.rb:47:101: C: Layout/LineLength: Line is too long. [125/100]
+          # T-US4-5 (rainy): Cancelling on Google's screen (or any OAuth error) shows a friendly message instead of crashing.
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us4_member_login_spec.rb:60:101: C: Layout/LineLength: Line is too long. [116/100]
+     describe "AC-4.2: after logging in I'm redirected to my member page with my attendance and a list of events" do
+                                                                                                    ^^^^^^^^^^^^^^^^
+spec/requests/us4_member_login_spec.rb:61:101: C: Layout/LineLength: Line is too long. [108/100]
+          # T-US4-6 (sunny): A member who signs in lands on their personal dashboard with a welcome message.
+                                                                                                    ^^^^^^^^
+spec/requests/us4_member_login_spec.rb:75:101: C: Layout/LineLength: Line is too long. [107/100]
+                                        event_location: "ZACH 102", event_type: "Professional Development")
+                                                                                                    ^^^^^^^
+spec/requests/us4_member_login_spec.rb:88:101: C: Layout/LineLength: Line is too long. [136/100]
+          # T-US4-8 (sunny): Login matches the email regardless of capitalization, since Google may use a different case than we stored.
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us4_member_login_spec.rb:95:101: C: Layout/LineLength: Line is too long. [124/100]
+          # T-US4-9 (rainy): A member with no attendance and no upcoming events sees empty-state messages, not a blank page.
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us4_member_login_spec.rb:104:101: C: Layout/LineLength: Line is too long. [109/100]
+          # T-US4-10 (rainy): A signed-out visitor cannot open the member page and is sent to the login page.
+                                                                                                    ^^^^^^^^^
+spec/requests/us4_member_login_spec.rb:112:101: C: Layout/LineLength: Line is too long. [114/100]
+          # T-US4-11 (rainy): If a member's record is deleted after they sign in, their old session stops working.
+                                                                                                    ^^^^^^^^^^^^^^
+spec/requests/us4_member_login_spec.rb:121:101: C: Layout/LineLength: Line is too long. [140/100]
+          # T-US4-12 (rainy): A member who opens the admin portal by mistake, then switches to the member login, can still sign in normally.
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+spec/requests/us4_member_login_spec.rb:131:101: C: Layout/LineLength: Line is too long. [108/100]
+     describe "AC-4.3: my login has fewer privileges than an admin and cannot access other members' data" do
+                                                                                                    ^^^^^^^^
+spec/requests/us4_member_login_spec.rb:132:101: C: Layout/LineLength: Line is too long. [113/100]
+          # T-US4-13 (sunny): The dashboard shows only the signed-in member's attendance, never another member's.
+                                                                                                    ^^^^^^^^^^^^^
+spec/requests/us4_member_login_spec.rb:140:101: C: Layout/LineLength: Line is too long. [107/100]
+               Attendance.create!(member: other_member, event: theirs, role_at_check_in: other_member.role,
+                                                                                                    ^^^^^^^
+spec/requests/us4_member_login_spec.rb:150:101: C: Layout/LineLength: Line is too long. [103/100]
+          # T-US4-14 (rainy): Adding another member's id to the URL does not reveal that member's data.
+                                                                                                    ^^^
+spec/requests/us4_member_login_spec.rb:165:101: C: Layout/LineLength: Line is too long. [106/100]
+          # T-US4-15 (rainy): A signed-in member who types the admin URL is redirected away with an error.
+                                                                                                    ^^^^^^
+spec/views/dashboards/show.html.erb_spec.rb:74:101: C: Layout/LineLength: Line is too long. [114/100]
+          unsaved_event = Event.new(event_name: "Pageless Event", event_time: Time.zone.parse("2025-05-10 18:00"),
+                                                                                                    ^^^^^^^^^^^^^^
+spec/views/dashboards/show.html.erb_spec.rb:93:101: C: Layout/LineLength: Line is too long. [102/100]
+               expect(rendered).to include("No attendance recorded yet. Check in at your next event!")
+                                                                                                    ^^
+spec/views/dashboards/show.html.erb_spec.rb:102:101: C: Layout/LineLength: Line is too long. [106/100]
+               expect(rendered).not_to include("No attendance recorded yet. Check in at your next event!")
+                                                                                                    ^^^^^^
+
+75 files inspected, 155 offenses detected

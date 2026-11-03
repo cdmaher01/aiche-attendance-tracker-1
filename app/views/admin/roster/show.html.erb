@@ -1,0 +1,65 @@
+<% content_for :title, "#{@member.full_name} – Member Profile" %>
+
+<p><%= link_to "← Back to roster", admin_roster_index_path, id: "back-to-roster" %></p>
+
+<h1><%= @member.full_name %></h1>
+
+<section class="card">
+  <dl class="member-details">
+    <dt>Email</dt><dd><%= @member.email %></dd>
+    <dt>Role</dt><dd><%= @member.role.role_name %></dd>
+    <dt>Major</dt><dd><%= roster_value(@member.major) %></dd>
+    <dt>Classification</dt><dd><%= roster_value(@member.classification) %></dd>
+  </dl>
+
+  <%= form_with url: admin_roster_path(@member), method: :get do %>
+    <div class="attendance-filters">
+      <div class="attendance-filters__heading">Filter events</div>
+      <div class="attendance-filters__controls">
+        <%= label_tag :start_at, "Occurring After" do %>
+          <span>Occurring After</span>
+          <%= date_field_tag :start_at, @start_at, id: "start_at" %>
+        <% end %>
+        <%= label_tag :end_at, "Occurring Before" do %>
+          <span>Occurring Before</span>
+          <%= date_field_tag :end_at, @end_at, id: "end_at" %>
+        <% end %>
+        <%= submit_tag "Apply", name: nil, class: "button button--small" %>
+        <%= link_to "Clear", admin_roster_path(@member) %>
+      </div>
+    </div>
+  <% end %>
+
+  <h2>Events attended: <span id="attendance-count"><%= @attendances.size %></span></h2>
+
+  <% if @attendances.any? %>
+    <div class="table-scroll">
+      <table class="events-table attendance-table">
+        <thead>
+          <tr>
+            <th scope="col">Event</th>
+            <th scope="col">Date &amp; time</th>
+            <th scope="col">Role at check-in</th>
+            <th scope="col">Checked in at</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @attendances.each do |attendance| %>
+            <tr>
+              <td><%= link_to attendance.event.event_name, event_path(attendance.event) %></td>
+              <td><%= event_time_label(attendance.event) %></td>
+              <td><%= attendance.role_at_check_in.role_name %></td>
+              <td><%= attendance.time_of_check_in.strftime("%-I:%M %p") %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <% if @start_at.present? || @end_at.present? %>
+      <p id="no-attendance" class="muted">No attendance records within this time frame.</p>
+    <% else %>
+      <p id="no-attendance" class="muted">No attendance recorded yet.</p>
+    <% end %>
+  <% end %>
+</section>

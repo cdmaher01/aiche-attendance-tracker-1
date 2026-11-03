@@ -1,0 +1,75 @@
+﻿docker : /rails/spec/rails_helper.rb:4:in 'block in <top (required)>': [DEPRECATION] `SimpleCov.add_filter` is deprecated. Replace with `SimpleCov.skip` 
+(same arguments, same behavior). Example: `SimpleCov.skip "/spec/"`.
+At line:1 char:1
++ docker compose exec -T -e RAILS_ENV=test web bundle exec rspec spec/r ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (/rails/spec/rai...skip "/spec/"`.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+/rails/spec/rails_helper.rb:5:in 'block in <top (required)>': [DEPRECATION] `SimpleCov.add_filter` is deprecated. Replace with `SimpleCov.skip` (same 
+arguments, same behavior). Example: `SimpleCov.skip "app/jobs/application_job.rb"`.
+/rails/spec/rails_helper.rb:6:in 'block in <top (required)>': [DEPRECATION] `SimpleCov.add_filter` is deprecated. Replace with `SimpleCov.skip` (same 
+arguments, same behavior). Example: `SimpleCov.skip "app/mailers/application_mailer.rb"`.
+
+Admin::Members
+  GET /new
+    T-16.1: allows an admin to access the new member form
+    T-16.1: redirects a non-admin away from the new member form
+  GET /edit
+    T-16.1: allows an admin to access a member edit form
+    T-16.1: redirects a non-admin away from a member edit form
+  POST /admin/members
+    creates a member and assigns the Member role
+    renders the new form when member data is invalid
+    rejects a non-admin creating a member
+  PATCH /admin/members/:id
+    updates permitted member attributes without changing the role
+    renders the edit form when member data is invalid
+    rejects a non-admin updating a member
+  DELETE /admin/members/:id
+    deletes a member
+    rejects a non-admin deleting a member
+
+Api::Attendance
+  POST /api/attendance
+    T-10.1: accepts a form submission and returns 200
+    T-10.2/10.3: creates an attendance record for an existing member
+    T-11.1/11.2: creates a new member profile when no match is found
+    T-11.3: new member profile is accurately reflected in the database
+    T-11.4: auto-created profiles are flagged for officer review
+    returns 404 for a nonexistent event
+    returns 401 for a missing API key
+    returns 401 for an incorrect API key
+/usr/local/bundle/gems/rspec-rails-8.0.4/lib/rspec/rails/matchers/have_http_status.rb:219: warning: Status code :unprocessable_entity is deprecated and 
+will be removed in a future version of Rack. Please use :unprocessable_content instead.
+    returns 422 for invalid member data
+
+Attendances
+  POST /events/:event_id/attendances
+    T-16.1: adds existing member to attendance
+    T-16.1: does not add duplicate attendance for same member and event
+    T-16.2: attendance immediately updates after being added
+    T-16.3/T-11.2: creates a new member profile when no match found
+  DELETE /attendances/:id
+    T-16.1: allows an admin to remove an attendee for an event
+    T-16.1: does not allow a non-admin to remove an attendee
+
+events/show
+  T-20.1: displays the event name
+  T-20.1: displays the date and time label
+  T-20.1: displays the location
+  T-20.1: displays the event type
+  T-20.1: displays the description
+  when current_member is an admin
+    T-20.1: displays the attendance table
+    T-20.1: displays attendance count
+    T-16.1: displays remove button for each attendee
+    T-16.1: displays add attendee form
+  when current_member is not an admin
+    does not display attendance or attendee controls
+
+Finished in 2.42 seconds (files took 2.21 seconds to load)
+37 examples, 0 failures
+
+Coverage report generated for RSpec to coverage/index.html
+Line coverage: 204 / 273 (74.72%)

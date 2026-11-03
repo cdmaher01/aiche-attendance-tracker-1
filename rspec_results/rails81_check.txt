@@ -1,0 +1,33 @@
+﻿docker : /rails/spec/rails_helper.rb:4:in 'block in <top (required)>': [DEPRECATION] `SimpleCov.add_filter` is deprecated. Replace with `SimpleCov.skip` 
+(same arguments, same behavior). Example: `SimpleCov.skip "/spec/"`.
+At line:1 char:1
++ docker compose exec -T -e RAILS_ENV=test web bundle exec rspec --no-c ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (/rails/spec/rai...skip "/spec/"`.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+/rails/spec/rails_helper.rb:5:in 'block in <top (required)>': [DEPRECATION] `SimpleCov.add_filter` is deprecated. Replace with `SimpleCov.skip` (same 
+arguments, same behavior). Example: `SimpleCov.skip "app/jobs/application_job.rb"`.
+/rails/spec/rails_helper.rb:6:in 'block in <top (required)>': [DEPRECATION] `SimpleCov.add_filter` is deprecated. Replace with `SimpleCov.skip` (same 
+arguments, same behavior). Example: `SimpleCov.skip "app/mailers/application_mailer.rb"`.
+**...................................................................................................................................................................................................................................................................................*........
+
+Pending: (Failures listed here are expected and do not affect your suite's status)
+
+  1) Admin::RosterHelper add some examples to (or delete) /rails/spec/helpers/admin/roster_helper_spec.rb
+     # Not yet implemented
+     # ./spec/helpers/admin/roster_helper_spec.rb:14
+
+  2) EventsHelper add some examples to (or delete) /rails/spec/helpers/events_helper_spec.rb
+     # Not yet implemented
+     # ./spec/helpers/events_helper_spec.rb:14
+
+  3) events/index.html.erb add some examples to (or delete) /rails/spec/views/events/index.html.erb_spec.rb
+     # Not yet implemented
+     # ./spec/views/events/index.html.erb_spec.rb:4
+
+Finished in 32.57 seconds (files took 11.51 seconds to load)
+286 examples, 0 failures, 3 pending
+
+Coverage report generated for RSpec to coverage/index.html
+Line coverage: 379 / 380 (99.73%)

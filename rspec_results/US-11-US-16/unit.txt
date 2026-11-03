@@ -1,0 +1,18 @@
+
+events/show
+[32m  T-20.1: displays the event name[0m
+[32m  T-20.1: displays the date and time label[0m
+[32m  T-20.1: displays the location[0m
+[32m  T-20.1: displays the event type[0m
+[32m  T-20.1: displays the description[0m
+  when current_member is an admin
+[32m    T-20.1: displays the attendance table[0m
+[32m    T-20.1: displays attendance count[0m
+[32m    T-16.1: displays remove button for each attendee[0m
+[32m    T-16.1: displays add attendee form[0m
+  when current_member is not an admin
+[32m    T-20.1: does not display the attendance table[0m
+
+Finished in 0.84808 seconds (files took 17.92 seconds to load)
+[32m10 examples, 0 failures[0m
+
