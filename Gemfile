@@ -74,7 +74,7 @@ gem "rexml", "~> 3.4"
 
 gem "rubocop", "~> 1.91"
 
-gem "rspec-rails", "~> 8.0", groups: [ :development, :test ]
+gem "rspec-rails", "~> 8.1", groups: [ :development, :test ]
 
 
 
