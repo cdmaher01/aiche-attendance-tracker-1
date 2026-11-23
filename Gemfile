@@ -72,7 +72,7 @@ end
 
 gem "rexml", "~> 3.4"
 
-gem "rubocop", "~> 1.91"
+gem "rubocop", "~> 1.92"
 
 gem "rspec-rails", "~> 8.0", groups: [ :development, :test ]
 
