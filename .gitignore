@@ -36,3 +36,8 @@
 /node_modules
 
 /coverage/
+
+# Keep local credentials and backups out of GitHub
+.env
+.env.*
+*.dump
